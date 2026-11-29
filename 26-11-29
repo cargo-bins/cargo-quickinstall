@@ -4,3 +4,4 @@ rustfmt-nightly
 sqlx-cli
 sqlx-cli
 miden-core-lib
+rty
