@@ -1,14 +1,14 @@
 name: Cronjob
 
 # Runs on main share one group, and GitHub cancels a pending run when another
-# one queues behind it, so builds that end together start one run.
+# one queues behind it, so the schedule and the builds start one run at a time.
 concurrency:
   group: trigger-package-build-${{ github.ref }}
 
 on:
-  # Each build on the `builds` branch starts this workflow when it ends, see
+  # The last build of each batch starts this workflow when it ends, see
   # free-builds below. GitHub fires this schedule only a few times a day, and
-  # it restarts the builds when none are left in flight.
+  # it restarts the builds when that chain breaks.
   schedule:
     - cron: "0 * * * *"
   # If you are an upstream maintainer and you want to test your branch before merging, run
@@ -25,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       done_run:
-        description: The build run that started this run, which no longer counts as in flight
+        description: The build run that started this run
         default: ""
         type: string
 
@@ -33,12 +33,15 @@ permissions:
   contents: read
 
 jobs:
-  # On main, keep at most MAX_BUILDS builds in flight, and top them up as they
-  # end: a build that ends starts this workflow, see next-build in
-  # build-package.yml. The builds and these runs share the GITHUB_TOKEN rate
-  # limit, 1000 requests an hour, and how many builds an hour the cap allows
-  # depends on how long they take. So stop triggering when little of the limit
-  # is left, and let the schedule start the builds again.
+  # On main, trigger the builds in batches of BATCH_SIZE. The newest build of a
+  # batch starts this workflow when it ends, see next-build in
+  # build-package.yml, so one run starts each batch. Older builds of the batch
+  # may still be in flight then, and they no longer start runs, so only builds
+  # newer than the one that started this run hold the next batch back. The
+  # builds and these runs share the GITHUB_TOKEN rate limit, 1000 requests an
+  # hour, and how many builds an hour a batch allows depends on how long they
+  # take. So stop triggering when little of the limit is left, and let the
+  # schedule start the builds again.
   free-builds:
     name: Count free build slots
     runs-on: ubuntu-latest
@@ -54,7 +57,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           DONE_RUN: ${{ inputs.done_run }}
-          MAX_BUILDS: 2
+          BATCH_SIZE: 3
           # Requests left for the builds in flight to upload.
           MIN_REQUESTS_LEFT: 200
         run: |
@@ -66,19 +69,19 @@ jobs:
           # Runs are listed newest first, so the first page has every run in
           # flight, unless one waited for a runner for hours.
           gh api "repos/$GH_REPO/actions/workflows/build-package.yml/runs?branch=builds&per_page=100" \
-            --jq '[.workflow_runs[] | select(.status != "completed" and (.id | tostring) != env.DONE_RUN) | .display_title]' \
+            --jq '[.workflow_runs[] | select(.status != "completed") | {id, display_title}]' \
             > "$RUNNER_TEMP/in-flight.json"
-          busy="$(jq length "$RUNNER_TEMP/in-flight.json")"
-          free=$((busy < MAX_BUILDS ? MAX_BUILDS - busy : 0))
+          busy="$(jq '[.[] | select(.id > (env.DONE_RUN | tonumber? // 0))] | length' "$RUNNER_TEMP/in-flight.json")"
+          free=$((busy == 0 ? BATCH_SIZE : 0))
           # Reading the rate limit does not count against it.
           left="$(gh api rate_limit --jq .resources.core.remaining)"
           if ((left < MIN_REQUESTS_LEFT)); then
             echo "Only $left requests left this hour"
             free=0
           fi
-          echo "$busy builds in flight, $free free"
+          echo "$busy newer builds in flight, triggering $free"
           echo "free=$free" >> "$GITHUB_OUTPUT"
-          echo "in_flight=$(jq -c . "$RUNNER_TEMP/in-flight.json")" >> "$GITHUB_OUTPUT"
+          echo "in_flight=$(jq -c '[.[].display_title]' "$RUNNER_TEMP/in-flight.json")" >> "$GITHUB_OUTPUT"
 
   # Restoring a cache can overwrite any file on the runner, and every job on
   # main can write cache entries, including the jobs in build-package.yml that

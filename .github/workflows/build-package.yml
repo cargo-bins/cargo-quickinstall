@@ -400,11 +400,11 @@ jobs:
           UNBUILDABLE: ${{ steps.root-crate-error.outputs.unbuildable }}
         run: '"$GITHUB_WORKSPACE/cargo-quickinstall/add-exclude.sh" "$GITHUB_WORKSPACE/trigger"'
 
-  # Start the cronjob, which tops the builds in flight up to its cap again, see
-  # free-builds in cronjob.yml. Only builds on `builds` count towards the cap.
-  # A separate job, so that the crate code never sees a token that can start
-  # workflows. It runs even when the build is cancelled, so to stop the builds,
-  # disable cronjob.yml.
+  # The newest build in flight on `builds` starts the cronjob when it ends, to
+  # trigger the next batch, see free-builds in cronjob.yml. When a newer one
+  # is in flight, that one starts it. A separate job, so that the crate code
+  # never sees a token that can start workflows. It runs even when the build
+  # is cancelled, so to stop the builds, disable cronjob.yml.
   next-build:
     name: Start the cronjob
     needs:
@@ -415,10 +415,18 @@ jobs:
     if: ${{ always() && github.ref == 'refs/heads/builds' }}
     runs-on: ubuntu-latest
     permissions:
-      actions: write # dispatch cronjob.yml
+      actions: write # list build runs and dispatch cronjob.yml
     steps:
       - name: Dispatch cronjob.yml
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh workflow run cronjob.yml --ref main -f done_run="$GITHUB_RUN_ID"
+        run: |
+          set -euo pipefail
+          newer="$(gh api "repos/$GH_REPO/actions/workflows/build-package.yml/runs?branch=builds&per_page=100" \
+            --jq '[.workflow_runs[] | select(.status != "completed" and .id > (env.GITHUB_RUN_ID | tonumber))] | length')"
+          if ((newer > 0)); then
+            echo "A newer build is in flight, and it starts the cronjob"
+            exit 0
+          fi
+          gh workflow run cronjob.yml --ref main -f done_run="$GITHUB_RUN_ID"
