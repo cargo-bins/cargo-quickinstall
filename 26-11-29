@@ -8,3 +8,4 @@ defguard_boringtun
 openpty
 commit_verify
 hurlfmt
+hurlfmt
