@@ -7,3 +7,4 @@ defguard_boringtun
 rustrict
 defguard_boringtun
 anpa
+commit_verify
