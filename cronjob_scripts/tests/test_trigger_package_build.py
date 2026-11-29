@@ -6,6 +6,7 @@ from cronjob_scripts.trigger_package_build import (
     QueueInfo,
     get_builds_in_flight,
     is_valid_crate_name,
+    ordered_queues,
     trigger_for_target,
 )
 from cronjob_scripts.types import CrateAndMaybeVersion
@@ -81,6 +82,37 @@ class TestTriggerForTarget(unittest.TestCase):
         trigger_for_target(self.queue("failed"), 0, triggered, {("ripgrep", "15.1.0")})
         self.run_mock.assert_not_called()
         self.assertEqual(triggered, set())
+
+
+class TestOrderedQueues(unittest.TestCase):
+    def test_failed_first(self):
+        targets = [
+            "x86_64-unknown-linux-gnu",
+            "aarch64-apple-darwin",
+            "x86_64-pc-windows-msvc",
+        ]
+        queues = [
+            QueueInfo(type=type, target=target, queue=[])
+            for target in targets
+            for type in ["failed", "requested", "popular"]
+        ]
+        for _ in range(20):
+            ordered = ordered_queues(queues)
+            self.assertEqual(
+                [queue.type for queue in ordered],
+                ["failed"] * 3 + ["requested"] * 3 + ["popular"] * 3,
+            )
+            self.assertCountEqual(ordered, queues)
+
+    def test_shuffles_targets(self):
+        queues = [
+            QueueInfo(type="failed", target=str(target), queue=[])
+            for target in range(10)
+        ]
+        orders = {
+            tuple(queue.target for queue in ordered_queues(queues)) for _ in range(20)
+        }
+        self.assertGreater(len(orders), 1)
 
 
 class TestGetBuildsInFlight(unittest.TestCase):
