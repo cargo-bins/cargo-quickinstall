@@ -23,9 +23,8 @@ from cronjob_scripts.types import CrateAndMaybeVersion, CrateAndVersion, GithubA
 
 
 MAX_CHECKS_PER_QUEUE = 1000
-# GitHub runs the hourly schedule only a few times a day, so trigger enough
-# builds per run to keep up with the install requests that missed. A run gets
-# this many builds per target, and any target can use them.
+# A run gets this many builds per target, and any target can use them, unless
+# MAX_TRIGGERS is set: cronjob.yml sets it to the number of free build slots.
 MAX_TRIGGERS_PER_TARGET = 4
 # The builds run offline in a fixed sandbox, so building a version that failed
 # again fails the same way. Give up on a crate, whatever the version, after
@@ -68,8 +67,9 @@ def main():
         * check its latest version + if we have a package built for it. If we don't have a package
           built for it, and this run did not already trigger this version for this target, trigger
           a build
-            * if we already triggered MAX_TRIGGERS_PER_TARGET times the number of targets package
-              builds since the start of the run, exit
+            * skip it if a build of this version is in flight, see get_builds_in_flight()
+            * if we already triggered MAX_TRIGGERS builds since the start of the run (by default
+              MAX_TRIGGERS_PER_TARGET times the number of targets), exit
     * if we hit a github rate limit when doing this, this is fine and we just bomb out having made some progress?
     * if we get to the end without triggering any builds then that's fine too: there's nothing to do.
 
@@ -158,15 +158,18 @@ def main():
     random.shuffle(queues)
 
     max_index = min(max(len(q.queue) for q in queues), MAX_CHECKS_PER_QUEUE)
-    max_triggers = MAX_TRIGGERS_PER_TARGET * len(targets)
+    max_triggers = int(
+        os.environ.get("MAX_TRIGGERS") or MAX_TRIGGERS_PER_TARGET * len(targets)
+    )
     print(
         f"Checking {max_index} crates per queue ({len(queues)} queues), to trigger at most {max_triggers} builds"
     )
+    in_flight = get_builds_in_flight()
     # The queues of a target overlap: "requested" has everything in "failed".
     triggered: set[tuple[str, str, str]] = set()
     for index in range(max_index + 1):
         for queue in queues:
-            trigger_for_target(queue, index, triggered)
+            trigger_for_target(queue, index, triggered, in_flight)
             time.sleep(1)
             if len(triggered) >= max_triggers:
                 print(f"Triggered enough builds ({len(triggered)}), exiting")
@@ -176,12 +179,31 @@ def main():
     )
 
 
+def get_builds_in_flight() -> set[tuple[str, str]]:
+    """
+    Returns the crate versions that builds in flight build, from
+    BUILDS_IN_FLIGHT, a JSON list of their run titles, which build-package.yml
+    sets to "Build Package <crate> <version> (<os>)". They are not uploaded
+    yet, so they look unbuilt.
+    """
+    in_flight = set()
+    for title in json.loads(os.environ.get("BUILDS_IN_FLIGHT") or "[]"):
+        match title.split(" "):
+            case ["Build", "Package", crate, version, _]:
+                in_flight.add((crate, version))
+    return in_flight
+
+
 def trigger_for_target(
-    queue: QueueInfo, index: int, triggered: set[tuple[str, str, str]]
+    queue: QueueInfo,
+    index: int,
+    triggered: set[tuple[str, str, str]],
+    in_flight: set[tuple[str, str]],
 ) -> None:
     """
-    Triggers a build of the crate at `index` in `queue` unless it needs none, or
-    this run already triggered it, and adds what it triggered to `triggered`.
+    Triggers a build of the crate at `index` in `queue` unless it needs none,
+    this run already triggered it, or a build of that version is in flight
+    (`in_flight`, for any target), and adds what it triggered to `triggered`.
     """
     if len(queue.queue) <= index:
         return
@@ -213,6 +235,9 @@ def trigger_for_target(
     build = (crate, version["vers"], queue.target)
     if build in triggered:
         print(f"Already triggered {crate} {version['vers']} for {queue.target}")
+        return
+    if (crate, version["vers"]) in in_flight:
+        print(f"A build of {crate} {version['vers']} is in flight")
         return
 
     no_default_features = "false"

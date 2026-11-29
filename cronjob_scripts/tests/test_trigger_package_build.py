@@ -4,6 +4,7 @@ from unittest import mock
 from cronjob_scripts import trigger_package_build
 from cronjob_scripts.trigger_package_build import (
     QueueInfo,
+    get_builds_in_flight,
     is_valid_crate_name,
     trigger_for_target,
 )
@@ -57,15 +58,15 @@ class TestTriggerForTarget(unittest.TestCase):
     def test_triggers_once_per_run(self):
         # "requested" has everything in "failed", so a run sees a crate twice.
         triggered = set()
-        trigger_for_target(self.queue("failed"), 0, triggered)
-        trigger_for_target(self.queue("requested"), 0, triggered)
+        trigger_for_target(self.queue("failed"), 0, triggered, set())
+        trigger_for_target(self.queue("requested"), 0, triggered, set())
         self.assertEqual(self.run_mock.call_count, 1)
         self.assertEqual(triggered, {("ripgrep", "15.1.0", "x86_64-unknown-linux-gnu")})
 
     def test_triggers_each_target(self):
         triggered = set()
         for target in ["x86_64-unknown-linux-gnu", "aarch64-apple-darwin"]:
-            trigger_for_target(self.queue("failed", target), 0, triggered)
+            trigger_for_target(self.queue("failed", target), 0, triggered, set())
         self.assertEqual(self.run_mock.call_count, 2)
         self.assertEqual(
             triggered,
@@ -74,3 +75,20 @@ class TestTriggerForTarget(unittest.TestCase):
                 ("ripgrep", "15.1.0", "aarch64-apple-darwin"),
             },
         )
+
+    def test_skips_builds_in_flight(self):
+        triggered = set()
+        trigger_for_target(self.queue("failed"), 0, triggered, {("ripgrep", "15.1.0")})
+        self.run_mock.assert_not_called()
+        self.assertEqual(triggered, set())
+
+
+class TestGetBuildsInFlight(unittest.TestCase):
+    def test_parses_titles(self):
+        titles = '["Build Package ripgrep 15.1.0 (ubuntu-latest)", "Build package"]'
+        with mock.patch.dict("os.environ", {"BUILDS_IN_FLIGHT": titles}):
+            self.assertEqual(get_builds_in_flight(), {("ripgrep", "15.1.0")})
+
+    def test_unset(self):
+        with mock.patch.dict("os.environ", {"BUILDS_IN_FLIGHT": ""}):
+            self.assertEqual(get_builds_in_flight(), set())

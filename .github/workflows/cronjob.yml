@@ -1,10 +1,14 @@
 name: Cronjob
 
+# Runs on main share one group, and GitHub cancels a pending run when another
+# one queues behind it, so the schedule and the builds start one run at a time.
 concurrency:
-  group: trigger-package-build
+  group: trigger-package-build-${{ github.ref }}
 
 on:
-  # Run every hour on the hour.
+  # The newest build of each batch starts this workflow when it ends, see
+  # free-builds below. GitHub fires this schedule only a few times a day, and
+  # it restarts the builds when that chain breaks.
   schedule:
     - cron: "0 * * * *"
   # If you are an upstream maintainer and you want to test your branch before merging, run
@@ -13,20 +17,84 @@ on:
   #     gh workflow run cronjob.yml --ref $(git rev-parse --abbrev-ref HEAD)
   #     gh run list --workflow=cronjob.yml -L1 --json url
   #
+  # Runs on other branches than main do not count the builds in flight, and
+  # trigger as many as `make trigger-all` does.
+  #
   # This may also work on forks, but you might need to set up some repo secrets first,
   # and I've not tested it.
   workflow_dispatch:
+    inputs:
+      done_run:
+        description: The build run that started this run
+        default: ""
+        type: string
 
 permissions:
   contents: read
 
 jobs:
+  # On main, trigger the builds in batches of BATCH_SIZE. The newest build of a
+  # batch starts this workflow when it ends, see next-build in
+  # build-package.yml, so one run starts each batch. Older builds of the batch
+  # may still be in flight then, and they no longer start runs, so only builds
+  # newer than the one that started this run hold the next batch back. The
+  # builds and these runs share the GITHUB_TOKEN rate limit, 1000 requests an
+  # hour, and how many builds an hour a batch allows depends on how long they
+  # take. So wait for the limit to reset when little of it is left.
+  free-builds:
+    name: Count free build slots
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read # list the runs of build-package.yml
+    outputs:
+      free: ${{ steps.count.outputs.free }}
+      in_flight: ${{ steps.count.outputs.in_flight }}
+    steps:
+      - name: Count builds in flight
+        id: count
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          DONE_RUN: ${{ inputs.done_run }}
+          BATCH_SIZE: 3
+          # Requests left for the builds in flight to upload.
+          MIN_REQUESTS_LEFT: 200
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "Not on main, so no cap"
+            exit 0
+          fi
+          # Runs are listed newest first, so the first page has every run in
+          # flight, unless one waited for a runner for hours.
+          gh api "repos/$GH_REPO/actions/workflows/build-package.yml/runs?branch=builds&per_page=100" \
+            --jq '[.workflow_runs[] | select(.status != "completed") | {id, display_title}]' \
+            > "$RUNNER_TEMP/in-flight.json"
+          # A run without done_run, from the schedule or by hand, always
+          # triggers a batch, so that it restarts the chain behind a build that
+          # hangs. The older builds then see the newer batch and do not start
+          # runs, so the chain does not fork.
+          busy="$(jq '[.[] | select(.id > (env.DONE_RUN | tonumber? // infinite))] | length' "$RUNNER_TEMP/in-flight.json")"
+          free=$((busy == 0 ? BATCH_SIZE : 0))
+          # Reading the rate limit does not count against it. Wait for the
+          # reset rather than end the chain until the next scheduled run.
+          read -r left reset < <(gh api rate_limit --jq '.resources.core | "\(.remaining) \(.reset)"')
+          if ((free > 0 && left < MIN_REQUESTS_LEFT)); then
+            echo "Only $left requests left this hour, waiting for the reset"
+            sleep "$((reset > $(date +%s) ? reset - $(date +%s) + 10 : 0))"
+          fi
+          echo "$busy newer builds in flight, triggering $free"
+          echo "free=$free" >> "$GITHUB_OUTPUT"
+          echo "in_flight=$(jq -c '[.[].display_title]' "$RUNNER_TEMP/in-flight.json")" >> "$GITHUB_OUTPUT"
+
   # Restoring a cache can overwrite any file on the runner, and every job on
   # main can write cache entries, including the jobs in build-package.yml that
   # run build scripts of arbitrary crates. So only this job, which holds no
   # write tokens, restores the cache, and it hands the list on as an artifact.
   popular-crates:
     name: Get popular crates
+    needs: free-builds
+    if: ${{ needs.free-builds.outputs.free != '0' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -51,7 +119,9 @@ jobs:
 
   build-popular-package:
     name: Build
-    needs: popular-crates
+    needs:
+      - free-builds
+      - popular-crates
     # This is because I want to use a vaguely modern python without having to install it.
     # Other actions will may use an older version of ubuntu in order to link an older glibc,
     # but this action won't be doing any building so it's fine.
@@ -89,4 +159,6 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INFLUXDB_TOKEN: ${{ secrets.INFLUXDB_TOKEN }}
           CRATE_CHECK_LIMIT: 10
+          MAX_TRIGGERS: ${{ needs.free-builds.outputs.free }}
+          BUILDS_IN_FLIGHT: ${{ needs.free-builds.outputs.in_flight }}
           PYTHONUNBUFFERED: 1
