@@ -54,7 +54,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           DONE_RUN: ${{ inputs.done_run }}
-          MAX_BUILDS: 5
+          MAX_BUILDS: 2
           # Requests left for the builds in flight to upload.
           MIN_REQUESTS_LEFT: 200
         run: |
