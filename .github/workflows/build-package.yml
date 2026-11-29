@@ -402,12 +402,11 @@ jobs:
 
   # The newest build in flight on `builds` starts the cronjob when it ends, to
   # trigger the next batch, see free-builds in cronjob.yml. When a newer one
-  # is in flight, that one starts it. When a cronjob run on main is already
-  # queued or running, that run triggers the next batch: the older builds of a
-  # batch often end while it does, and would each start a run that triggers
-  # nothing. A separate job, so that the crate code never sees a token that
-  # can start workflows. It runs even when the build is cancelled, so to stop
-  # the builds, disable cronjob.yml.
+  # is in flight, that one starts it. When a cronjob run on main is queued or
+  # running, that run triggers the next batch, so the older builds of a batch
+  # that end meanwhile do not start runs that trigger nothing. A separate job,
+  # so that the crate code never sees a token that can start workflows. It runs
+  # even when the build is cancelled, so to stop the builds, disable cronjob.yml.
   next-build:
     name: Start the cronjob
     needs:
@@ -432,9 +431,12 @@ jobs:
             echo "A newer build is in flight, and it starts the cronjob"
             exit 0
           fi
-          running="$(gh api "repos/$GH_REPO/actions/workflows/cronjob.yml/runs?branch=main&per_page=10" \
-            --jq '[.workflow_runs[] | select(.status != "completed")] | length')"
-          if ((running > 0)); then
+          # Only count runs that will not count this build as in flight: runs
+          # started by a newer build, and runs without done_run, which always
+          # trigger. The run name holds done_run, see cronjob.yml.
+          active="$(gh api "repos/$GH_REPO/actions/workflows/cronjob.yml/runs?branch=main&per_page=10" \
+            --jq '[.workflow_runs[] | select(.status != "completed") | .display_title | ltrimstr("Cronjob after ") | tonumber? // infinite | select(. > (env.GITHUB_RUN_ID | tonumber))] | length')"
+          if ((active > 0)); then
             echo "A cronjob run is already queued or running"
             exit 0
           fi
