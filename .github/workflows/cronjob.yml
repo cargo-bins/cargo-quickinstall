@@ -6,7 +6,7 @@ concurrency:
   group: trigger-package-build-${{ github.ref }}
 
 on:
-  # The last build of each batch starts this workflow when it ends, see
+  # The newest build of each batch starts this workflow when it ends, see
   # free-builds below. GitHub fires this schedule only a few times a day, and
   # it restarts the builds when that chain breaks.
   schedule:
@@ -40,8 +40,7 @@ jobs:
   # newer than the one that started this run hold the next batch back. The
   # builds and these runs share the GITHUB_TOKEN rate limit, 1000 requests an
   # hour, and how many builds an hour a batch allows depends on how long they
-  # take. So stop triggering when little of the limit is left, and let the
-  # schedule start the builds again.
+  # take. So wait for the limit to reset when little of it is left.
   free-builds:
     name: Count free build slots
     runs-on: ubuntu-latest
@@ -71,13 +70,18 @@ jobs:
           gh api "repos/$GH_REPO/actions/workflows/build-package.yml/runs?branch=builds&per_page=100" \
             --jq '[.workflow_runs[] | select(.status != "completed") | {id, display_title}]' \
             > "$RUNNER_TEMP/in-flight.json"
-          busy="$(jq '[.[] | select(.id > (env.DONE_RUN | tonumber? // 0))] | length' "$RUNNER_TEMP/in-flight.json")"
+          # A run without done_run, from the schedule or by hand, always
+          # triggers a batch, so that it restarts the chain behind a build that
+          # hangs. The older builds then see the newer batch and do not start
+          # runs, so the chain does not fork.
+          busy="$(jq '[.[] | select(.id > (env.DONE_RUN | tonumber? // infinite))] | length' "$RUNNER_TEMP/in-flight.json")"
           free=$((busy == 0 ? BATCH_SIZE : 0))
-          # Reading the rate limit does not count against it.
-          left="$(gh api rate_limit --jq .resources.core.remaining)"
-          if ((left < MIN_REQUESTS_LEFT)); then
-            echo "Only $left requests left this hour"
-            free=0
+          # Reading the rate limit does not count against it. Wait for the
+          # reset rather than end the chain until the next scheduled run.
+          read -r left reset < <(gh api rate_limit --jq '.resources.core | "\(.remaining) \(.reset)"')
+          if ((free > 0 && left < MIN_REQUESTS_LEFT)); then
+            echo "Only $left requests left this hour, waiting for the reset"
+            sleep "$((reset > $(date +%s) ? reset - $(date +%s) + 10 : 0))"
           fi
           echo "$busy newer builds in flight, triggering $free"
           echo "free=$free" >> "$GITHUB_OUTPUT"
