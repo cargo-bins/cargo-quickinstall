@@ -11,3 +11,4 @@ quad-alsa-sys
 nextest-runner
 rustfmt
 http-server
+holochain
