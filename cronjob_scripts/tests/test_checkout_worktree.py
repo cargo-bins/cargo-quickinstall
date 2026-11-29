@@ -25,6 +25,8 @@ class TestCheckoutWorktree(unittest.TestCase):
             "GIT_AUTHOR_EMAIL": "test@example.com",
             "GIT_COMMITTER_NAME": "test",
             "GIT_COMMITTER_EMAIL": "test@example.com",
+            "GIT_CONFIG_GLOBAL": "/dev/null",
+            "GIT_CONFIG_NOSYSTEM": "1",
         }
         patcher = mock.patch.dict(os.environ, env)
         patcher.start()
@@ -70,6 +72,13 @@ class TestCheckoutWorktree(unittest.TestCase):
         self.assertEqual(git("rev-list", "--count", "HEAD", cwd=path), "1")
 
     def test_new_branch(self):
+        path = Path(checkout_worktree_for_target("test-new"))
+        self.assertEqual([p.name for p in path.iterdir() if p.name != ".git"], [])
+        git("rev-parse", "--verify", "refs/heads/trigger/test-new", cwd=self.origin)
+
+    def test_no_trigger_branches(self):
+        # A fork has none yet, and the glob in the shallow fetch then matches nothing.
+        git("push", "origin", "--delete", "trigger/test-old", cwd=self.clone)
         path = Path(checkout_worktree_for_target("test-new"))
         self.assertEqual([p.name for p in path.iterdir() if p.name != ".git"], [])
         git("rev-parse", "--verify", "refs/heads/trigger/test-new", cwd=self.origin)

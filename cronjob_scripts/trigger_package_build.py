@@ -58,7 +58,7 @@ def main():
               versions stripped)
             * popular-crates.txt (shuffled)
             * a list with just cargo-quickinstall and nothing else (if doing the weekly recheck job)
-    * shuffle the list of lists, put the "built-from-source" lists first (see ordered_queues()),
+    * shuffle the list of lists, put the "failed" lists first (see ordered_queues()),
       and then round-robin between each list:
         * take the head of the list
         * if we already tried to build this package MAX_FAILURES times in the last 7 days, skip it
@@ -182,18 +182,15 @@ def main():
 
 # A run triggers a few builds and usually stops within the first crate of each queue, so the
 # queues that come first get most of the builds.
-QUEUE_ORDER = ["recheck", "failed", "requested", "popular"]
-
-
 def ordered_queues(queues: list[QueueInfo]) -> list[QueueInfo]:
     """
-    Shuffles the queues, then puts the "failed" ones first, then "requested", then "popular".
-    Someone installed the crates in "failed" from source in the last day, so they need a build the
-    most, and install reports drop out of the queue after a day.
+    Shuffles the queues, then puts the "failed" ones first. Someone installed those crates from
+    source in the last day, so they need a build the most, and install reports drop out of the
+    queue after a day.
     """
     queues = random.sample(queues, len(queues))
-    # sort() is stable, so the shuffle still decides the order of the targets within a type.
-    queues.sort(key=lambda queue: QUEUE_ORDER.index(queue.type))
+    # sort() is stable, so the shuffle still decides the order of the other queues.
+    queues.sort(key=lambda queue: queue.type != "failed")
     return queues
 
 

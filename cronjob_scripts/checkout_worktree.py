@@ -21,7 +21,9 @@ def fetch_trigger_branches() -> None:
             "origin",
             "+refs/heads/trigger/*:refs/remotes/origin/trigger/*",
         ],
-        check=True,
+        # With --depth, a glob that matches no branch exits 1, e.g. in a fork without trigger/*
+        # branches yet. A real failure still fails the run when the orphan branch push is rejected.
+        check=False,
     )
 
 

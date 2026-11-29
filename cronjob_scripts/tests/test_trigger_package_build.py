@@ -98,10 +98,7 @@ class TestOrderedQueues(unittest.TestCase):
         ]
         for _ in range(20):
             ordered = ordered_queues(queues)
-            self.assertEqual(
-                [queue.type for queue in ordered],
-                ["failed"] * 3 + ["requested"] * 3 + ["popular"] * 3,
-            )
+            self.assertEqual([queue.type for queue in ordered[:3]], ["failed"] * 3)
             self.assertCountEqual(ordered, queues)
 
     def test_shuffles_targets(self):
