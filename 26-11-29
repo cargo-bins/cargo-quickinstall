@@ -1,3 +1,4 @@
 kani-verifier
 sea-streamer-stdio
 rustfmt-nightly
+sqlx-cli
