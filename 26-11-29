@@ -5,3 +5,4 @@ lux
 ios-cli
 rga
 defguard_boringtun
+openpty
