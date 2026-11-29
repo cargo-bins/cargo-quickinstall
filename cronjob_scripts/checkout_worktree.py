@@ -5,6 +5,27 @@ from functools import lru_cache
 
 
 @lru_cache
+def fetch_trigger_branches() -> None:
+    """
+    Fetch the tip of every trigger/* branch at once.
+
+    The cronjob only reads the files at the tip, so it needs none of the history, which is tens
+    of thousands of commits per branch. Fetching the branches one by one with their history took
+    about half of the cronjob's time.
+    """
+    subprocess.run(
+        [
+            "git",
+            "fetch",
+            "--depth=1",
+            "origin",
+            "+refs/heads/trigger/*:refs/remotes/origin/trigger/*",
+        ],
+        check=True,
+    )
+
+
+@lru_cache
 def checkout_worktree_for_target(target_arch: str):
     """
     Checkout a git worktree for the given target_arch, in /tmp.
@@ -14,6 +35,7 @@ def checkout_worktree_for_target(target_arch: str):
     This is lifted directly from the old trigger-package-build.sh script, and is only expected to
     work on linux/macos with dash/bash.
     """
+    fetch_trigger_branches()
     worktree_path = f"/tmp/cargo-quickinstall-{target_arch}"
     bash_script = f"""
         set -eux
@@ -25,7 +47,7 @@ def checkout_worktree_for_target(target_arch: str):
         git worktree add --force --force {worktree_path}
         cd {worktree_path}
 
-        if git fetch origin "trigger/{target_arch}"; then
+        if git rev-parse --verify --quiet "refs/remotes/origin/trigger/{target_arch}" >/dev/null; then
             git checkout "origin/trigger/{target_arch}" -B "trigger/{target_arch}"
         elif ! git checkout "trigger/{target_arch}"; then
             # New branch with no history. Credit: https://stackoverflow.com/a/13969482
