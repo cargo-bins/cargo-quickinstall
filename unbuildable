@@ -3,3 +3,4 @@ codeberg-cli 0.5.5
 tinty 0.35.0
 rg 0.2.2
 kani-verifier 0.68.0
+gatekeeper 3.0.0
