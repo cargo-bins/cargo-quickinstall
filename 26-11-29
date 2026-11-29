@@ -5,3 +5,4 @@ openpty
 ratatui-image
 kani-verifier
 holochain
+gatekeeper
