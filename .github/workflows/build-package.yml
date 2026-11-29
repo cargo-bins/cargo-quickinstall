@@ -403,7 +403,8 @@ jobs:
   # Start the cronjob, which tops the builds in flight up to its cap again, see
   # free-builds in cronjob.yml. Only builds on `builds` count towards the cap.
   # A separate job, so that the crate code never sees a token that can start
-  # workflows.
+  # workflows. It runs even when the build is cancelled, so to stop the builds,
+  # disable cronjob.yml.
   next-build:
     name: Start the cronjob
     needs:
@@ -420,4 +421,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh workflow run cronjob.yml --ref main
+        run: gh workflow run cronjob.yml --ref main -f done_run="$GITHUB_RUN_ID"

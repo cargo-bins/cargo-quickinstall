@@ -1,7 +1,9 @@
 name: Cronjob
 
+# Runs on main share one group, and GitHub cancels a pending run when another
+# one queues behind it, so builds that end together start one run.
 concurrency:
-  group: trigger-package-build
+  group: trigger-package-build-${{ github.ref }}
 
 on:
   # Each build on the `builds` branch starts this workflow when it ends, see
@@ -15,23 +17,28 @@ on:
   #     gh workflow run cronjob.yml --ref $(git rev-parse --abbrev-ref HEAD)
   #     gh run list --workflow=cronjob.yml -L1 --json url
   #
-  # It triggers only as many builds as there are free slots, see free-builds
-  # below.
+  # Runs on other branches than main do not count the builds in flight, and
+  # trigger as many as `make trigger-all` does.
   #
   # This may also work on forks, but you might need to set up some repo secrets first,
   # and I've not tested it.
   workflow_dispatch:
+    inputs:
+      done_run:
+        description: The build run that started this run, which no longer counts as in flight
+        default: ""
+        type: string
 
 permissions:
   contents: read
 
 jobs:
-  # Keep at most MAX_BUILDS builds in flight, and top them up as they end: a
-  # build that ends starts this workflow, see next-build in build-package.yml.
-  # The cap keeps the builds and these runs within the GITHUB_TOKEN rate limit
-  # that they share, 1000 requests an hour, as a build takes about 6 minutes.
-  # Runs share one concurrency group, and GitHub cancels a pending run when
-  # another one queues behind it, so builds that end together start one run.
+  # On main, keep at most MAX_BUILDS builds in flight, and top them up as they
+  # end: a build that ends starts this workflow, see next-build in
+  # build-package.yml. The builds and these runs share the GITHUB_TOKEN rate
+  # limit, 1000 requests an hour, and how many builds an hour the cap allows
+  # depends on how long they take. So stop triggering when little of the limit
+  # is left, and let the schedule start the builds again.
   free-builds:
     name: Count free build slots
     runs-on: ubuntu-latest
@@ -39,22 +46,39 @@ jobs:
       actions: read # list the runs of build-package.yml
     outputs:
       free: ${{ steps.count.outputs.free }}
+      in_flight: ${{ steps.count.outputs.in_flight }}
     steps:
       - name: Count builds in flight
         id: count
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
+          DONE_RUN: ${{ inputs.done_run }}
           MAX_BUILDS: 5
+          # Requests left for the builds in flight to upload.
+          MIN_REQUESTS_LEFT: 200
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            echo "Not on main, so no cap"
+            exit 0
+          fi
           # Runs are listed newest first, so the first page has every run in
-          # flight.
-          busy="$(gh api "repos/$GH_REPO/actions/workflows/build-package.yml/runs?branch=builds&per_page=100" \
-            --jq '[.workflow_runs[] | select(.status != "completed")] | length')"
+          # flight, unless one waited for a runner for hours.
+          gh api "repos/$GH_REPO/actions/workflows/build-package.yml/runs?branch=builds&per_page=100" \
+            --jq '[.workflow_runs[] | select(.status != "completed" and (.id | tostring) != env.DONE_RUN) | .display_title]' \
+            > "$RUNNER_TEMP/in-flight.json"
+          busy="$(jq length "$RUNNER_TEMP/in-flight.json")"
           free=$((busy < MAX_BUILDS ? MAX_BUILDS - busy : 0))
+          # Reading the rate limit does not count against it.
+          left="$(gh api rate_limit --jq .resources.core.remaining)"
+          if ((left < MIN_REQUESTS_LEFT)); then
+            echo "Only $left requests left this hour"
+            free=0
+          fi
           echo "$busy builds in flight, $free free"
           echo "free=$free" >> "$GITHUB_OUTPUT"
+          echo "in_flight=$(jq -c . "$RUNNER_TEMP/in-flight.json")" >> "$GITHUB_OUTPUT"
 
   # Restoring a cache can overwrite any file on the runner, and every job on
   # main can write cache entries, including the jobs in build-package.yml that
@@ -129,4 +153,5 @@ jobs:
           INFLUXDB_TOKEN: ${{ secrets.INFLUXDB_TOKEN }}
           CRATE_CHECK_LIMIT: 10
           MAX_TRIGGERS: ${{ needs.free-builds.outputs.free }}
+          BUILDS_IN_FLIGHT: ${{ needs.free-builds.outputs.in_flight }}
           PYTHONUNBUFFERED: 1
