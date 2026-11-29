@@ -8,3 +8,4 @@ holochain
 gatekeeper
 re_query
 quad-alsa-sys
+nextest-runner
