@@ -23,9 +23,9 @@ from cronjob_scripts.types import CrateAndMaybeVersion, CrateAndVersion, GithubA
 
 
 MAX_CHECKS_PER_QUEUE = 1000
-# GitHub runs the hourly schedule only a few times a day, so trigger enough
-# builds per run to keep up with the install requests that missed. A run gets
-# this many builds per target, and any target can use them.
+# A run gets this many builds per target, and any target can use them.
+# cronjob.yml sets MAX_TRIGGERS instead, to keep the builds in flight under a
+# cap, so this is only for runs outside of it.
 MAX_TRIGGERS_PER_TARGET = 4
 # The builds run offline in a fixed sandbox, so building a version that failed
 # again fails the same way. Give up on a crate, whatever the version, after
@@ -158,7 +158,9 @@ def main():
     random.shuffle(queues)
 
     max_index = min(max(len(q.queue) for q in queues), MAX_CHECKS_PER_QUEUE)
-    max_triggers = MAX_TRIGGERS_PER_TARGET * len(targets)
+    max_triggers = int(
+        os.environ.get("MAX_TRIGGERS") or MAX_TRIGGERS_PER_TARGET * len(targets)
+    )
     print(
         f"Checking {max_index} crates per queue ({len(queues)} queues), to trigger at most {max_triggers} builds"
     )

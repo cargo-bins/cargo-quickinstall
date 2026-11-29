@@ -399,3 +399,25 @@ jobs:
         env:
           UNBUILDABLE: ${{ steps.root-crate-error.outputs.unbuildable }}
         run: '"$GITHUB_WORKSPACE/cargo-quickinstall/add-exclude.sh" "$GITHUB_WORKSPACE/trigger"'
+
+  # Start the cronjob, which tops the builds in flight up to its cap again, see
+  # free-builds in cronjob.yml. Only builds on `builds` count towards the cap.
+  # A separate job, so that the crate code never sees a token that can start
+  # workflows.
+  next-build:
+    name: Start the cronjob
+    needs:
+      - build-popular-package
+      - sign-popular-package
+      - upload-popular-package
+      - build-popular-package-failure
+    if: ${{ always() && github.ref == 'refs/heads/builds' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # dispatch cronjob.yml
+    steps:
+      - name: Dispatch cronjob.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run cronjob.yml --ref main
