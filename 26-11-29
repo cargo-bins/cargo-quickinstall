@@ -10,3 +10,4 @@ re_query
 quad-alsa-sys
 nextest-runner
 rustfmt
+http-server
