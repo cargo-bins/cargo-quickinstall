@@ -1,4 +1,6 @@
 name: Cronjob
+# next-build in build-package.yml reads done_run from the run name.
+run-name: Cronjob${{ inputs.done_run && format(' after {0}', inputs.done_run) || '' }}
 
 # Runs on main share one group, and GitHub cancels a pending run when another
 # one queues behind it, so the schedule and the builds start one run at a time.
