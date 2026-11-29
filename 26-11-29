@@ -9,3 +9,4 @@ openpty
 commit_verify
 hurlfmt
 hurlfmt
+rime-cli
