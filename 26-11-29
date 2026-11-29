@@ -3,3 +3,4 @@ sea-streamer-stdio
 rustfmt-nightly
 sqlx-cli
 sqlx-cli
+miden-core-lib
