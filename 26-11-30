@@ -6,3 +6,4 @@ socketcan
 proof-of-sql
 industrial-io
 datavzrd
+opencv-binding-generator
