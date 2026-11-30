@@ -3,3 +3,4 @@ unic-langid-impl
 cosmwasm-check
 gpgme
 minicbor
+wasm-opt
