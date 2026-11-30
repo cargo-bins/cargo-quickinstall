@@ -4,3 +4,4 @@ cosmwasm-check
 gpgme
 minicbor
 wasm-opt
+opencv-binding-generator
