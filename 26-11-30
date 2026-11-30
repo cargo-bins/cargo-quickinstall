@@ -5,3 +5,4 @@ zip-extensions
 perfcnt
 sha1collisiondetection
 sea-streamer-socket
+socketcan
