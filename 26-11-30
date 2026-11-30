@@ -5,3 +5,4 @@ liteparse
 openpty
 liteparse
 opencv-binding-generator
+binstall
