@@ -13,3 +13,4 @@ tor-geoip
 crc-fast
 ec2_instance_metadata
 zip-extensions
+wallust
