@@ -6,3 +6,4 @@ minicbor
 wasm-opt
 opencv-binding-generator
 az-snp-vtpm
+perfcnt
