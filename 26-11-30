@@ -12,3 +12,4 @@ datavzrd
 sea-streamer-socket
 crc-fast
 bpf-linker
+spl-token-cli
