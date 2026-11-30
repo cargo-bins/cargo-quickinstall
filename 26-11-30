@@ -6,3 +6,4 @@ openpty
 liteparse
 opencv-binding-generator
 binstall
+az-snp-vtpm
