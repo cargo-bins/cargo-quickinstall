@@ -15,3 +15,4 @@ bpf-linker
 spl-token-cli
 papyrus_storage
 minicbor
+lemmy_utils
