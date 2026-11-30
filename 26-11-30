@@ -17,3 +17,4 @@ zip-extensions
 bpf-linker
 az-tdx-vtpm
 papyrus_storage
+quick-junit
