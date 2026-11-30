@@ -7,3 +7,4 @@ gatekeeper 3.0.0
 openpty 0.2.0
 binstall 0.2.0
 pandora_box 0.24.0
+agentic_ssh 0.6.1
