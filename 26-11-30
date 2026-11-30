@@ -14,3 +14,4 @@ tor-geoip
 lemmy_utils
 maliput
 az-tdx-vtpm
+nextest-runner
