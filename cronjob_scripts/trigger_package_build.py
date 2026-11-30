@@ -58,7 +58,8 @@ def main():
               versions stripped)
             * popular-crates.txt (shuffled)
             * a list with just cargo-quickinstall and nothing else (if doing the weekly recheck job)
-    * shuffle the list of lists and then round-robin between each list:
+    * shuffle the list of lists, put the "failed" lists first (see ordered_queues()),
+      and then round-robin between each list:
         * take the head of the list
         * if we already tried to build this package MAX_FAILURES times in the last 7 days, skip it
           (TODO: also record the version in the failure log?)
@@ -155,7 +156,7 @@ def main():
     print("Queues:")
     for queue in queues:
         print(f"{queue.target} {queue.type}: {len(queue.queue)} items")
-    random.shuffle(queues)
+    queues = ordered_queues(queues)
 
     max_index = min(max(len(q.queue) for q in queues), MAX_CHECKS_PER_QUEUE)
     max_triggers = int(
@@ -177,6 +178,20 @@ def main():
     print(
         f"Checked {max_index} crates per queue ({len(queues)} queues) and triggered {len(triggered)} builds, exiting"
     )
+
+
+# A run triggers a few builds and usually stops within the first crate of each queue, so the
+# queues that come first get most of the builds.
+def ordered_queues(queues: list[QueueInfo]) -> list[QueueInfo]:
+    """
+    Shuffles the queues, then puts the "failed" ones first. Someone installed those crates from
+    source in the last day, so they need a build the most, and install reports drop out of the
+    queue after a day.
+    """
+    queues = random.sample(queues, len(queues))
+    # sort() is stable, so the shuffle still decides the order of the other queues.
+    queues.sort(key=lambda queue: queue.type != "failed")
+    return queues
 
 
 def get_builds_in_flight() -> set[tuple[str, str]]:
