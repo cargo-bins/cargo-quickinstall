@@ -8,3 +8,4 @@ sea-streamer-socket
 socketcan
 tree_magic
 gpgme
+nitro-tpm-attest
