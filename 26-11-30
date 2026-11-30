@@ -10,3 +10,4 @@ perfcnt
 process_viewer
 datavzrd
 sea-streamer-socket
+crc-fast
