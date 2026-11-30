@@ -5,3 +5,4 @@ zip-extensions
 lance
 sha1collisiondetection
 sea-streamer-socket
+tor-geoip
