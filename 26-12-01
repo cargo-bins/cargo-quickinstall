@@ -6,3 +6,4 @@ xet-data
 buck2
 spl-token-cli
 sass-rs
+alsa-sys
