@@ -3,3 +3,4 @@ rdst
 rmesg
 container-device-interface
 raw-cpuid
+sea-streamer-redis
