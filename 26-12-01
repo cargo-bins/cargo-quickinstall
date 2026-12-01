@@ -3,3 +3,4 @@ lingua
 container-device-interface
 sass-rs
 dbus-codegen
+nvim-rs
