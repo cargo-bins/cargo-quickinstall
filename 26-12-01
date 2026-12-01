@@ -5,3 +5,4 @@ sequoia-sq
 rust_iso3166
 micromegas-perfetto
 alsa-sys
+libbpf-cargo
