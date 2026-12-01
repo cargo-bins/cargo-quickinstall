@@ -2,3 +2,4 @@ libcst
 rdst
 rmesg
 container-device-interface
+raw-cpuid
