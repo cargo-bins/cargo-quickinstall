@@ -3,3 +3,4 @@ rust_iso3166
 alsa-sys
 solana-genesis
 libbpf-cargo
+sp1-prover
