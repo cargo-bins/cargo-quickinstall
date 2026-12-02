@@ -9,3 +9,4 @@ sn_node_rpc_client
 remove_dir_all
 httm
 raw-cpuid
+z3tracer
