@@ -11,3 +11,4 @@ proof-of-sql
 holochain_cli_sandbox
 rusteron-media-driver
 project_init
+sp1-core-executor-runner-binary
