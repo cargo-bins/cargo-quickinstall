@@ -13,3 +13,4 @@ pyo3_bindgen_cli
 paru
 llmman
 mucad-viewer
+binwalk
