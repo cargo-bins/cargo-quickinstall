@@ -4,3 +4,4 @@ anpa
 maliput
 proof-of-sql
 honggfuzz
+ec2_instance_metadata
