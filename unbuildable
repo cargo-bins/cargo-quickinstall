@@ -5,3 +5,4 @@ wmi 0.18.4
 openpty 0.2.0
 xremap 0.15.19
 container-device-interface 1.1.1
+netscanner 0.7.3
