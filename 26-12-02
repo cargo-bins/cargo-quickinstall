@@ -6,3 +6,4 @@ proof-of-sql
 honggfuzz
 ec2_instance_metadata
 sn_node_rpc_client
+remove_dir_all
