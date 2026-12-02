@@ -17,3 +17,4 @@ gix-testtools
 tendermint-abci
 east-asian-width
 rustbus
+minicbor
