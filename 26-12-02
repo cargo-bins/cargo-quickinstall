@@ -11,3 +11,4 @@ bmputil
 tetris-io
 proof-of-sql
 paru
+pyo3_bindgen_cli
