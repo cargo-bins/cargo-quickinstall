@@ -7,3 +7,4 @@ liteparse
 ducc-sys
 tetris-io
 tree-sitter-cli
+pyo3_bindgen_cli
