@@ -11,3 +11,4 @@ wallust 3.5.1
 dotenvy 0.15.7
 honggfuzz 0.5.63
 syd 3.60.0
+rustbus 0.19.3
