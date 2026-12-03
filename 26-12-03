@@ -5,3 +5,4 @@ crc-fast
 remove_dir_all
 cargo-flash
 cargo-flash
+opendata-log
