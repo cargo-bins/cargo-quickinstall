@@ -2,3 +2,4 @@ east-asian-width
 papyrus_storage
 virtiofsd
 crc-fast
+remove_dir_all
