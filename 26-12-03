@@ -2,3 +2,4 @@ gpgme
 parquet
 solana-genesis
 rtx-cli
+crc-fast
