@@ -3,3 +3,4 @@ papyrus_storage
 virtiofsd
 crc-fast
 remove_dir_all
+cargo-flash
