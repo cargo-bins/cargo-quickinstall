@@ -9,3 +9,4 @@ libublk
 dbus-codegen
 sequoia-policy-config
 cef
+crypto-cli-tools
