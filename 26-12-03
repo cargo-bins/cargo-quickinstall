@@ -3,3 +3,4 @@ pwasm-utils
 tectonic
 virtiofsd
 rtx-cli
+dbus-codegen
