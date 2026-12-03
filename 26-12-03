@@ -3,3 +3,4 @@ az-snp-vtpm
 socketcan
 agave-xdp-ebpf
 cef
+cargo-spellcheck
