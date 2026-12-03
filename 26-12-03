@@ -3,3 +3,4 @@ papyrus_storage
 cargo-afl
 forc
 libcst
+weld-codegen
