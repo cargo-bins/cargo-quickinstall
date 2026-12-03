@@ -9,3 +9,4 @@ az-tdx-vtpm
 rosenpass
 crc-fast
 micromegas-perfetto
+dbus-codegen
