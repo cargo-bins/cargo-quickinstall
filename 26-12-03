@@ -9,3 +9,4 @@ libublk
 remove_dir_all
 borsh
 qsv
+helius-laserstream
