@@ -4,3 +4,4 @@ parquet
 libcst
 mitts
 pgmq
+cargo-spellcheck
