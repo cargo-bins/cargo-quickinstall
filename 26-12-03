@@ -5,3 +5,4 @@ agave-xdp-ebpf
 cef
 cargo-spellcheck
 libublk
+rtx-cli
