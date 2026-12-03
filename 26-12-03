@@ -2,3 +2,4 @@ statime-linux
 agave-xdp-ebpf
 patch-crate
 pwasm-utils
+wmi

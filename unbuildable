@@ -6,3 +6,4 @@ xremap 0.15.19
 container-device-interface 1.1.1
 rls-rustc 0.5.0
 statime-linux 0.5.0
+wmi 0.18.4
