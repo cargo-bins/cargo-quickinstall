@@ -13,3 +13,4 @@ container-device-interface 1.1.1
 gungraun-runner 0.20.1
 cargo-sloc 0.1.8
 rustbus 0.19.3
+qsv 16.1.0

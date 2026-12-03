@@ -13,3 +13,4 @@ libublk
 remove_dir_all
 re_grpc_server
 iroh-gossip
+qsv
