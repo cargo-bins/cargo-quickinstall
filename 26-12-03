@@ -3,3 +3,4 @@ agave-xdp-ebpf
 patch-crate
 pwasm-utils
 wmi
+rosenpass
