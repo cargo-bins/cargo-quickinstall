@@ -4,3 +4,4 @@ cargo-afl
 forc
 libcst
 weld-codegen
+solana-genesis
