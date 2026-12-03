@@ -5,3 +5,4 @@ pwasm-utils
 wmi
 rosenpass
 defguard_boringtun
+az-tdx-vtpm
