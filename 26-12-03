@@ -15,3 +15,4 @@ re_grpc_server
 iroh-gossip
 qsv
 lair_keystore
+helius-laserstream
