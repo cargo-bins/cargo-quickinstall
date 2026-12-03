@@ -24,3 +24,4 @@ age-plugin-yubikey
 cargo-flash
 cargo-flash
 qmassa
+rtx-cli
