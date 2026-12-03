@@ -7,3 +7,4 @@ weld-codegen
 solana-genesis
 libublk
 dbus-codegen
+sequoia-policy-config
