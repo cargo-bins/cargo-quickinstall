@@ -6,3 +6,4 @@ libcst
 weld-codegen
 solana-genesis
 libublk
+dbus-codegen
