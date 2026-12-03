@@ -6,3 +6,4 @@ mitts
 pgmq
 cargo-spellcheck
 libublk
+remove_dir_all
