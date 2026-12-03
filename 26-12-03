@@ -8,3 +8,4 @@ defguard_boringtun
 az-tdx-vtpm
 rosenpass
 crc-fast
+micromegas-perfetto
