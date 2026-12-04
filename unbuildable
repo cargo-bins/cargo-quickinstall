@@ -15,3 +15,4 @@ cargo-sloc 0.1.8
 rustbus 0.19.3
 qsv 16.1.0
 rzup 0.6.0
+quad-alsa-sys 0.3.2
