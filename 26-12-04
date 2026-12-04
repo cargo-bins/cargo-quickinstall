@@ -2,3 +2,4 @@ iroh-gossip
 crc-fast
 gluesql
 alacritty
+nextest-runner
