@@ -156,7 +156,8 @@ export OPENSSL_STATIC=1
 # The sandbox image has a static OpenSSL 3 and 4 for each Linux target, see
 # sandbox/Dockerfile. build_and_install points openssl-sys at one of them
 # through <TARGET>_OPENSSL_DIR, and the one for the build machine through
-# X86_64_UNKNOWN_LINUX_GNU_OPENSSL_DIR.
+# X86_64_UNKNOWN_LINUX_GNU_OPENSSL_DIR, rather than OPENSSL_DIR, which would
+# give both the same one.
 if [ -d "/opt/openssl/3/$TARGET_ARCH" ]; then
     openssl_dir_var="$(tr 'a-z-' 'A-Z_' <<<"$TARGET_ARCH")_OPENSSL_DIR"
 fi
