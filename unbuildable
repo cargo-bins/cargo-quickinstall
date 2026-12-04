@@ -13,3 +13,4 @@ honggfuzz 0.5.63
 syd 3.60.0
 rustbus 0.19.3
 dotenv 0.15.0
+coldsnap 0.12.0
