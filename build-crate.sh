@@ -78,11 +78,11 @@ openssl_sys_version() {
 
 # openssl-sys can use AWS-LC through the aws-lc-sys crate instead of an OpenSSL
 # installation, with its aws-lc feature, since 0.9.107. Where the target has
-# no OpenSSL, neither the sandbox's nor the build machine's own (Homebrew's on
-# macOS, which only has it for the build machine's target), fetch_crate puts
-# copies of the crate's openssl-sys with that feature on by default in
-# $aws_lc_dir, and a config that patches them in at $aws_lc_config, and build
-# falls back to that when the build fails.
+# no OpenSSL, neither the sandbox's nor Homebrew's, which openssl-sys only
+# looks for when not cross-compiling, fetch_crate puts copies of the crate's
+# openssl-sys with that feature on by default in $aws_lc_dir, and a config
+# that patches them in at $aws_lc_config, and build falls back to that when
+# the build fails.
 aws_lc_dir="${CARGO_HOME:-$HOME/.cargo}/quickinstall-aws-lc"
 aws_lc_config="$aws_lc_dir.toml"
 
@@ -173,7 +173,7 @@ EOF
     ) || true
 
     if [ ! -d "/opt/openssl/3/$TARGET_ARCH" ] &&
-        [ "$TARGET_ARCH" != "$(rustc -vV | sed -n 's/^host: //p')" ]; then
+        [ "$TARGET_ARCH" != "$(rustc --print host-tuple)" ]; then
         prepare_aws_lc "$src" "$work/Cargo.lock"
     fi
 
