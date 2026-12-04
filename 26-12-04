@@ -16,3 +16,4 @@ nextest-runner
 az-snp-vtpm
 kondo-ui
 kondo-ui
+fuzz
