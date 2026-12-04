@@ -55,6 +55,9 @@ function Initialize-AwsLc($versions, $manifest, $crateLock) {
         if (-not ($version -match '^0\.9\.(\d+)$' -and [int]$Matches[1] -ge 107)) { continue }
         $crateFile = [IO.Directory]::EnumerateFiles((Join-Path $env:CARGO_HOME 'registry\cache'), "openssl-sys-$version.crate", 'AllDirectories') |
             Select-Object -First 1
+        # The fetch with the crate's lockfile fails when it is out of date,
+        # and then --locked fails too.
+        if (-not $crateFile) { continue }
         $null = [IO.Directory]::CreateDirectory($awsLcDir)
         $stream = [IO.File]::OpenRead($crateFile)
         try {

@@ -78,9 +78,11 @@ openssl_sys_version() {
 
 # openssl-sys can use AWS-LC through the aws-lc-sys crate instead of an OpenSSL
 # installation, with its aws-lc feature, since 0.9.107. Where the target has
-# no OpenSSL, fetch_crate puts copies of the crate's openssl-sys with that
-# feature on by default in $aws_lc_dir, and a config that patches them in at
-# $aws_lc_config, and build falls back to that when the build fails.
+# no OpenSSL, neither the sandbox's nor the build machine's own (Homebrew's on
+# macOS, which only has it for the build machine's target), fetch_crate puts
+# copies of the crate's openssl-sys with that feature on by default in
+# $aws_lc_dir, and a config that patches them in at $aws_lc_config, and build
+# falls back to that when the build fails.
 aws_lc_dir="${CARGO_HOME:-$HOME/.cargo}/quickinstall-aws-lc"
 aws_lc_config="$aws_lc_dir.toml"
 
@@ -96,6 +98,11 @@ prepare_aws_lc() {
             continue
         fi
         crate_file="$(find "${CARGO_HOME:-$HOME/.cargo}/registry/cache" -name "openssl-sys-$version.crate" | head -n 1)"
+        # The fetch with the crate's lockfile fails when it is out of date,
+        # and then `--locked` fails too.
+        if [ -z "$crate_file" ]; then
+            continue
+        fi
         mkdir -p "$aws_lc_dir"
         tar -xzf "$crate_file" -C "$aws_lc_dir"
         awk '{ print } $0 == "[features]" { print "default = [\"aws-lc\"]" }' \
@@ -165,7 +172,8 @@ EOF
         cargo fetch --locked --manifest-path "$src/Cargo.toml"
     ) || true
 
-    if [ ! -d "/opt/openssl/3/$TARGET_ARCH" ]; then
+    if [ ! -d "/opt/openssl/3/$TARGET_ARCH" ] &&
+        [ "$TARGET_ARCH" != "$(rustc -vV | sed -n 's/^host: //p')" ]; then
         prepare_aws_lc "$src" "$work/Cargo.lock"
     fi
 
