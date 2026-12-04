@@ -4,3 +4,4 @@ mdbook-latex
 cargo-public-api
 patch-crate
 dioxus-cli
+keepass
