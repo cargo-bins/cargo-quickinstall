@@ -155,8 +155,9 @@ export CARGO_PROFILE_RELEASE_DEBUG=false
 export OPENSSL_STATIC=1
 # The sandbox image has a static OpenSSL 3 and 4 for each Linux target, see
 # sandbox/Dockerfile. build_and_install points openssl-sys at one of them
-# through <TARGET>_OPENSSL_DIR, which unlike OPENSSL_DIR leaves alone any
-# openssl-sys that build scripts need for the host.
+# through <TARGET>_OPENSSL_DIR, and the one for the build machine through
+# X86_64_UNKNOWN_LINUX_GNU_OPENSSL_DIR, rather than OPENSSL_DIR, which would
+# give both the same one.
 if [ -d "/opt/openssl/3/$TARGET_ARCH" ]; then
     openssl_dir_var="$(tr 'a-z-' 'A-Z_' <<<"$TARGET_ARCH")_OPENSSL_DIR"
 fi
@@ -210,6 +211,10 @@ build_and_install() {
         local major
         major="$(openssl_major "$(cat "$openssl_sys_state.$lockfile" 2>/dev/null)")"
         export "$openssl_dir_var=/opt/openssl/$major/$TARGET_ARCH"
+        # And for the build machine, for openssl-sys in proc macros and build
+        # scripts, such as sqlx-macros'. There is only one openssl-sys, as it
+        # sets `links`, so it takes the same major version.
+        export X86_64_UNKNOWN_LINUX_GNU_OPENSSL_DIR="/opt/openssl/$major/x86_64-unknown-linux-gnu"
         echo "Using OpenSSL $major"
     fi
     # shellcheck disable=SC2086

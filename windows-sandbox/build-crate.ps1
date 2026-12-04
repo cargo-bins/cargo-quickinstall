@@ -111,6 +111,10 @@ $env:CARGO_TARGET_DIR = Join-Path $env:HOME 't'
 $env:CARGO_PROFILE_RELEASE_CODEGEN_UNITS = '1'
 $env:CARGO_PROFILE_RELEASE_LTO = 'fat'
 $env:OPENSSL_STATIC = '1'
+# aws-lc-sys needs NASM for x86_64 Windows unless the crate turns on its
+# prebuilt-nasm feature, as rustls does. Use the prebuilt objects that come
+# with the crate for every crate.
+$env:AWS_LC_SYS_PREBUILT_NASM = '1'
 $env:CARGO_REGISTRIES_CRATES_IO_PROTOCOL = 'sparse'
 
 function Invoke-CargoInstall($features) {
