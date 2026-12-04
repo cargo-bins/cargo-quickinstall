@@ -7,3 +7,4 @@ bp-core
 az-snp-vtpm
 ducc-sys
 spider_cli
+raw-cpuid
