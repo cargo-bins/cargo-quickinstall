@@ -78,28 +78,41 @@ openssl_sys_version() {
 
 # openssl-sys can use AWS-LC through the aws-lc-sys crate instead of an OpenSSL
 # installation, with its aws-lc feature, since 0.9.107. Where the target has
-# no OpenSSL, fetch_crate puts a copy of the crate's openssl-sys with that
-# feature on by default in $aws_lc_dir, and a config that patches it in at
-# $aws_lc_config, and build falls back to it when the build fails.
+# no OpenSSL, fetch_crate puts copies of the crate's openssl-sys with that
+# feature on by default in $aws_lc_dir, and a config that patches them in at
+# $aws_lc_config, and build falls back to that when the build fails.
 aws_lc_dir="${CARGO_HOME:-$HOME/.cargo}/quickinstall-aws-lc"
 aws_lc_config="$aws_lc_dir.toml"
 
-# Prepares $aws_lc_dir and $aws_lc_config for openssl-sys $1, if it has the
-# aws-lc feature, and downloads aws-lc-sys for the crate at $2.
+# Prepares $aws_lc_dir and $aws_lc_config for each version of openssl-sys
+# that fetch_crate found which has the aws-lc feature, and downloads what the
+# crate in $1 then needs with the fresh lockfile there and with the crate's
+# own, saved at $2, if it has one.
 prepare_aws_lc() {
-    local crate_file
+    local version crate_file patch=""
     rm -rf "$aws_lc_dir" "$aws_lc_config"
-    if ! [[ "$1" =~ ^0\.9\.([0-9]+)$ ]] || ((BASH_REMATCH[1] < 107)); then
+    while read -r version; do
+        if ! [[ "$version" =~ ^0\.9\.([0-9]+)$ ]] || ((BASH_REMATCH[1] < 107)); then
+            continue
+        fi
+        crate_file="$(find "${CARGO_HOME:-$HOME/.cargo}/registry/cache" -name "openssl-sys-$version.crate" | head -n 1)"
+        mkdir -p "$aws_lc_dir"
+        tar -xzf "$crate_file" -C "$aws_lc_dir"
+        awk '{ print } $0 == "[features]" { print "default = [\"aws-lc\"]" }' \
+            "$aws_lc_dir/openssl-sys-$version/Cargo.toml" >"$aws_lc_dir/Cargo.toml"
+        mv "$aws_lc_dir/Cargo.toml" "$aws_lc_dir/openssl-sys-$version/Cargo.toml"
+        # Cargo patches several versions of a package under different names.
+        patch+="'openssl-sys-$version' = { package = 'openssl-sys', path = '$aws_lc_dir/openssl-sys-$version' }"$'\n'
+    done < <(sort -u "$openssl_sys_state".* 2>/dev/null)
+    if [ -z "$patch" ]; then
         return
     fi
-    crate_file="$(find "${CARGO_HOME:-$HOME/.cargo}/registry/cache" -name "openssl-sys-$1.crate" | head -n 1)"
-    mkdir -p "$aws_lc_dir"
-    tar -xzf "$crate_file" -C "$aws_lc_dir"
-    awk '{ print } $0 == "[features]" { print "default = [\"aws-lc\"]" }' \
-        "$aws_lc_dir/openssl-sys-$1/Cargo.toml" >"$aws_lc_dir/Cargo.toml"
-    mv "$aws_lc_dir/Cargo.toml" "$aws_lc_dir/openssl-sys-$1/Cargo.toml"
-    printf "[patch.crates-io]\nopenssl-sys = { path = '%s' }\n" "$aws_lc_dir/openssl-sys-$1" >"$aws_lc_config"
-    (cd / && cargo fetch --manifest-path "$2" --config "$aws_lc_config") || true
+    printf '[patch.crates-io]\n%s' "$patch" >"$aws_lc_config"
+    (cd / && cargo fetch --manifest-path "$1/Cargo.toml" --config "$aws_lc_config") || true
+    if [ -f "$2" ]; then
+        cp "$2" "$1/Cargo.lock"
+        (cd / && cargo fetch --manifest-path "$1/Cargo.toml" --config "$aws_lc_config") || true
+    fi
 }
 
 # Downloads $CRATE@$VERSION and every package that `cargo install` can need
@@ -109,7 +122,7 @@ prepare_aws_lc() {
 # cargo reads .cargo/config.toml from the current directory up: a config in
 # the crate could otherwise set a rustc wrapper and run code here.
 fetch_crate() {
-    local work crate_file src version
+    local work crate_file src
     work="$(mktemp -d 2>/dev/null || mktemp -d -t 'cargo-fetch')"
 
     # The crate itself, and its index entry, through a package that depends
@@ -138,6 +151,7 @@ EOF
     if [ -f "$src/Cargo.lock" ]; then
         openssl_sys_version "$src/Cargo.lock" >"$openssl_sys_state.locked"
         (cd / && cargo fetch --locked --manifest-path "$src/Cargo.toml") || true
+        cp "$src/Cargo.lock" "$work/Cargo.lock"
     fi
 
     # And what it builds with without --locked: a fresh resolution, which,
@@ -152,9 +166,7 @@ EOF
     ) || true
 
     if [ ! -d "/opt/openssl/3/$TARGET_ARCH" ]; then
-        version="$(cat "$openssl_sys_state.locked" 2>/dev/null || true)"
-        [ -n "$version" ] || version="$(cat "$openssl_sys_state.unlocked" 2>/dev/null || true)"
-        prepare_aws_lc "$version" "$src/Cargo.toml"
+        prepare_aws_lc "$src" "$work/Cargo.lock"
     fi
 
     rm -rf "$work"
