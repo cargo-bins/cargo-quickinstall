@@ -3,3 +3,4 @@ mdbook-latex
 mdbook-latex
 cargo-public-api
 patch-crate
+dioxus-cli
