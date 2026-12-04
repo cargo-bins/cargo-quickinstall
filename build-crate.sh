@@ -76,6 +76,32 @@ openssl_sys_version() {
     sed -n '/^name = "openssl-sys"$/{n;s/^version = "\(.*\)"$/\1/p;}' "$1" | head -n 1
 }
 
+# openssl-sys can use AWS-LC through the aws-lc-sys crate instead of an OpenSSL
+# installation, with its aws-lc feature, since 0.9.107. Where the target has
+# no OpenSSL, fetch_crate puts a copy of the crate's openssl-sys with that
+# feature on by default in $aws_lc_dir, and a config that patches it in at
+# $aws_lc_config, and build falls back to it when the build fails.
+aws_lc_dir="${CARGO_HOME:-$HOME/.cargo}/quickinstall-aws-lc"
+aws_lc_config="$aws_lc_dir.toml"
+
+# Prepares $aws_lc_dir and $aws_lc_config for openssl-sys $1, if it has the
+# aws-lc feature, and downloads aws-lc-sys for the crate at $2.
+prepare_aws_lc() {
+    local crate_file
+    rm -rf "$aws_lc_dir" "$aws_lc_config"
+    if ! [[ "$1" =~ ^0\.9\.([0-9]+)$ ]] || ((BASH_REMATCH[1] < 107)); then
+        return
+    fi
+    crate_file="$(find "${CARGO_HOME:-$HOME/.cargo}/registry/cache" -name "openssl-sys-$1.crate" | head -n 1)"
+    mkdir -p "$aws_lc_dir"
+    tar -xzf "$crate_file" -C "$aws_lc_dir"
+    awk '{ print } $0 == "[features]" { print "default = [\"aws-lc\"]" }' \
+        "$aws_lc_dir/openssl-sys-$1/Cargo.toml" >"$aws_lc_dir/Cargo.toml"
+    mv "$aws_lc_dir/Cargo.toml" "$aws_lc_dir/openssl-sys-$1/Cargo.toml"
+    printf "[patch.crates-io]\nopenssl-sys = { path = '%s' }\n" "$aws_lc_dir/openssl-sys-$1" >"$aws_lc_config"
+    (cd / && cargo fetch --manifest-path "$2" --config "$aws_lc_config") || true
+}
+
 # Downloads $CRATE@$VERSION and every package that `cargo install` can need
 # for it, with or without --locked and with any features, into CARGO_HOME.
 #
@@ -83,7 +109,7 @@ openssl_sys_version() {
 # cargo reads .cargo/config.toml from the current directory up: a config in
 # the crate could otherwise set a rustc wrapper and run code here.
 fetch_crate() {
-    local work crate_file src
+    local work crate_file src version
     work="$(mktemp -d 2>/dev/null || mktemp -d -t 'cargo-fetch')"
 
     # The crate itself, and its index entry, through a package that depends
@@ -124,6 +150,12 @@ EOF
         openssl_sys_version "$src/Cargo.lock" >"$openssl_sys_state.unlocked"
         cargo fetch --locked --manifest-path "$src/Cargo.toml"
     ) || true
+
+    if [ ! -d "/opt/openssl/3/$TARGET_ARCH" ]; then
+        version="$(cat "$openssl_sys_state.locked" 2>/dev/null || true)"
+        [ -n "$version" ] || version="$(cat "$openssl_sys_state.unlocked" 2>/dev/null || true)"
+        prepare_aws_lc "$version" "$src/Cargo.toml"
+    fi
 
     rm -rf "$work"
 }
@@ -228,8 +260,17 @@ build_and_install() {
 }
 
 # Some crates are published without a lockfile, so fallback to no `--locked`
-# just in case of spurious failure.
-build_and_install '--locked' || build_and_install
+# just in case of spurious failure. Then, if fetch_crate prepared it, with
+# openssl-sys on AWS-LC.
+build() {
+    build_and_install '--locked' || build_and_install || {
+        [ -f "$aws_lc_config" ] &&
+            echo "Building again with openssl-sys on AWS-LC" &&
+            { build_and_install "--locked --config $aws_lc_config" ||
+                build_and_install "--config $aws_lc_config"; }
+    }
+}
+build
 
 # Collect binaries
 CARGO_BIN_DIR="${CARGO_ROOT}/bin"
@@ -271,7 +312,7 @@ if [ -z "$BINARIES" ]; then
         echo "Building again with the features that bin \"$CRATE\" needs: $required_features"
         features="${features:+$features,}$required_features"
         feature_flag="--features"
-        build_and_install '--locked' || build_and_install
+        build
         BINARIES=$(collect_binaries)
     fi
 fi

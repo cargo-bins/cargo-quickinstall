@@ -32,6 +32,39 @@ $null = [IO.Directory]::CreateDirectory($env:TEMP), [IO.Directory]::CreateDirect
 $cargo = Join-Path $env:CARGO_HOME 'bin\cargo.exe'
 $rustup = Join-Path $env:CARGO_HOME 'bin\rustup.exe'
 
+# Like build-crate.sh, Invoke-FetchCrate puts a copy of the crate's openssl-sys
+# with its aws-lc feature on by default in $awsLcDir, and a config that patches
+# it in at $awsLcConfig, and Invoke-CargoInstall falls back to it when the
+# build fails. Windows has no OpenSSL, so this is for every crate.
+$awsLcDir = Join-Path $env:CARGO_HOME 'quickinstall-aws-lc'
+$awsLcConfig = "$awsLcDir.toml"
+
+# The version of openssl-sys in the lockfile $lock, if it has one.
+function Get-OpensslSysVersion($lock) {
+    if ([IO.File]::ReadAllText($lock) -match '(?m)^name = "openssl-sys"\r?\nversion = "([^"]+)"') { $Matches[1] }
+}
+
+# Prepares $awsLcDir and $awsLcConfig for openssl-sys $version, if it has the
+# aws-lc feature (0.9.107 and later), and downloads aws-lc-sys for $manifest.
+function Initialize-AwsLc($version, $manifest) {
+    if ([IO.File]::Exists($awsLcConfig)) { [IO.File]::Delete($awsLcConfig) }
+    if (-not ($version -match '^0\.9\.(\d+)$' -and [int]$Matches[1] -ge 107)) { return }
+    $crateFile = [IO.Directory]::EnumerateFiles((Join-Path $env:CARGO_HOME 'registry\cache'), "openssl-sys-$version.crate", 'AllDirectories') |
+        Select-Object -First 1
+    $null = [IO.Directory]::CreateDirectory($awsLcDir)
+    $stream = [IO.File]::OpenRead($crateFile)
+    try {
+        $gzip = [IO.Compression.GZipStream]::new($stream, [IO.Compression.CompressionMode]::Decompress)
+        [Formats.Tar.TarFile]::ExtractToDirectory($gzip, $awsLcDir, $true)
+    } finally { $stream.Dispose() }
+    $opensslSys = Join-Path $awsLcDir "openssl-sys-$version"
+    $opensslSysManifest = Join-Path $opensslSys 'Cargo.toml'
+    $text = [IO.File]::ReadAllText($opensslSysManifest) -replace '(?m)^\[features\]\r?$', "`$0`ndefault = [`"aws-lc`"]"
+    [IO.File]::WriteAllText($opensslSysManifest, $text)
+    [IO.File]::WriteAllText($awsLcConfig, "[patch.crates-io]`nopenssl-sys = { path = '$opensslSys' }`n")
+    & $cargo fetch --manifest-path $manifest --config $awsLcConfig
+}
+
 # Downloads the crate and every package that `cargo install` can need for it,
 # with or without --locked and with any features, into CARGO_HOME, like
 # fetch_crate in build-crate.sh. cargo runs in the current directory, which
@@ -72,8 +105,10 @@ $env:CRATE = "=$env:VERSION"
     $src = Join-Path $extracted "$env:CRATE-$env:VERSION"
     $manifest = Join-Path $src 'Cargo.toml'
     $lock = Join-Path $src 'Cargo.lock'
+    $opensslSysVersion = $null
     if ([IO.File]::Exists($lock)) {
         & $cargo fetch --locked --manifest-path $manifest
+        $opensslSysVersion = Get-OpensslSysVersion $lock
         [IO.File]::Delete($lock)
     }
 
@@ -81,7 +116,11 @@ $env:CRATE = "=$env:VERSION"
     # with the crate as the root, covers all its features. If that fails,
     # the build still has what the package above resolved.
     & $cargo generate-lockfile --manifest-path $manifest
-    if (-not $LASTEXITCODE) { & $cargo fetch --locked --manifest-path $manifest }
+    if (-not $LASTEXITCODE) {
+        if (-not $opensslSysVersion) { $opensslSysVersion = Get-OpensslSysVersion $lock }
+        & $cargo fetch --locked --manifest-path $manifest
+    }
+    Initialize-AwsLc $opensslSysVersion $manifest
     [IO.Directory]::Delete($work, $true)
     $global:LASTEXITCODE = 0
 }
@@ -123,9 +162,16 @@ function Invoke-CargoInstall($features) {
     if ($features) { $installArgs += '--features', $features }
 
     # Some crates are published without a lockfile, so fall back to no `--locked`
-    # just in case of spurious failure.
+    # just in case of spurious failure. Then, if Invoke-FetchCrate prepared it,
+    # with openssl-sys on AWS-LC.
     & $cargo @installArgs --locked
-    if ($LASTEXITCODE) { Invoke-Native $cargo @installArgs }
+    if (-not $LASTEXITCODE) { return }
+    & $cargo @installArgs
+    if (-not $LASTEXITCODE) { return }
+    if (-not [IO.File]::Exists($awsLcConfig)) { throw "cargo exited with $LASTEXITCODE" }
+    'Building again with openssl-sys on AWS-LC' | Out-Host
+    & $cargo @installArgs --locked --config $awsLcConfig
+    if ($LASTEXITCODE) { Invoke-Native $cargo @installArgs --config $awsLcConfig }
 }
 
 # Returns the names of the binaries that were installed. A function's output
