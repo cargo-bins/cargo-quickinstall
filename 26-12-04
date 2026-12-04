@@ -8,3 +8,4 @@ quad-alsa-sys
 ripsecrets
 mdbook-katex
 coldsnap
+nextest-runner
