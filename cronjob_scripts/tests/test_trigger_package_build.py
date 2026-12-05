@@ -111,6 +111,16 @@ class TestTriggerBuilds(unittest.TestCase):
         )
         self.assertEqual(skipped, 1)
 
+    def test_stops_after_max_skipped(self):
+        def trigger(queue, index, triggered, in_flight):
+            raise requests.HTTPError("503 Server Error")
+
+        queues = [QueueInfo(type="failed", target="a", queue=[])]
+        with mock.patch.object(trigger_package_build, "trigger_for_target", trigger):
+            triggered, skipped = trigger_builds(queues, 100, 3, set())
+        self.assertEqual(triggered, set())
+        self.assertEqual(skipped, trigger_package_build.MAX_SKIPPED)
+
     def test_stops_at_max_triggers(self):
         def trigger(queue, index, triggered, in_flight):
             triggered.add(("ripgrep", str(index), queue.target))

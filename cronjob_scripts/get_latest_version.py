@@ -68,7 +68,7 @@ def get_latest_version(
     """
     url = get_index_url(crate)
 
-    response = _session.get(url)
+    response = _session.get(url, timeout=30)
     if response.status_code == 404:
         print(f"No crate named {crate}")
         return None
