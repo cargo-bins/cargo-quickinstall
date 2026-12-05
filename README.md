@@ -1,6 +1,7 @@
 # cargo-quickinstall
 
 [![Crates.io](https://img.shields.io/crates/v/cargo-quickinstall.svg)](https://crates.io/crates/cargo-quickinstall)
+[![Self-Build](https://github.com/cargo-bins/cargo-quickinstall/actions/workflows/selfbuild.yml/badge.svg?branch=main)](https://github.com/cargo-bins/cargo-quickinstall/actions/workflows/selfbuild.yml?query=branch%3Amain)
 [![Join the chat at https://gitter.im/cargo-quickinstall/community](https://badges.gitter.im/cargo-quickinstall/community.svg)](https://gitter.im/cargo-quickinstall/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 
 `cargo-quickinstall` is a bit like Homebrew's concept of [Bottles (binary packages)](https://docs.brew.sh/Bottles), but for `cargo install`.
