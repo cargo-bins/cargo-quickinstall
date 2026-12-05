@@ -76,6 +76,52 @@ openssl_sys_version() {
     sed -n '/^name = "openssl-sys"$/{n;s/^version = "\(.*\)"$/\1/p;}' "$1" | head -n 1
 }
 
+# openssl-sys can use AWS-LC through the aws-lc-sys crate instead of an OpenSSL
+# installation, with its aws-lc feature, since 0.9.107. Where the target has
+# no OpenSSL, neither the sandbox's nor Homebrew's, which openssl-sys only
+# looks for when not cross-compiling, fetch_crate puts copies of the crate's
+# openssl-sys with that feature on by default in $aws_lc_dir, and a config
+# that patches them in at $aws_lc_config, and build falls back to that when
+# the build fails.
+aws_lc_dir="${CARGO_HOME:-$HOME/.cargo}/quickinstall-aws-lc"
+aws_lc_config="$aws_lc_dir.toml"
+
+# Prepares $aws_lc_dir and $aws_lc_config for each version of openssl-sys
+# that fetch_crate found which has the aws-lc feature, and downloads what the
+# crate in $1 then needs with the fresh lockfile there and with the crate's
+# own, saved at $2, if it has one.
+prepare_aws_lc() {
+    local version crate_file patch=""
+    rm -rf "$aws_lc_dir" "$aws_lc_config"
+    while read -r version; do
+        if ! [[ "$version" =~ ^0\.9\.([0-9]+)$ ]] || ((BASH_REMATCH[1] < 107)); then
+            continue
+        fi
+        crate_file="$(find "${CARGO_HOME:-$HOME/.cargo}/registry/cache" -name "openssl-sys-$version.crate" | head -n 1)"
+        # The fetch with the crate's lockfile fails when it is out of date,
+        # and then `--locked` fails too.
+        if [ -z "$crate_file" ]; then
+            continue
+        fi
+        mkdir -p "$aws_lc_dir"
+        tar -xzf "$crate_file" -C "$aws_lc_dir"
+        awk '{ print } $0 == "[features]" { print "default = [\"aws-lc\"]" }' \
+            "$aws_lc_dir/openssl-sys-$version/Cargo.toml" >"$aws_lc_dir/Cargo.toml"
+        mv "$aws_lc_dir/Cargo.toml" "$aws_lc_dir/openssl-sys-$version/Cargo.toml"
+        # Cargo patches several versions of a package under different names.
+        patch+="'openssl-sys-$version' = { package = 'openssl-sys', path = '$aws_lc_dir/openssl-sys-$version' }"$'\n'
+    done < <(sort -u "$openssl_sys_state".* 2>/dev/null)
+    if [ -z "$patch" ]; then
+        return
+    fi
+    printf '[patch.crates-io]\n%s' "$patch" >"$aws_lc_config"
+    (cd / && cargo fetch --manifest-path "$1/Cargo.toml" --config "$aws_lc_config") || true
+    if [ -f "$2" ]; then
+        cp "$2" "$1/Cargo.lock"
+        (cd / && cargo fetch --manifest-path "$1/Cargo.toml" --config "$aws_lc_config") || true
+    fi
+}
+
 # Downloads $CRATE@$VERSION and every package that `cargo install` can need
 # for it, with or without --locked and with any features, into CARGO_HOME.
 #
@@ -112,6 +158,7 @@ EOF
     if [ -f "$src/Cargo.lock" ]; then
         openssl_sys_version "$src/Cargo.lock" >"$openssl_sys_state.locked"
         (cd / && cargo fetch --locked --manifest-path "$src/Cargo.toml") || true
+        cp "$src/Cargo.lock" "$work/Cargo.lock"
     fi
 
     # And what it builds with without --locked: a fresh resolution, which,
@@ -124,6 +171,11 @@ EOF
         openssl_sys_version "$src/Cargo.lock" >"$openssl_sys_state.unlocked"
         cargo fetch --locked --manifest-path "$src/Cargo.toml"
     ) || true
+
+    if [ ! -d "/opt/openssl/3/$TARGET_ARCH" ] &&
+        [ "$TARGET_ARCH" != "$(rustc --print host-tuple)" ]; then
+        prepare_aws_lc "$src" "$work/Cargo.lock"
+    fi
 
     rm -rf "$work"
 }
@@ -228,8 +280,17 @@ build_and_install() {
 }
 
 # Some crates are published without a lockfile, so fallback to no `--locked`
-# just in case of spurious failure.
-build_and_install '--locked' || build_and_install
+# just in case of spurious failure. Then, if fetch_crate prepared it, with
+# openssl-sys on AWS-LC.
+build() {
+    build_and_install '--locked' || build_and_install || {
+        [ -f "$aws_lc_config" ] &&
+            echo "Building again with openssl-sys on AWS-LC" &&
+            { build_and_install "--locked --config $aws_lc_config" ||
+                build_and_install "--config $aws_lc_config"; }
+    }
+}
+build
 
 # Collect binaries
 CARGO_BIN_DIR="${CARGO_ROOT}/bin"
@@ -271,7 +332,7 @@ if [ -z "$BINARIES" ]; then
         echo "Building again with the features that bin \"$CRATE\" needs: $required_features"
         features="${features:+$features,}$required_features"
         feature_flag="--features"
-        build_and_install '--locked' || build_and_install
+        build
         BINARIES=$(collect_binaries)
     fi
 fi
