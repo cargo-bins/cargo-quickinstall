@@ -4,3 +4,4 @@ sea-streamer-stdio
 h3o
 deno
 alsa-sys
+parquet
