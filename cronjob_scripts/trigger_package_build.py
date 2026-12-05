@@ -65,8 +65,8 @@ def main():
         * take the head of the list
         * if we already tried to build this package MAX_FAILURES times in the last 7 days, skip it
           (TODO: also record the version in the failure log?)
-        * if this version of the package failed on a compile error in its own source, skip it
-          for good, see get_unbuildable()
+        * if this version of the package failed on a compile error in its own source, or the
+          Sign job rejected its tarball, skip it for good, see get_unbuildable()
         * check its latest version + if we have a package built for it. If we don't have a package
           built for it, and this run did not already trigger this version for this target, trigger
           a build
@@ -167,10 +167,17 @@ def main():
     print(
         f"Checking {max_index} crates per queue ({len(queues)} queues), to trigger at most {max_triggers} builds"
     )
-    triggered = trigger_builds(queues, max_index, max_triggers, get_builds_in_flight())
-    print(
-        f"Checked up to {max_index} crates per queue ({len(queues)} queues) and triggered {len(triggered)} builds, exiting"
+    triggered, skipped = trigger_builds(
+        queues, max_index, max_triggers, get_builds_in_flight()
     )
+    print(
+        f"Checked up to {max_index} crates per queue ({len(queues)} queues), triggered {len(triggered)} builds and skipped {skipped} crates on errors, exiting"
+    )
+    # A run that triggers nothing ends the chain of batches. Fail, so that the
+    # older builds of the batch that started this run do not count it and
+    # start another, see next-build in build-package.yml.
+    if skipped and not triggered:
+        sys.exit(1)
 
 
 def trigger_builds(
@@ -178,13 +185,14 @@ def trigger_builds(
     max_index: int,
     max_triggers: int,
     in_flight: set[tuple[str, str]],
-) -> set[tuple[str, str, str]]:
+) -> tuple[set[tuple[str, str, str]], int]:
     """
     Goes through the queues a crate at a time until it has triggered `max_triggers` builds, and
-    returns them.
+    returns them and how many crates it skipped on errors.
     """
     # The queues of a target overlap: "requested" has everything in "failed".
     triggered: set[tuple[str, str, str]] = set()
+    skipped = 0
     for index in range(max_index + 1):
         for queue in queues:
             # The builds start the next run when they end, see cronjob.yml, so
@@ -194,13 +202,14 @@ def trigger_builds(
             try:
                 trigger_for_target(queue, index, triggered, in_flight)
             except (requests.RequestException, subprocess.CalledProcessError) as e:
+                skipped += 1
                 print(
                     f"::warning::Skipping a crate in {queue.target} '{queue.type}': {e}"
                 )
             time.sleep(1)
             if len(triggered) >= max_triggers:
-                return triggered
-    return triggered
+                return triggered, skipped
+    return triggered, skipped
 
 
 # A run triggers a few builds and usually stops within the first crate of each queue, so the
@@ -358,8 +367,8 @@ def get_unbuildable(tracking_worktree_path: str) -> frozenset[tuple[str, str]]:
     """
     The (crate, version) pairs in the `unbuildable` file, one "crate version" per line, which
     add-exclude.sh appends to when a build failed on a compile error in the crate's own source
-    (see root_crate_error.py). Building that version again would fail the same way, but a new
-    version gets built as usual.
+    (see root_crate_error.py), or the Sign job rejected its tarball (see check-tarball.py).
+    Building that version again would fail the same way, but a new version gets built as usual.
     """
     try:
         with open(Path(tracking_worktree_path) / "unbuildable", "r") as file:
@@ -408,7 +417,7 @@ def get_current_version_if_unbuilt(
         return None
 
     if (crate, version["vers"]) in unbuildable:
-        print(f"{crate} {version['vers']} does not compile for {target}")
+        print(f"{crate} {version['vers']} is unbuildable for {target}")
         return None
 
     tag = f"{crate}-{version['vers']}"

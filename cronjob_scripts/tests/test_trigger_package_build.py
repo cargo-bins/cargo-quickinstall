@@ -105,10 +105,11 @@ class TestTriggerBuilds(unittest.TestCase):
             for target in ["a", "b", "c"]
         ]
         with mock.patch.object(trigger_package_build, "trigger_for_target", trigger):
-            triggered = trigger_builds(queues, 0, 3, set())
+            triggered, skipped = trigger_builds(queues, 0, 3, set())
         self.assertEqual(
             triggered, {("ripgrep", "15.1.0", "b"), ("ripgrep", "15.1.0", "c")}
         )
+        self.assertEqual(skipped, 1)
 
     def test_stops_at_max_triggers(self):
         def trigger(queue, index, triggered, in_flight):
@@ -116,7 +117,9 @@ class TestTriggerBuilds(unittest.TestCase):
 
         queues = [QueueInfo(type="failed", target="a", queue=[])]
         with mock.patch.object(trigger_package_build, "trigger_for_target", trigger):
-            self.assertEqual(len(trigger_builds(queues, 10, 3, set())), 3)
+            triggered, skipped = trigger_builds(queues, 10, 3, set())
+        self.assertEqual(len(triggered), 3)
+        self.assertEqual(skipped, 0)
 
 
 class TestOrderedQueues(unittest.TestCase):
