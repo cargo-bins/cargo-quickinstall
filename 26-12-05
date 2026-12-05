@@ -5,3 +5,4 @@ commit_verify
 cargo-duplicates
 cargo
 scx_bpfland
+alsa-sys
