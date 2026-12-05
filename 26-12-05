@@ -11,3 +11,4 @@ nextest-runner
 proof-of-sql
 tree-sitter-md
 solana-validator
+rust_iso3166
