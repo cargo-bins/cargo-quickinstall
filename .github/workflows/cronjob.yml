@@ -144,8 +144,9 @@ jobs:
     runs-on: ubuntu-latest
     # Takes a few minutes. Rides out an index or GitHub outage of up to half
     # an hour, skipping the crates that hit errors, but ends a run that is
-    # stuck: it would hold the builds, see free-builds. A run that did not
-    # succeed does not hold next-build in build-package.yml back.
+    # stuck: it would hold the builds, see free-builds. If it ends having
+    # triggered nothing, only an older build of the batch that is still in
+    # flight, or the schedule, starts the builds again.
     timeout-minutes: 30
     permissions:
       contents: write # push trigger branches

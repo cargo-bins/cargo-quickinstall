@@ -34,7 +34,7 @@ class TarEntry:
 
 
 def download_tar_gz(url):
-    response = requests.get(url, stream=True)
+    response = requests.get(url, stream=True, timeout=60)
     response.raise_for_status()
 
     with tarfile.open(fileobj=response.raw, mode="r:gz") as tarball:
