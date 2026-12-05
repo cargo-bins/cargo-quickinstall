@@ -17,3 +17,4 @@ monty-proto
 libbpf-cargo
 commonware-conformance-macros
 wol-rs
+liteparse
