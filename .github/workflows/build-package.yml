@@ -145,6 +145,12 @@ jobs:
         run: rustup toolchain install stable --no-self-update --profile minimal
 
       - name: build package
+        # Nearly every build takes minutes, but some build scripts hang until
+        # the 6 hour job limit, holding a runner the whole time, and a hung
+        # build holds the next batch back, see next-build below. A step that
+        # times out fails, unlike a job that does, so the failure job below
+        # records it.
+        timeout-minutes: 90
         env:
           ALWAYS_BUILD: ${{ inputs.always_build }}
           TEMPDIR: ${{ env.BUILD_DIR }}
@@ -192,6 +198,8 @@ jobs:
     environment: signing
     permissions:
       contents: read # fetch the tarball check
+    outputs:
+      rejected: ${{ steps.check.outputs.rejected }}
     defaults:
       run:
         shell: bash
@@ -232,9 +240,16 @@ jobs:
           sparse-checkout: .github/scripts/check-tarball.py
           sparse-checkout-cone-mode: false
 
+      # A rejected tarball comes out the same on every try, so the failure
+      # job marks this version unbuildable.
       - name: Check the tarball's entries
+        id: check
         if: steps.tarball.outputs.found == 'true'
-        run: python3 -I checks/.github/scripts/check-tarball.py "$BUILD_ARCHIVE"
+        run: |
+          if ! python3 -I checks/.github/scripts/check-tarball.py "$BUILD_ARCHIVE"; then
+            echo "rejected=true" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
 
       - name: Install minisign
         if: steps.tarball.outputs.found == 'true'
@@ -349,10 +364,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
 
+  # Records a failed build, or a tarball the Sign job rejected, but not a Sign
+  # job that failed for any other reason.
   build-popular-package-failure:
     needs:
       - build-popular-package
-    if: ${{ failure() }}
+      - sign-popular-package
+    if: >-
+      ${{
+        failure()
+        && (needs.build-popular-package.result == 'failure'
+            || needs.sign-popular-package.outputs.rejected == 'true')
+      }}
     runs-on: ubuntu-latest
     permissions:
       contents: write # push the exclude list to the trigger branch
@@ -378,6 +401,7 @@ jobs:
       # its own version marked unbuildable this way.
       - name: Look for a compile error in the crate's own source
         id: root-crate-error
+        if: needs.build-popular-package.result == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -397,7 +421,7 @@ jobs:
           fi
       - name: Record failure
         env:
-          UNBUILDABLE: ${{ steps.root-crate-error.outputs.unbuildable }}
+          UNBUILDABLE: ${{ steps.root-crate-error.outputs.unbuildable == 'true' || needs.sign-popular-package.outputs.rejected == 'true' }}
         run: '"$GITHUB_WORKSPACE/cargo-quickinstall/add-exclude.sh" "$GITHUB_WORKSPACE/trigger"'
 
   # The newest build in flight on `builds` starts the cronjob when it ends, to
@@ -433,11 +457,15 @@ jobs:
           fi
           # Only count runs that will not count this build as in flight: runs
           # started by a newer build, and runs without done_run, which always
-          # trigger. The run name holds done_run, see cronjob.yml.
+          # trigger. The run name holds done_run, see cronjob.yml. Count those
+          # that succeeded in the last 2 minutes too: the list above shows a
+          # build only some seconds after it starts, so it can miss the batch
+          # such a run just triggered, and then two chains of batches run at
+          # once. A run that failed or was cancelled triggered nothing.
           active="$(gh api "repos/$GH_REPO/actions/workflows/cronjob.yml/runs?branch=main&per_page=10" \
-            --jq '[.workflow_runs[] | select(.status != "completed") | .display_title | ltrimstr("Cronjob after ") | tonumber? // infinite | select(. > (env.GITHUB_RUN_ID | tonumber))] | length')"
+            --jq '[.workflow_runs[] | select(.status != "completed" or (.conclusion == "success" and .id > (env.GITHUB_RUN_ID | tonumber) and (.updated_at | fromdateiso8601) > now - 120)) | .display_title | ltrimstr("Cronjob after ") | tonumber? // infinite | select(. > (env.GITHUB_RUN_ID | tonumber))] | length')"
           if ((active > 0)); then
-            echo "A cronjob run is already queued or running"
+            echo "A cronjob run is queued, running or just ended, and it triggers the next batch"
             exit 0
           fi
           gh workflow run cronjob.yml --ref main -f done_run="$GITHUB_RUN_ID"

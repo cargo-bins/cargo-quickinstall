@@ -12,8 +12,10 @@ exclude="$(date +'%y-%m-%d')"
 echo "${CRATE}" >>"$exclude"
 git add "$exclude"
 
-# This version failed on a compile error in its own source, so never build it
-# again, see cronjob_scripts/root_crate_error.py.
+# This version failed on a compile error in its own source, see
+# cronjob_scripts/root_crate_error.py, or the Sign job rejected its tarball,
+# see .github/scripts/check-tarball.py. Either way it never builds, so never
+# build it again.
 if [ "${UNBUILDABLE:-}" = true ]; then
     echo "${CRATE} ${VERSION}" >>unbuildable
     git add unbuildable

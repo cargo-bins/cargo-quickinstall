@@ -6,6 +6,8 @@ from typing import TypedDict
 
 import requests
 import semver
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 
 class CrateVersionDict(TypedDict):
@@ -20,6 +22,19 @@ class CrateVersionDict(TypedDict):
     name: str
     vers: str
     features: dict[str, list[str]]
+
+
+# The index answers 503 now and then, and a run that skips a crate for it
+# leaves it unbuilt until the next run picks it again.
+_session = requests.Session()
+_session.mount(
+    "https://",
+    HTTPAdapter(
+        max_retries=Retry(
+            total=3, backoff_factor=1, status_forcelist=[500, 502, 503, 504]
+        )
+    ),
+)
 
 
 def get_index_url(crate: str):
@@ -53,7 +68,7 @@ def get_latest_version(
     """
     url = get_index_url(crate)
 
-    response = requests.get(url)
+    response = _session.get(url, timeout=10)
     if response.status_code == 404:
         print(f"No crate named {crate}")
         return None
