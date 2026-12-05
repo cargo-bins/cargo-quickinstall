@@ -3,3 +3,4 @@ sea-streamer-stdio
 h3o
 alsa-sys
 parquet
+git-disjoint
