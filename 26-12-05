@@ -18,3 +18,4 @@ libbpf-cargo
 commonware-conformance-macros
 wol-rs
 liteparse
+sn_faucet
