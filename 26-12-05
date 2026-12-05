@@ -21,3 +21,4 @@ liteparse
 sn_faucet
 rav1e
 uniffi
+tokio-process
