@@ -1,12 +1,15 @@
 import unittest
 from unittest import mock
 
+import requests
+
 from cronjob_scripts import trigger_package_build
 from cronjob_scripts.trigger_package_build import (
     QueueInfo,
     get_builds_in_flight,
     is_valid_crate_name,
     ordered_queues,
+    trigger_builds,
     trigger_for_target,
 )
 from cronjob_scripts.types import CrateAndMaybeVersion
@@ -82,6 +85,38 @@ class TestTriggerForTarget(unittest.TestCase):
         trigger_for_target(self.queue("failed"), 0, triggered, {("ripgrep", "15.1.0")})
         self.run_mock.assert_not_called()
         self.assertEqual(triggered, set())
+
+
+class TestTriggerBuilds(unittest.TestCase):
+    def setUp(self):
+        patcher = mock.patch.object(trigger_package_build.time, "sleep")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_skips_crates_that_error(self):
+        # A 503 from the index for the first queue must not end the run.
+        def trigger(queue, index, triggered, in_flight):
+            if queue.target == "a":
+                raise requests.HTTPError("503 Server Error")
+            triggered.add(("ripgrep", "15.1.0", queue.target))
+
+        queues = [
+            QueueInfo(type="failed", target=target, queue=[])
+            for target in ["a", "b", "c"]
+        ]
+        with mock.patch.object(trigger_package_build, "trigger_for_target", trigger):
+            triggered = trigger_builds(queues, 0, 3, set())
+        self.assertEqual(
+            triggered, {("ripgrep", "15.1.0", "b"), ("ripgrep", "15.1.0", "c")}
+        )
+
+    def test_stops_at_max_triggers(self):
+        def trigger(queue, index, triggered, in_flight):
+            triggered.add(("ripgrep", str(index), queue.target))
+
+        queues = [QueueInfo(type="failed", target="a", queue=[])]
+        with mock.patch.object(trigger_package_build, "trigger_for_target", trigger):
+            self.assertEqual(len(trigger_builds(queues, 10, 3, set())), 3)
 
 
 class TestOrderedQueues(unittest.TestCase):
