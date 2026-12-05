@@ -3,3 +3,4 @@ fuzz
 cargo-duplicates
 cargo
 foo
+laminar
