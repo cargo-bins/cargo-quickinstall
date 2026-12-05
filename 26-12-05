@@ -9,3 +9,4 @@ pwasm-utils
 solana-validator
 apollo-federation
 monty-proto
+liteparse
