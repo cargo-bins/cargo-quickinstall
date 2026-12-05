@@ -32,9 +32,6 @@ MAX_TRIGGERS_PER_TARGET = 4
 # again fails the same way. Give up on a crate, whatever the version, after
 # this many failures on a target in the last 7 days.
 MAX_FAILURES = 2
-# Stop a run after this many crates hit an error: the index or GitHub is down,
-# and going on would hold the run, and with it the builds, for hours.
-MAX_SKIPPED = 5
 
 
 @dataclass
@@ -209,8 +206,6 @@ def trigger_builds(
                 print(
                     f"::warning::Skipping a crate in {queue.target} '{queue.type}': {e}"
                 )
-                if skipped >= MAX_SKIPPED:
-                    return triggered, skipped
             time.sleep(1)
             if len(triggered) >= max_triggers:
                 return triggered, skipped
