@@ -9,3 +9,4 @@ pwasm-utils
 parquet
 nkeys
 libbpf-cargo
+sequoia-policy-config
