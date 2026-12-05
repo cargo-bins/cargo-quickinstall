@@ -7,3 +7,4 @@ buck2 0.1.1
 rls-rustc 0.5.0
 xargo 0.3.26
 nums 1.0.0
+cargo 0.101.0
