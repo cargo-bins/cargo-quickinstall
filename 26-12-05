@@ -6,3 +6,4 @@ dbus-codegen
 industrial-io
 orc-rust
 lingua
+parquet
