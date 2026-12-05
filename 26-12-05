@@ -8,3 +8,4 @@ proof-of-sql
 pwasm-utils
 parquet
 nkeys
+libbpf-cargo
