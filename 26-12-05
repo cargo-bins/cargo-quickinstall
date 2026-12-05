@@ -7,3 +7,4 @@ maliput
 commonware-conformance-macros
 wol-rs
 syd
+tor-geoip
