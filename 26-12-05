@@ -3,3 +3,4 @@ lair_keystore
 sea-streamer-stdio
 h3o
 deno
+alsa-sys
