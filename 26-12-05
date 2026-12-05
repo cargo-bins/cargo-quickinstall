@@ -3,3 +3,4 @@ cargo-prune
 dynamo-llm
 dbus-codegen
 tree-sitter-md
+maliput
