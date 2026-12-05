@@ -16,3 +16,4 @@ diesel_cli
 monty-proto
 libbpf-cargo
 commonware-conformance-macros
+wol-rs
