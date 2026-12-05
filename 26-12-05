@@ -16,3 +16,4 @@ honggfuzz
 sp1-core-executor-runner-binary
 re_query
 libcst
+solana-genesis
