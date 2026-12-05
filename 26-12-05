@@ -12,3 +12,4 @@ libbpf-cargo
 sequoia-policy-config
 arrow-flight
 sp1-core-executor-runner-binary
+uniffi
