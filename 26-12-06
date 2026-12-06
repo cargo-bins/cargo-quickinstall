@@ -8,3 +8,4 @@ orc-rust
 nextest-runner
 tendermint-abci
 solana-genesis
+re_query
