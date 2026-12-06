@@ -5,3 +5,4 @@ sea-streamer-stdio
 deno
 arrow-flight
 fasttext
+sea-streamer-socket
