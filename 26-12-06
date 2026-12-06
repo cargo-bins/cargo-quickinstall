@@ -13,3 +13,4 @@ rustfmt-nightly
 bpf-linker
 fermium
 liteparse
+racer
