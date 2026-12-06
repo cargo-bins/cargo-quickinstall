@@ -16,3 +16,4 @@ cargo-risczero
 rustfmt
 forc
 monty-proto
+rust_iso3166
