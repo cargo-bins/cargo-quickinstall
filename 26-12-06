@@ -13,3 +13,4 @@ bpf-linker
 fermium
 mise
 micromegas-perfetto
+otel-bootstrap
