@@ -11,3 +11,4 @@ xargo 0.3.26
 nums 1.0.0
 cargo-prune 0.2.0
 fasttext 0.8.1
+pandora_box 0.24.0
