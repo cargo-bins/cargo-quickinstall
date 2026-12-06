@@ -12,3 +12,4 @@ solana-stake-accounts
 off
 cargo-cache
 rustfmt-nightly
+off
