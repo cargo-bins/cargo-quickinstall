@@ -12,3 +12,4 @@ re_query
 rustfmt-nightly
 bpf-linker
 fermium
+liteparse
