@@ -6,3 +6,4 @@ zip-extensions
 alloc-no-stdlib
 orc-rust
 nextest-runner
+tendermint-abci
