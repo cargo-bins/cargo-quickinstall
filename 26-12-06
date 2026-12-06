@@ -11,3 +11,4 @@ lemmy_utils
 soroban-cli
 re_query
 sp1-prover
+rustfmt-nightly
