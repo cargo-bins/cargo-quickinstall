@@ -8,3 +8,4 @@ cargo-cache
 bevy_brp_mcp
 commonware-conformance-macros
 solana-stake-accounts
+project_init
