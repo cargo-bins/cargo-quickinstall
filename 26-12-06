@@ -1,3 +1,4 @@
 wasm-opt
 gluesql
 sea-streamer-redis
+racer
