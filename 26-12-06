@@ -13,3 +13,4 @@ deno
 datavzrd
 datafusion-cli
 readcon-core
+arrow-flight
