@@ -10,3 +10,4 @@ lemmy_utils
 soroban-cli
 cradle
 deno
+bpf-linker
