@@ -7,3 +7,4 @@ alloc-no-stdlib
 orc-rust
 nextest-runner
 tendermint-abci
+solana-genesis
