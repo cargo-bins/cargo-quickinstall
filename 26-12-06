@@ -6,3 +6,4 @@ deno
 mise
 datafusion-cli
 arrow-flight
+sea-streamer-socket
