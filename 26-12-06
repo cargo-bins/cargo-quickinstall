@@ -22,3 +22,4 @@ commonware-conformance-macros
 project_init
 solana-genesis
 soroban-cli
+libublk
