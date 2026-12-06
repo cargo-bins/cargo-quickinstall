@@ -10,3 +10,4 @@ tendermint-abci
 solana-genesis
 re_query
 rustfmt-nightly
+bpf-linker
