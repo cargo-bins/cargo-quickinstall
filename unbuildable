@@ -22,3 +22,4 @@ foundations 5.12.0
 fasttext 0.8.1
 industrial-io 0.6.1
 honggfuzz 0.5.63
+dotenv 0.15.0
