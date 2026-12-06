@@ -5,3 +5,4 @@ lance
 deno
 mise
 datafusion-cli
+arrow-flight
