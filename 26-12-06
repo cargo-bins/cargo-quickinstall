@@ -4,3 +4,4 @@ orc-rust
 sea-streamer-stdio
 deno
 arrow-flight
+fasttext

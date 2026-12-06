@@ -5,3 +5,4 @@ buck2 0.1.1
 foundationdb-gen 0.11.0
 qsv 16.1.0
 nums 1.0.0
+fasttext 0.8.1
