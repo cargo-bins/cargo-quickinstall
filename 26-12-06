@@ -7,3 +7,4 @@ mise
 datafusion-cli
 arrow-flight
 sea-streamer-socket
+lemmy_utils
