@@ -11,3 +11,4 @@ spl-token-cli
 solana-stake-accounts
 off
 cargo-cache
+rustfmt-nightly
