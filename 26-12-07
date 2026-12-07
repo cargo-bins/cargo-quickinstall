@@ -9,3 +9,4 @@ defguard_boringtun
 nkeys
 jless
 jless
+ratatui-image
