@@ -12,3 +12,4 @@ gpgme
 tendermint-abci
 dicom-pixeldata
 alsa-sys
+dbus-codegen
