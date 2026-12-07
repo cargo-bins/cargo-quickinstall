@@ -7,3 +7,4 @@ solana-cli
 gpgme
 gpgme
 bpf-linker
+dbus-codegen
