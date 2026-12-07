@@ -16,3 +16,4 @@ io-pim-discovery
 dbus-codegen
 solana-ledger-tool
 ros2-client
+foundationdb-gen
