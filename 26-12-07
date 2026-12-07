@@ -23,3 +23,4 @@ unic-langid-impl
 east-asian-width
 gluesql
 sha1collisiondetection
+libbpf-cargo
