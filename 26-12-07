@@ -12,3 +12,4 @@ nkeys
 tor-geoip
 ec2_instance_metadata
 bpf-linker
+io-pim-discovery
