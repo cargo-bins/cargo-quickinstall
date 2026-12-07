@@ -8,3 +8,4 @@ micromegas-perfetto
 fuel-gql-client
 tendermint-abci
 anpa
+ratatui-image
