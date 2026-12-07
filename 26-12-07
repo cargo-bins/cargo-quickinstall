@@ -15,3 +15,4 @@ alsa-sys
 dbus-codegen
 sea-streamer-file
 solana-ledger-tool
+agave-xdp-ebpf
