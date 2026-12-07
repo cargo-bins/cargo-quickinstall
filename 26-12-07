@@ -16,3 +16,4 @@ socketcan
 readcon-core
 sha1collisiondetection
 sea-streamer-file
+borsh
