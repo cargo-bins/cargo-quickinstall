@@ -12,3 +12,4 @@ libbpf-cargo
 sqlx-cli
 unic-langid-impl
 sqlx-cli
+foundationdb-gen

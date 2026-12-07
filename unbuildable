@@ -25,3 +25,4 @@ honggfuzz 0.5.63
 dotenv 0.15.0
 xargo 0.3.26
 bpf-linker 0.13.0
+foundationdb-gen 0.11.0
