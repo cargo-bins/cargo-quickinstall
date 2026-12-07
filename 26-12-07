@@ -20,3 +20,4 @@ microsandbox
 sequoia-sq
 microsandbox
 borsh
+clap-stdin
