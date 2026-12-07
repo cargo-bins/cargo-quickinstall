@@ -10,3 +10,4 @@ dotenv-flow
 gpgme
 gpgme
 tendermint-abci
+dicom-pixeldata
