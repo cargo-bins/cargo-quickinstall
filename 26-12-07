@@ -7,3 +7,4 @@ sea-streamer-stdio
 diesel_cli
 shunkakinoki
 defguard_boringtun
+dotenv-flow
