@@ -1,9 +1,9 @@
 # Releases and V7 tarballs repack-v7.py deletes before it repacks the rest.
 # `TAG DOWNLOADS` deletes the release, `TAG TARBALL DOWNLOADS` the tarball and
 # its signature. DOWNLOADS is the tarballs' download count on 2026-12-07 11:25Z;
-# one downloaded since then, or rebuilt as ustar, is kept instead, and `-`
-# deletes it anyway. A deleted version is rebuilt as ustar once someone asks
-# for it.
+# one downloaded since then, or rebuilt as ustar, is kept instead. `-` ignores
+# the downloads but still keeps a rebuild. A deleted version is rebuilt as
+# ustar once someone asks for it.
 #
 # Picked from the download counts of 2026-12-06 06:00Z and 2026-12-07 11:25Z,
 # leaving out the crates.io default version of crates with 200,000 downloads,
