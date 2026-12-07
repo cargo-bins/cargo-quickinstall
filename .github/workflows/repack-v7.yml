@@ -82,6 +82,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .github/scripts/repack-v7.py
+            .github/scripts/check-tarball.py
             .github/repack-v7/prune.txt
             minisign.pub
           sparse-checkout-cone-mode: false

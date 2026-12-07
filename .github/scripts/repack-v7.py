@@ -202,10 +202,10 @@ def swap(assets, name, tarball_id, sig_id):
 
 
 def repair(rel):
-    """Finishes or undoes the swaps a failed run left in rel, and returns how
-    many requests that took."""
+    """Finishes or undoes the swaps a failed run left in rel. Returns how many
+    requests that took, and how many it left for a person to look at."""
     assets = {a["name"]: a for a in rel["assets"]}
-    requests = 0
+    requests = errors = 0
     for temp, a in list(assets.items()):
         if not temp.endswith(".tar.gz" + TEMP):
             continue
@@ -226,7 +226,8 @@ def repair(rel):
             requests += 4
         elif name not in assets:
             # The old tarball is already gone, so this may be the only copy.
-            print(f"::error::{temp} does not check out and {name} is gone, see to it by hand")
+            print(f"::error::{temp} does not check out and {name} is gone")
+            errors += 1
         else:
             print(f"::warning::removing the half-uploaded {temp}")
             delete(a["id"])
@@ -241,25 +242,25 @@ def repair(rel):
         if name + TEMP in assets:
             continue
         tarball = assets.get(name)
-        # The swap stopped after renaming the tarball.
-        if (
-            tarball is not None
-            and sig["state"] == "uploaded"
-            and name + ".sig" not in assets
-            and verified(
-                download(tarball["browser_download_url"]),
-                download(sig["browser_download_url"]),
-                name,
-            )
-        ):
-            print(f"finishing the swap of {name}")
-            rename(sig["id"], name + ".sig")
-        else:
-            # Uploaded without its tarball.
+        if tarball is None or name + ".sig" in assets:
+            # Uploaded without its tarball, or the old pair is still whole.
             print(f"::warning::removing the half-uploaded {temp}")
             delete(sig["id"])
-        requests += 1
-    return requests
+            requests += 1
+        elif sig["state"] == "uploaded" and verified(
+            download(tarball["browser_download_url"]),
+            download(sig["browser_download_url"]),
+            name,
+        ):
+            # The swap stopped after renaming the tarball.
+            print(f"finishing the swap of {name}")
+            rename(sig["id"], name + ".sig")
+            requests += 1
+        else:
+            # This may be the only signature of the new tarball.
+            print(f"::error::{temp} does not check out and {name} has no signature")
+            errors += 1
+    return requests, errors
 
 
 def read_list(listing):
@@ -280,48 +281,62 @@ def used_since(tars, downloads):
 def prune(listing):
     releases, complete = list_releases()
     budget = min(remaining_requests() - RESERVE, MAX_WRITES)
+    errors = 0
     for rel in releases:
-        budget -= repair(rel)
-    by_tag = {rel["tag_name"]: rel for rel in releases}
+        requests, failed = repair(rel)
+        budget -= requests
+        errors += failed
+    # Concurrent builds have made two releases for some tags.
+    by_tag = {}
+    for rel in releases:
+        by_tag.setdefault(rel["tag_name"], []).append(rel)
+    deleted = 0
     finished = True
     for line in read_list(listing):
         tag = line[0]
-        rel = by_tag.get(tag)
-        if rel is None:
+        rels = by_tag.get(tag)
+        if rels is None:
             # Not listed: gone, or past the 10,000 the list shows.
             finished &= complete
             continue
         if len(line) == 2:
-            tars = [a for a in rel["assets"] if a["name"].endswith(".tar.gz")]
+            tars = [a for rel in rels for a in rel["assets"] if a["name"].endswith(".tar.gz")]
             if used_since(tars, line[1]):
                 print(f"keep {tag}: used since")
                 continue
-            if budget < 1 and not DRY_RUN:
+            if budget < len(rels) and not DRY_RUN:
                 finished = False
                 break
             # Keeps the tag, so that a rebuild of the version reuses it.
-            request("DELETE", f"{API}/repos/{REPO}/releases/{rel['id']}")
-            budget -= 1
+            for rel in rels:
+                request("DELETE", f"{API}/repos/{REPO}/releases/{rel['id']}")
+            budget -= len(rels)
+            deleted += 1
             print(f"deleted {tag}")
         else:
             name = line[1]
-            assets = {a["name"]: a for a in rel["assets"]}
-            a = assets.get(name)
-            if a is None:
+            found = [a for rel in rels for a in rel["assets"] if a["name"] == name]
+            if not found:
                 continue
-            if used_since([a], line[2]):
+            if any(used_since([a], line[2]) for a in found):
                 print(f"keep {name}: used since")
                 continue
-            if budget < 2 and not DRY_RUN:
+            # With two releases for the tag, the signature may be in the other.
+            sigs = [a for rel in rels for a in rel["assets"] if a["name"] == name + ".sig"]
+            if budget < len(found) + len(sigs) and not DRY_RUN:
                 finished = False
                 break
             # Signature first, see swap().
-            if name + ".sig" in assets:
-                delete(assets[name + ".sig"]["id"])
-            delete(a["id"])
-            budget -= 2
+            for a in sigs + found:
+                delete(a["id"])
+            budget -= len(found) + len(sigs)
+            deleted += 1
             print(f"deleted {name}")
-    set_output("done", "true" if finished else "false")
+    # Repack starts in the next run, so that this one does not write twice as
+    # much as a run should.
+    set_output("done", "true" if finished and not deleted else "false")
+    if errors:
+        sys.exit(f"{errors} half-done swaps need a look, see above")
 
 
 def pick(limit, listing, out):
@@ -426,8 +441,15 @@ def repack(picked, out_dir):
         if members(new) != members(data):
             print(f"::warning::skip {name}: members differ after repacking")
             continue
-        with open(os.path.join(out_dir, name), "wb") as f:
+        path = os.path.join(out_dir, name)
+        with open(path, "wb") as f:
             f.write(new)
+        # Sign runs it again, but one it refuses would come back every run.
+        check = os.path.join(os.path.dirname(__file__), "check-tarball.py")
+        if subprocess.run([sys.executable, "-I", check, path]).returncode != 0:
+            print(f"::warning::skip {name}: check-tarball.py refuses it, add it to the list")
+            os.remove(path)
+            continue
         done.append(a)
         print(f"repacked {name}")
     with open(os.path.join(out_dir, "list.json"), "w") as f:
