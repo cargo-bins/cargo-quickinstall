@@ -19,3 +19,4 @@ ros2-client
 foundationdb-gen
 libbpf-cargo
 mitts
+rust-bert
