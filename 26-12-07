@@ -24,3 +24,4 @@ east-asian-width
 gluesql
 sha1collisiondetection
 libbpf-cargo
+alloc-no-stdlib
