@@ -10,3 +10,4 @@ defguard_boringtun
 gpgme
 tor-geoip
 tendermint-abci
+sequoia-sq
