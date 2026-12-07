@@ -4,3 +4,4 @@ lair_keystore_api
 xargo
 blazediff
 solana-cli
+gpgme
