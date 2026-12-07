@@ -17,3 +17,4 @@ readcon-core
 microsandbox
 arrow-flight
 deploy
+alloc-no-stdlib
