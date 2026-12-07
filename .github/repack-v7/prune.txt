@@ -6023,7 +6023,7 @@ holochain_cli_sandbox-0.7.1 35
 holochain_keystore-0.5.5 25
 holochain_keystore-0.5.6 11
 holochain_keystore-0.6.0 12
-holochain_keystore-0.6.1 21
+holochain_keystore-0.6.1 holochain_keystore-0.6.1-aarch64-apple-darwin.tar.gz 0
 holochain_keystore-0.6.2 8
 holochain_keystore-0.6.3 20
 holochain_keystore-0.7.0 14
@@ -7286,7 +7286,15 @@ llmg-gateway-0.4.0 2
 llvm-cov-pretty-0.1.10 1
 llvm_profparser-0.10.0 16
 llvm_profparser-0.12.0 20
-llvm_profparser-0.13.0 20
+llvm_profparser-0.13.0 llvm_profparser-0.13.0-aarch64-apple-darwin.tar.gz 3
+llvm_profparser-0.13.0 llvm_profparser-0.13.0-aarch64-pc-windows-msvc.tar.gz 2
+llvm_profparser-0.13.0 llvm_profparser-0.13.0-aarch64-unknown-linux-musl.tar.gz 2
+llvm_profparser-0.13.0 llvm_profparser-0.13.0-armv7-unknown-linux-gnueabihf.tar.gz 2
+llvm_profparser-0.13.0 llvm_profparser-0.13.0-armv7-unknown-linux-musleabihf.tar.gz 2
+llvm_profparser-0.13.0 llvm_profparser-0.13.0-x86_64-apple-darwin.tar.gz 3
+llvm_profparser-0.13.0 llvm_profparser-0.13.0-x86_64-pc-windows-msvc.tar.gz 2
+llvm_profparser-0.13.0 llvm_profparser-0.13.0-x86_64-unknown-linux-gnu.tar.gz 2
+llvm_profparser-0.13.0 llvm_profparser-0.13.0-x86_64-unknown-linux-musl.tar.gz 2
 llvm_profparser-0.13.1 10
 llvm_profparser-0.9.0 10
 llvm_profparser-0.9.1 17
@@ -10064,15 +10072,6 @@ ra_ap_rust-analyzer-0.0.309 10
 ra_ap_rust-analyzer-0.0.310 13
 ra_ap_rust-analyzer-0.0.311 19
 ra_ap_rust-analyzer-0.0.312 20
-ra_ap_rust-analyzer-0.0.313 ra_ap_rust-analyzer-0.0.313-aarch64-apple-darwin.tar.gz 1
-ra_ap_rust-analyzer-0.0.313 ra_ap_rust-analyzer-0.0.313-aarch64-pc-windows-msvc.tar.gz 1
-ra_ap_rust-analyzer-0.0.313 ra_ap_rust-analyzer-0.0.313-aarch64-unknown-linux-gnu.tar.gz 2
-ra_ap_rust-analyzer-0.0.313 ra_ap_rust-analyzer-0.0.313-aarch64-unknown-linux-musl.tar.gz 2
-ra_ap_rust-analyzer-0.0.313 ra_ap_rust-analyzer-0.0.313-armv7-unknown-linux-gnueabihf.tar.gz 2
-ra_ap_rust-analyzer-0.0.313 ra_ap_rust-analyzer-0.0.313-armv7-unknown-linux-musleabihf.tar.gz 2
-ra_ap_rust-analyzer-0.0.313 ra_ap_rust-analyzer-0.0.313-x86_64-apple-darwin.tar.gz 1
-ra_ap_rust-analyzer-0.0.313 ra_ap_rust-analyzer-0.0.313-x86_64-pc-windows-msvc.tar.gz 1
-ra_ap_rust-analyzer-0.0.313 ra_ap_rust-analyzer-0.0.313-x86_64-unknown-linux-gnu.tar.gz 2
 ra_ap_rust-analyzer-0.0.313 ra_ap_rust-analyzer-0.0.313-x86_64-unknown-linux-musl.tar.gz 0
 ra_ap_rust-analyzer-0.0.315 10
 ra_ap_rust-analyzer-0.0.316 13
@@ -10824,7 +10823,7 @@ rustdoc-stripper-0.1.19 1
 rustdoc-text-0.3.3 6
 rustee-0.1.0 1
 rustemo-compiler-0.9.1 4
-rusteron-media-driver-0.1.168 6
+rusteron-media-driver-0.1.168 rusteron-media-driver-0.1.168-x86_64-apple-darwin.tar.gz 0
 rusteron-media-driver-0.2.16 10
 rusteron-media-driver-0.2.4 8
 rusteron-media-driver-0.2.5 2
@@ -11173,16 +11172,7 @@ searchfox-cli-0.11.1 3
 searchfox-cli-0.20.1 2
 searchfox-cli-0.5.0 6
 searchfox-cli-0.8.0 3
-secp-0.6.0 secp-0.6.0-aarch64-apple-darwin.tar.gz 2
-secp-0.6.0 secp-0.6.0-aarch64-pc-windows-msvc.tar.gz 1
-secp-0.6.0 secp-0.6.0-aarch64-unknown-linux-gnu.tar.gz 2
-secp-0.6.0 secp-0.6.0-aarch64-unknown-linux-musl.tar.gz 2
-secp-0.6.0 secp-0.6.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-secp-0.6.0 secp-0.6.0-armv7-unknown-linux-musleabihf.tar.gz 2
-secp-0.6.0 secp-0.6.0-x86_64-apple-darwin.tar.gz 1
 secp-0.6.0 secp-0.6.0-x86_64-pc-windows-msvc.tar.gz 0
-secp-0.6.0 secp-0.6.0-x86_64-unknown-linux-gnu.tar.gz 1
-secp-0.6.0 secp-0.6.0-x86_64-unknown-linux-musl.tar.gz 2
 sed-0.1.1 7
 sed-0.3.0 11
 sed-rs-1.0.0 1
@@ -11805,7 +11795,7 @@ spider_cli-2.51.180 3
 spider_cli-2.51.190 5
 spider_cli-2.51.197 3
 spider_cli-2.51.202 7
-spider_cli-2.51.204 7
+spider_cli-2.51.204 spider_cli-2.51.204-x86_64-apple-darwin.tar.gz 0
 spider_cli-2.51.67 7
 spider_cli-2.52.4 7
 spider_cli-2.52.9 10
@@ -12943,7 +12933,7 @@ try-rs-1.7.9 17
 trycmd-0.15.11 33
 trycmd-1.0.0 18
 trycmd-1.0.1 9
-trycmd-1.1.1 9
+trycmd-1.1.1 trycmd-1.1.1-aarch64-unknown-linux-gnu.tar.gz 0
 trycmd-1.2.0 14
 tsdl-2.0.0 3
 tsman-0.5.5 4
@@ -13277,7 +13267,7 @@ unpdf-cli-0.2.3 3
 unpdf-cli-0.21.0 8
 unpdf-cli-0.23.0 4
 unpdf-cli-0.46.0 13
-unpdf-cli-0.6.4 3
+unpdf-cli-0.6.4 unpdf-cli-0.6.4-x86_64-apple-darwin.tar.gz 0
 unpdf-cli-0.7.0 3
 unpdf-cli-0.7.1 4
 unpdf-cli-0.9.0 4
@@ -13344,16 +13334,7 @@ uu_cp-0.3.0 30
 uu_cp-0.4.0 23
 uu_cp-0.5.0 21
 uu_cp-0.6.0 10
-uu_cp-0.7.0 uu_cp-0.7.0-aarch64-apple-darwin.tar.gz 1
-uu_cp-0.7.0 uu_cp-0.7.0-aarch64-pc-windows-msvc.tar.gz 1
-uu_cp-0.7.0 uu_cp-0.7.0-aarch64-unknown-linux-gnu.tar.gz 1
-uu_cp-0.7.0 uu_cp-0.7.0-aarch64-unknown-linux-musl.tar.gz 1
-uu_cp-0.7.0 uu_cp-0.7.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-uu_cp-0.7.0 uu_cp-0.7.0-armv7-unknown-linux-musleabihf.tar.gz 1
-uu_cp-0.7.0 uu_cp-0.7.0-x86_64-apple-darwin.tar.gz 1
-uu_cp-0.7.0 uu_cp-0.7.0-x86_64-pc-windows-msvc.tar.gz 1
 uu_cp-0.7.0 uu_cp-0.7.0-x86_64-unknown-linux-gnu.tar.gz 0
-uu_cp-0.7.0 uu_cp-0.7.0-x86_64-unknown-linux-musl.tar.gz 1
 uu_cp-0.8.0 10
 uu_df-0.8.0 2
 uu_fmt-0.8.0 2
@@ -13736,16 +13717,7 @@ wasmer-cli-7.5.0 3
 wasmer-config-0.601.0 25
 wasmer-config-0.700.0 3
 wasmer-config-0.700.1 11
-wasmer-config-0.701.0 wasmer-config-0.701.0-aarch64-apple-darwin.tar.gz 5
-wasmer-config-0.701.0 wasmer-config-0.701.0-aarch64-pc-windows-msvc.tar.gz 4
-wasmer-config-0.701.0 wasmer-config-0.701.0-aarch64-unknown-linux-gnu.tar.gz 4
-wasmer-config-0.701.0 wasmer-config-0.701.0-aarch64-unknown-linux-musl.tar.gz 4
-wasmer-config-0.701.0 wasmer-config-0.701.0-armv7-unknown-linux-gnueabihf.tar.gz 4
-wasmer-config-0.701.0 wasmer-config-0.701.0-armv7-unknown-linux-musleabihf.tar.gz 4
-wasmer-config-0.701.0 wasmer-config-0.701.0-x86_64-apple-darwin.tar.gz 4
-wasmer-config-0.701.0 wasmer-config-0.701.0-x86_64-pc-windows-msvc.tar.gz 4
 wasmer-config-0.701.0 wasmer-config-0.701.0-x86_64-unknown-linux-gnu.tar.gz 0
-wasmer-config-0.701.0 wasmer-config-0.701.0-x86_64-unknown-linux-musl.tar.gz 6
 wasmer-config-0.702.1 22
 wasmer-config-0.704.0 22
 wasmer-pack-cli-0.7.1 4
@@ -14019,7 +13991,6 @@ workmux-0.1.135 4
 workmux-0.1.136 6
 workmux-0.1.137 4
 workmux-0.1.138 3
-workmux-0.1.139 workmux-0.1.139-x86_64-unknown-linux-gnu.tar.gz 1
 workmux-0.1.139 workmux-0.1.139-x86_64-unknown-linux-musl.tar.gz 0
 workmux-0.1.140 2
 workmux-0.1.141 3
@@ -14144,7 +14115,6 @@ wtr-watcher-0.13.8 6
 wtr-watcher-0.14.5 1
 wty-0.9.0 12
 wuff-0.2.8 7
-wukong-0.3.2 wukong-0.3.2-aarch64-unknown-linux-gnu.tar.gz 3
 wukong-0.3.2 wukong-0.3.2-aarch64-unknown-linux-musl.tar.gz 0
 wukong-0.3.3 7
 wukong-0.3.4 3
@@ -14432,16 +14402,7 @@ zj-radar-0.2.2 1
 zkevm_opcode_defs-0.152.6 32
 zkevm_opcode_defs-0.152.7 10
 zkevm_opcode_defs-0.153.1 10
-zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-aarch64-apple-darwin.tar.gz 1
-zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-aarch64-pc-windows-msvc.tar.gz 1
-zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-aarch64-unknown-linux-gnu.tar.gz 1
-zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-aarch64-unknown-linux-musl.tar.gz 1
 zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-armv7-unknown-linux-gnueabihf.tar.gz 0
-zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-armv7-unknown-linux-musleabihf.tar.gz 1
-zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-x86_64-apple-darwin.tar.gz 1
-zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-x86_64-pc-windows-msvc.tar.gz 1
-zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-x86_64-unknown-linux-gnu.tar.gz 1
-zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-x86_64-unknown-linux-musl.tar.gz 1
 zkevm_opcode_defs-0.153.11 38
 zkevm_opcode_defs-0.153.12 19
 zkevm_opcode_defs-0.153.2 4

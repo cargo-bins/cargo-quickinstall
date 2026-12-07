@@ -42,8 +42,11 @@ DRY_RUN = bool(os.environ.get("DRY_RUN"))
 # Requests left for the builds, which share the GITHUB_TOKEN limit, see
 # cronjob.yml.
 RESERVE = 400
-# Two uploads under temporary names, one listing, two deletes, two renames.
-REQUESTS_PER_TARBALL = 7
+# Builds upload too, and the secondary rate limit allows 500 content-creating
+# requests an hour, so write at most this many a run.
+MAX_WRITES = 300
+# Two uploads under temporary names, two deletes, two renames.
+WRITES_PER_TARBALL = 6
 # Secondary rate limit: at most 80 content-creating requests a minute.
 WRITE_INTERVAL = 1.0
 # The new pair is uploaded under these names first, see swap().
@@ -174,7 +177,7 @@ def upload(release_id, path, name):
         data = f.read()
     # `+`, as in cargo-c-0.10.18+cargo-0.92.0, would decode to a space.
     query = urllib.parse.quote(name, safe="")
-    request(
+    return request(
         "POST",
         f"{UPLOADS}/repos/{REPO}/releases/{release_id}/assets?name={query}",
         data=data,
@@ -182,7 +185,7 @@ def upload(release_id, path, name):
     )
 
 
-def swap(assets, name):
+def swap(assets, name, tarball_id, sig_id):
     """Replaces the old pair with the new one, uploaded under TEMP names.
 
     Signature first: while it is missing, clients install the old tarball
@@ -194,8 +197,8 @@ def swap(assets, name):
         delete(assets[name + ".sig"]["id"])
     if name in assets:
         delete(assets[name]["id"])
-    rename(assets[name + TEMP]["id"], name)
-    rename(assets[name + ".sig" + TEMP]["id"], name + ".sig")
+    rename(tarball_id, name)
+    rename(sig_id, name + ".sig")
 
 
 def repair(rel):
@@ -219,8 +222,11 @@ def repair(rel):
             )
         ):
             print(f"finishing the swap of {name}")
-            swap(assets, name)
+            swap(assets, name, a["id"], sig["id"])
             requests += 4
+        elif name not in assets:
+            # The old tarball is already gone, so this may be the only copy.
+            print(f"::error::{temp} does not check out and {name} is gone, see to it by hand")
         else:
             print(f"::warning::removing the half-uploaded {temp}")
             delete(a["id"])
@@ -272,9 +278,8 @@ def used_since(tars, downloads):
 
 
 def prune(listing):
-    budget = remaining_requests() - RESERVE
     releases, complete = list_releases()
-    budget -= len(releases) // 100 + 1
+    budget = min(remaining_requests() - RESERVE, MAX_WRITES)
     for rel in releases:
         budget -= repair(rel)
     by_tag = {rel["tag_name"]: rel for rel in releases}
@@ -325,18 +330,20 @@ def pick(limit, listing, out):
     remaining -= len(releases) // 100 + 1
     if not complete:
         print("::warning::releases past the first 10,000 are not listed")
-    pruned = {tuple(line[:-1]) for line in read_list(listing)}
+    # Skip what prune still deletes, but not what it keeps.
+    listed = {tuple(line[:-1]): line[-1] for line in read_list(listing)}
     picked = []
     for rel in releases:
         tag = rel["tag_name"]
-        if (tag,) in pruned:
+        tars = [a for a in rel["assets"] if a["name"].endswith(".tar.gz")]
+        if (tag,) in listed and not used_since(tars, listed[(tag,)]):
             continue
         assets = {a["name"]: a for a in rel["assets"]}
         for name, a in assets.items():
             if (
                 not name.endswith(".tar.gz")
                 or a["created_at"] >= CUTOFF
-                or (tag, name) in pruned
+                or ((tag, name) in listed and not used_since([a], listed[(tag, name)]))
                 # prune finishes or undoes this one first.
                 or name + TEMP in assets
             ):
@@ -355,7 +362,12 @@ def pick(limit, listing, out):
                 }
             )
     picked.sort(key=lambda a: -a["downloads"])
-    limit = min(limit, max(0, (remaining - RESERVE) // REQUESTS_PER_TARBALL))
+    # Replace also lists each release once.
+    limit = min(
+        limit,
+        max(0, (remaining - RESERVE) // (WRITES_PER_TARBALL + 1)),
+        MAX_WRITES // WRITES_PER_TARBALL,
+    )
     print(f"{len(picked)} V7 tarballs left, {remaining} requests left, repacking {limit}")
     with open(out, "w") as f:
         json.dump({"limit": limit, "tarballs": picked}, f)
@@ -442,13 +454,20 @@ def replace(out_dir):
                 continue
         # The new pair goes up under other names first, so that a failed
         # upload leaves the old pair alone.
-        upload(a["release_id"], path, name + TEMP)
-        upload(a["release_id"], sig, name + ".sig" + TEMP)
+        new = upload(a["release_id"], path, name + TEMP)
+        new_sig = upload(a["release_id"], sig, name + ".sig" + TEMP)
         if DRY_RUN:
             print(f"dry run: swap {name}")
             continue
+        # GitHub may store an upload under another name, which prune would
+        # not find: never delete the old pair then.
+        if (new["name"], new_sig["name"]) != (name + TEMP, name + ".sig" + TEMP):
+            print(f"::error::{name}'s new pair was stored as {new['name']}, {new_sig['name']}")
+            delete(new["id"])
+            delete(new_sig["id"])
+            return 1
         rel = request("GET", f"{API}/repos/{REPO}/releases/{a['release_id']}")
-        swap({x["name"]: x for x in rel["assets"]}, name)
+        swap({x["name"]: x for x in rel["assets"]}, name, new["id"], new_sig["id"])
         print(f"replaced {name}")
     return 1 if failed else 0
 

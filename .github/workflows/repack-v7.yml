@@ -18,7 +18,7 @@ on:
     inputs:
       limit:
         description: Most tarballs to repack
-        default: "80"
+        default: "50"
         type: string
       dry_run:
         description: Only print what would be deleted or replaced
@@ -95,7 +95,7 @@ jobs:
         id: pick
         env:
           GH_TOKEN: ${{ github.token }}
-          LIMIT: ${{ inputs.limit || '80' }}
+          LIMIT: ${{ inputs.limit || '50' }}
         run: python3 -I .github/scripts/repack-v7.py pick "$LIMIT" .github/repack-v7/prune.txt "$RUNNER_TEMP/picked.json"
 
       - name: Repack
