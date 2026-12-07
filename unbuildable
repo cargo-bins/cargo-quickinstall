@@ -4,3 +4,4 @@ foundationdb-gen 0.11.0
 xargo 0.3.26
 nums 1.0.0
 fasttext 0.8.1
+wmi 0.18.4
