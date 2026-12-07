@@ -10,3 +10,4 @@ micromegas-perfetto
 rust-bert
 shunkakinoki
 solana-cli
+dotenv-flow
