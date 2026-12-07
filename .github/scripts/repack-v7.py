@@ -269,13 +269,11 @@ def read_list(listing):
 
 
 def used_since(tars, downloads):
-    """Whether the tarballs were downloaded or rebuilt since LIST was made."""
-    if downloads == "-":
-        return False
-    return (
-        sum(a["download_count"] for a in tars) > int(downloads)
-        or any(a["created_at"] >= CUTOFF for a in tars)
-    )
+    """Whether the tarballs were rebuilt, or (unless `-`) downloaded, since
+    LIST was made."""
+    if any(a["created_at"] >= CUTOFF for a in tars):
+        return True
+    return downloads != "-" and sum(a["download_count"] for a in tars) > int(downloads)
 
 
 def prune(listing):
