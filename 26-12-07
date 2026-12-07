@@ -14,3 +14,4 @@ ec2_instance_metadata
 bpf-linker
 io-pim-discovery
 dbus-codegen
+solana-ledger-tool
