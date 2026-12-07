@@ -13,3 +13,4 @@ alsa-sys
 libbpf-cargo
 solana-tokens
 microsandbox
+readcon-core
