@@ -13,3 +13,4 @@ schemafy
 io-pim-discovery
 dicom-pixeldata
 socketcan
+readcon-core
