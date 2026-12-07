@@ -9,3 +9,4 @@ fuel-gql-client
 tendermint-abci
 anpa
 ratatui-image
+alsa-sys
