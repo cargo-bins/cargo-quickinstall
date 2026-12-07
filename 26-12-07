@@ -17,3 +17,4 @@ agave-xdp-ebpf
 socketcan
 east-asian-width
 soroban-cli
+rust-bert
