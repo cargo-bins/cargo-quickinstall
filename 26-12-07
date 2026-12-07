@@ -10,3 +10,4 @@ bpf-linker
 dbus-codegen
 libbpf-cargo
 sqlx-cli
+unic-langid-impl
