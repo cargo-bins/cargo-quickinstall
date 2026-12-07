@@ -10,3 +10,4 @@ tendermint-abci
 anpa
 ratatui-image
 alsa-sys
+libbpf-cargo
