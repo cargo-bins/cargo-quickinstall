@@ -10,3 +10,4 @@ defguard_boringtun
 dotenv-flow
 nkeys
 tor-geoip
+ec2_instance_metadata
