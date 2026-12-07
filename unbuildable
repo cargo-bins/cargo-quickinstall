@@ -8,3 +8,4 @@ container-device-interface 1.1.1
 netscanner 0.7.3
 rls-rustc 0.5.0
 cargo-prune 0.2.0
+xargo 0.3.26
