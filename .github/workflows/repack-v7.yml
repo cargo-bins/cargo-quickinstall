@@ -5,8 +5,11 @@ name: Repack V7 tarballs
 # rewrites the rest as ustar with the same members, re-signs them and swaps
 # them in, most downloaded first, see .github/scripts/repack-v7.py. It does a
 # batch an hour, as the GITHUB_TOKEN rate limit, shared with the builds,
-# allows. Once a run finds no V7 tarball left, delete this workflow and
-# .github/repack-v7.
+# allows.
+#
+# The schedule only runs while the repository variable REPACK_V7 is `on`, so
+# dispatch a dry run first and read its log. Once a run finds no V7 tarball
+# left, delete this workflow and .github/repack-v7.
 
 on:
   schedule:
@@ -19,7 +22,7 @@ on:
         type: string
       dry_run:
         description: Only print what would be deleted or replaced
-        default: false
+        default: true
         type: boolean
 
 concurrency:
@@ -30,8 +33,11 @@ permissions: {}
 jobs:
   prune:
     name: Delete unused releases and tarballs
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main'
+      && (github.event_name != 'schedule' || vars.REPACK_V7 == 'on')
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       contents: write # delete releases and release assets
     outputs:
@@ -43,7 +49,14 @@ jobs:
           sparse-checkout: |
             .github/scripts/repack-v7.py
             .github/repack-v7/prune.txt
+            minisign.pub
           sparse-checkout-cone-mode: false
+
+      # To check the pairs of a swap that stopped halfway.
+      - name: Install minisign
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends minisign
 
       - name: Delete
         id: prune
@@ -55,8 +68,10 @@ jobs:
   repack:
     name: Repack
     needs: prune
-    if: needs.prune.outputs.done == 'true'
+    # A dry run deletes nothing, so it would never get here otherwise.
+    if: needs.prune.outputs.done == 'true' || inputs.dry_run
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       contents: read # list the releases
     outputs:
@@ -67,6 +82,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .github/scripts/repack-v7.py
+            .github/repack-v7/prune.txt
             minisign.pub
           sparse-checkout-cone-mode: false
 
@@ -80,12 +96,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LIMIT: ${{ inputs.limit || '80' }}
-        run: python3 -I .github/scripts/repack-v7.py pick "$LIMIT" "$RUNNER_TEMP/list.json"
+        run: python3 -I .github/scripts/repack-v7.py pick "$LIMIT" .github/repack-v7/prune.txt "$RUNNER_TEMP/picked.json"
 
       - name: Repack
         id: repack
         if: steps.pick.outputs.count != '0'
-        run: python3 -I .github/scripts/repack-v7.py repack "$RUNNER_TEMP/list.json" "$RUNNER_TEMP/repacked"
+        run: python3 -I .github/scripts/repack-v7.py repack "$RUNNER_TEMP/picked.json" "$RUNNER_TEMP/repacked"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.repack.outputs.count != '' && steps.repack.outputs.count != '0'
@@ -93,6 +109,7 @@ jobs:
           name: repacked
           path: ${{ runner.temp }}/repacked
           if-no-files-found: error
+          retention-days: 1
 
   # Like the Sign job in build-package.yml, the only code from the repository
   # this job runs is the tarball check, from the commit of the run, and the
@@ -102,6 +119,7 @@ jobs:
     needs: repack
     if: needs.repack.outputs.count != '' && needs.repack.outputs.count != '0'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     environment: signing
     permissions:
       contents: read # fetch the tarball check
@@ -123,6 +141,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends minisign
 
+      # A tarball the check refuses gets no signature, and Replace skips it.
       - name: Check and sign
         env:
           MINISIGN_PRIVATE_KEY: ${{ secrets.MINISIGN_PRIVATE_KEY }}
@@ -143,11 +162,13 @@ jobs:
           name: signatures
           path: signatures
           if-no-files-found: error
+          retention-days: 1
 
   replace:
     name: Replace
     needs: sign
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
       contents: write # replace release assets
     steps:
@@ -178,4 +199,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
-        run: python3 -I .github/scripts/repack-v7.py replace "$RUNNER_TEMP/repacked/list.json" "$RUNNER_TEMP/repacked"
+        run: python3 -I .github/scripts/repack-v7.py replace "$RUNNER_TEMP/repacked"

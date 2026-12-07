@@ -6,10 +6,11 @@ cargo-binstall keeps a decoder for it only for these. This rewrites each one as
 ustar with the same members: name, bytes, mode, ids and mtime, and replaces it
 and its signature in place.
 
-    prune LIST           delete the releases and tarballs LIST names first
-    pick LIMIT OUT       list up to LIMIT V7 tarballs, most downloaded first
-    repack LIST DIR      verify the old signature, repack into DIR
-    replace LIST DIR     swap the repacked tarballs and their new signatures in
+    prune LIST              finish or undo the swaps a failed run left, then
+                            delete the releases and tarballs LIST names
+    pick LIMIT LIST OUT     list the V7 tarballs left, most downloaded first
+    repack PICKED DIR       verify the old signatures, repack up to LIMIT into DIR
+    replace DIR             swap the repacked tarballs and their new signatures in
 
 `prune`, `pick` and `replace` call the API with $GH_TOKEN for
 $GITHUB_REPOSITORY. With $DRY_RUN set, they only print what they would change.
@@ -24,8 +25,10 @@ import os
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 # #745 merged then. Every tarball uploaded later is ustar, and every one
@@ -35,30 +38,16 @@ API = "https://api.github.com"
 UPLOADS = "https://uploads.github.com"
 REPO = os.environ.get("GITHUB_REPOSITORY", "cargo-bins/cargo-quickinstall")
 PUBKEY = os.path.join(os.path.dirname(__file__), "..", "..", "minisign.pub")
+DRY_RUN = bool(os.environ.get("DRY_RUN"))
 # Requests left for the builds, which share the GITHUB_TOKEN limit, see
 # cronjob.yml.
 RESERVE = 400
-# Each tarball takes four writes: two deletes and two uploads.
-WRITES_PER_TARBALL = 4
+# Two uploads under temporary names, one listing, two deletes, two renames.
+REQUESTS_PER_TARBALL = 7
+# Secondary rate limit: at most 80 content-creating requests a minute.
 WRITE_INTERVAL = 1.0
-
-
-def request(method, url, data=None, content_type=None):
-    if method != "GET" and os.environ.get("DRY_RUN"):
-        print(f"dry run: {method} {url}")
-        return None
-    if method != "GET":
-        # Secondary rate limit: at most 80 content-creating requests a minute.
-        time.sleep(WRITE_INTERVAL)
-    req = urllib.request.Request(url, data=data, method=method)
-    req.add_header("Accept", "application/vnd.github+json")
-    req.add_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
-    req.add_header("X-GitHub-Api-Version", "2022-11-28")
-    if content_type:
-        req.add_header("Content-Type", content_type)
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        body = resp.read()
-    return json.loads(body) if body else None
+# The new pair is uploaded under these names first, see swap().
+TEMP = ".repack"
 
 
 def set_output(name, value):
@@ -68,13 +57,53 @@ def set_output(name, value):
             f.write(f"{name}={value}\n")
 
 
+def request(method, url, data=None, content_type=None):
+    """Calls the API, retrying what may pass. A request that still fails
+    raises, which stops the batch; prune repairs a half-done swap in the next
+    run."""
+    if method != "GET":
+        if DRY_RUN:
+            print(f"dry run: {method} {url}")
+            return None
+        time.sleep(WRITE_INTERVAL)
+    req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("Accept", "application/vnd.github+json")
+    req.add_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
+    req.add_header("X-GitHub-Api-Version", "2022-11-28")
+    if content_type:
+        req.add_header("Content-Type", content_type)
+    for attempt in range(5):
+        wait = 5 * 2**attempt
+        try:
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                body = resp.read()
+            return json.loads(body) if body else None
+        except urllib.error.HTTPError as e:
+            # An earlier try went through after all.
+            if method == "DELETE" and e.code == 404 and attempt:
+                return None
+            limited = e.code == 429 or (
+                e.code == 403
+                and "rate limit" in e.read().decode(errors="replace").lower()
+            )
+            # A retried upload would clash with the half-made asset, which
+            # prune removes.
+            if not (limited or e.code >= 500) or method == "POST" or attempt == 4:
+                raise
+            wait = max(wait, int(e.headers.get("Retry-After") or 0))
+        except OSError:
+            if method == "POST" or attempt == 4:
+                raise
+        time.sleep(wait)
+
+
 def download(url):
     # Release downloads are public: never send the token to the CDN.
     for attempt in range(3):
         try:
             with urllib.request.urlopen(url, timeout=300) as resp:
                 return resp.read()
-        except urllib.error.URLError:
+        except OSError:
             if attempt == 2:
                 raise
             time.sleep(5)
@@ -86,7 +115,7 @@ def remaining_requests():
 
 def list_releases():
     """Returns the releases, and whether that is all of them."""
-    releases = []
+    releases = {}
     page = 1
     while True:
         try:
@@ -97,21 +126,147 @@ def list_releases():
             # The list stops at 10,000 releases.
             if e.code != 422:
                 raise
-            return releases, False
+            return list(releases.values()), False
         if not batch:
-            return releases, True
-        releases += batch
+            return list(releases.values()), True
+        # A release made while listing shifts the pages.
+        for rel in batch:
+            releases[rel["id"]] = rel
         page += 1
 
 
-def tarballs(rel):
-    return [a for a in rel["assets"] if a["name"].endswith(".tar.gz")]
+def verified(data, sig, name):
+    """Whether sig is the key's signature of data, made for a file called
+    name, which cargo-binstall checks too."""
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "f")
+        with open(path, "wb") as f:
+            f.write(data)
+        with open(path + ".sig", "wb") as f:
+            f.write(sig)
+        ok = subprocess.run(
+            ["minisign", "-V", "-q", "-p", PUBKEY, "-m", path, "-x", path + ".sig"],
+            stdout=subprocess.DEVNULL,
+        ).returncode == 0
+    if not ok:
+        return False
+    for line in sig.decode(errors="replace").splitlines():
+        if line.startswith("trusted comment: "):
+            return f"file:{name}" in line.split("\t")
+    return False
+
+
+def delete(asset_id):
+    request("DELETE", f"{API}/repos/{REPO}/releases/assets/{asset_id}")
+
+
+def rename(asset_id, name):
+    request(
+        "PATCH",
+        f"{API}/repos/{REPO}/releases/assets/{asset_id}",
+        data=json.dumps({"name": name}).encode(),
+        content_type="application/json",
+    )
+
+
+def upload(release_id, path, name):
+    with open(path, "rb") as f:
+        data = f.read()
+    # `+`, as in cargo-c-0.10.18+cargo-0.92.0, would decode to a space.
+    query = urllib.parse.quote(name, safe="")
+    request(
+        "POST",
+        f"{UPLOADS}/repos/{REPO}/releases/{release_id}/assets?name={query}",
+        data=data,
+        content_type="application/octet-stream",
+    )
+
+
+def swap(assets, name):
+    """Replaces the old pair with the new one, uploaded under TEMP names.
+
+    Signature first: while it is missing, clients install the old tarball
+    unverified, as they do any unsigned one, and they never see the new
+    tarball with the old signature. While the tarball is missing,
+    cargo-binstall falls back to its next strategy. Every step can be
+    repeated, so prune finishes a swap that stopped halfway."""
+    if name + ".sig" in assets:
+        delete(assets[name + ".sig"]["id"])
+    if name in assets:
+        delete(assets[name]["id"])
+    rename(assets[name + TEMP]["id"], name)
+    rename(assets[name + ".sig" + TEMP]["id"], name + ".sig")
+
+
+def repair(rel):
+    """Finishes or undoes the swaps a failed run left in rel, and returns how
+    many requests that took."""
+    assets = {a["name"]: a for a in rel["assets"]}
+    requests = 0
+    for temp, a in list(assets.items()):
+        if not temp.endswith(".tar.gz" + TEMP):
+            continue
+        name = temp.removesuffix(TEMP)
+        sig = assets.get(name + ".sig" + TEMP)
+        if (
+            a["state"] == "uploaded"
+            and sig is not None
+            and sig["state"] == "uploaded"
+            and verified(
+                download(a["browser_download_url"]),
+                download(sig["browser_download_url"]),
+                name,
+            )
+        ):
+            print(f"finishing the swap of {name}")
+            swap(assets, name)
+            requests += 4
+        else:
+            print(f"::warning::removing the half-uploaded {temp}")
+            delete(a["id"])
+            requests += 1
+            if sig is not None:
+                delete(sig["id"])
+                requests += 1
+    for temp, sig in assets.items():
+        if not temp.endswith(".sig" + TEMP):
+            continue
+        name = temp.removesuffix(".sig" + TEMP)
+        if name + TEMP in assets:
+            continue
+        tarball = assets.get(name)
+        # The swap stopped after renaming the tarball.
+        if (
+            tarball is not None
+            and sig["state"] == "uploaded"
+            and name + ".sig" not in assets
+            and verified(
+                download(tarball["browser_download_url"]),
+                download(sig["browser_download_url"]),
+                name,
+            )
+        ):
+            print(f"finishing the swap of {name}")
+            rename(sig["id"], name + ".sig")
+        else:
+            # Uploaded without its tarball.
+            print(f"::warning::removing the half-uploaded {temp}")
+            delete(sig["id"])
+        requests += 1
+    return requests
+
+
+def read_list(listing):
+    with open(listing) as f:
+        return [l.split() for l in f if l.strip() and not l.startswith("#")]
 
 
 def used_since(tars, downloads):
     """Whether the tarballs were downloaded or rebuilt since LIST was made."""
+    if downloads == "-":
+        return False
     return (
-        sum(a["download_count"] for a in tars) > downloads
+        sum(a["download_count"] for a in tars) > int(downloads)
         or any(a["created_at"] >= CUTOFF for a in tars)
     )
 
@@ -120,11 +275,11 @@ def prune(listing):
     budget = remaining_requests() - RESERVE
     releases, complete = list_releases()
     budget -= len(releases) // 100 + 1
+    for rel in releases:
+        budget -= repair(rel)
     by_tag = {rel["tag_name"]: rel for rel in releases}
     finished = True
-    with open(listing) as f:
-        lines = [l.split() for l in f if l.strip() and not l.startswith("#")]
-    for line in lines:
+    for line in read_list(listing):
         tag = line[0]
         rel = by_tag.get(tag)
         if rel is None:
@@ -132,13 +287,15 @@ def prune(listing):
             finished &= complete
             continue
         if len(line) == 2:
-            if used_since(tarballs(rel), int(line[1])):
+            tars = [a for a in rel["assets"] if a["name"].endswith(".tar.gz")]
+            if used_since(tars, line[1]):
                 print(f"keep {tag}: used since")
                 continue
-            if budget < 1:
+            if budget < 1 and not DRY_RUN:
                 finished = False
                 break
-            delete_release(rel["id"])
+            # Keeps the tag, so that a rebuild of the version reuses it.
+            request("DELETE", f"{API}/repos/{REPO}/releases/{rel['id']}")
             budget -= 1
             print(f"deleted {tag}")
         else:
@@ -147,13 +304,13 @@ def prune(listing):
             a = assets.get(name)
             if a is None:
                 continue
-            if used_since([a], int(line[2])):
+            if used_since([a], line[2]):
                 print(f"keep {name}: used since")
                 continue
-            if budget < 2:
+            if budget < 2 and not DRY_RUN:
                 finished = False
                 break
-            # Signature first, see replace().
+            # Signature first, see swap().
             if name + ".sig" in assets:
                 delete(assets[name + ".sig"]["id"])
             delete(a["id"])
@@ -162,42 +319,47 @@ def prune(listing):
     set_output("done", "true" if finished else "false")
 
 
-def pick(limit, out):
+def pick(limit, listing, out):
     remaining = remaining_requests()
     releases, complete = list_releases()
     remaining -= len(releases) // 100 + 1
     if not complete:
         print("::warning::releases past the first 10,000 are not listed")
+    pruned = {tuple(line[:-1]) for line in read_list(listing)}
     picked = []
     for rel in releases:
+        tag = rel["tag_name"]
+        if (tag,) in pruned:
+            continue
         assets = {a["name"]: a for a in rel["assets"]}
         for name, a in assets.items():
-            if not name.endswith(".tar.gz") or a["created_at"] >= CUTOFF:
+            if (
+                not name.endswith(".tar.gz")
+                or a["created_at"] >= CUTOFF
+                or (tag, name) in pruned
+                # prune finishes or undoes this one first.
+                or name + TEMP in assets
+            ):
                 continue
             sig = assets.get(name + ".sig")
             if sig is None:
-                # Nothing to verify it against, so leave it alone.
-                print(f"skip {name}: not signed")
+                print(f"::warning::skip {name}: not signed, so add it to the list")
                 continue
             picked.append(
                 {
-                    "tag": rel["tag_name"],
                     "release_id": rel["id"],
                     "name": name,
-                    "id": a["id"],
                     "url": a["browser_download_url"],
-                    "sig_id": sig["id"],
                     "sig_url": sig["browser_download_url"],
                     "downloads": a["download_count"],
                 }
             )
-    budget = max(0, (remaining - RESERVE) // WRITES_PER_TARBALL)
     picked.sort(key=lambda a: -a["downloads"])
-    print(f"{len(picked)} V7 tarballs left, {remaining} requests left")
-    picked = picked[: min(limit, budget)]
+    limit = min(limit, max(0, (remaining - RESERVE) // REQUESTS_PER_TARBALL))
+    print(f"{len(picked)} V7 tarballs left, {remaining} requests left, repacking {limit}")
     with open(out, "w") as f:
-        json.dump(picked, f)
-    set_output("count", len(picked))
+        json.dump({"limit": limit, "tarballs": picked}, f)
+    set_output("count", min(limit, len(picked)))
 
 
 def members(data):
@@ -225,32 +387,23 @@ def to_ustar(data):
     return gzip.compress(out.getvalue(), compresslevel=9, mtime=0)
 
 
-def repack(listing, out_dir):
-    with open(listing) as f:
-        assets = json.load(f)
+def repack(picked, out_dir):
+    with open(picked) as f:
+        picked = json.load(f)
     os.makedirs(out_dir, exist_ok=True)
     done = []
-    for a in assets:
+    # A tarball skipped for good stays at the top of the list, so go on past
+    # it until LIMIT are repacked.
+    for a in picked["tarballs"]:
+        if len(done) >= picked["limit"]:
+            break
         name = a["name"]
         data = download(a["url"])
-        sig = download(a["sig_url"])
-        old = os.path.join(out_dir, name + ".old")
-        with open(old, "wb") as f:
-            f.write(data)
-        with open(old + ".sig", "wb") as f:
-            f.write(sig)
-        # Only re-sign what the key already signed.
-        ok = subprocess.run(
-            ["minisign", "-V", "-q", "-p", PUBKEY, "-m", old, "-x", old + ".sig"],
-            stdout=subprocess.DEVNULL,
-        ).returncode == 0
-        os.remove(old)
-        os.remove(old + ".sig")
-        if not ok:
+        # Only re-sign what the key already signed, for this file.
+        if not verified(data, download(a["sig_url"]), name):
             print(f"::warning::skip {name}: the signature does not verify")
             continue
-        header = gzip.decompress(data)[:512]
-        if header[257:265] != b"\0" * 8:
+        if gzip.decompress(data)[257:265] != b"\0" * 8:
             print(f"skip {name}: not V7")
             continue
         try:
@@ -270,58 +423,32 @@ def repack(listing, out_dir):
     set_output("count", len(done))
 
 
-def upload(a, path, name):
-    with open(path, "rb") as f:
-        data = f.read()
-    request(
-        "POST",
-        f"{UPLOADS}/repos/{REPO}/releases/{a['release_id']}/assets?name={name}",
-        data=data,
-        content_type="application/octet-stream",
-    )
-
-
-def delete(asset_id):
-    request("DELETE", f"{API}/repos/{REPO}/releases/assets/{asset_id}")
-
-
-def delete_release(release_id):
-    # Keeps the tag, so that a rebuild of the version reuses it.
-    request("DELETE", f"{API}/repos/{REPO}/releases/{release_id}")
-
-
-def replace(listing, out_dir):
-    with open(listing) as f:
-        assets = json.load(f)
+def replace(out_dir):
+    with open(os.path.join(out_dir, "list.json")) as f:
+        done = json.load(f)
     failed = 0
-    for a in assets:
+    for a in done:
         name = a["name"]
         path = os.path.join(out_dir, name)
         sig = path + ".sig"
-        if not (os.path.exists(path) and os.path.exists(sig)):
-            print(f"::warning::skip {name}: not signed")
-            continue
-        if subprocess.run(
-            ["minisign", "-V", "-q", "-p", PUBKEY, "-m", path, "-x", sig],
-            stdout=subprocess.DEVNULL,
-        ).returncode != 0:
-            print(f"::error::skip {name}: the new signature does not verify")
+        if not os.path.exists(sig):
+            print(f"::error::skip {name}: check-tarball.py refused it")
             failed += 1
             continue
-        # Signature first: while it is missing, clients install the old
-        # tarball unverified, as they do any unsigned one, and they never see
-        # the new tarball with the old signature. While the tarball is
-        # missing, cargo-binstall falls back to its next strategy.
-        try:
-            delete(a["sig_id"])
-            delete(a["id"])
-            upload(a, path, name)
-            upload(a, sig, name + ".sig")
-        except urllib.error.HTTPError as e:
-            # A missing tarball gets rebuilt once someone asks for it.
-            print(f"::error::{name}: {e.code} {e.reason}")
-            failed += 1
+        with open(path, "rb") as f, open(sig, "rb") as g:
+            if not verified(f.read(), g.read(), name):
+                print(f"::error::skip {name}: the new signature does not verify")
+                failed += 1
+                continue
+        # The new pair goes up under other names first, so that a failed
+        # upload leaves the old pair alone.
+        upload(a["release_id"], path, name + TEMP)
+        upload(a["release_id"], sig, name + ".sig" + TEMP)
+        if DRY_RUN:
+            print(f"dry run: swap {name}")
             continue
+        rel = request("GET", f"{API}/repos/{REPO}/releases/{a['release_id']}")
+        swap({x["name"]: x for x in rel["assets"]}, name)
         print(f"replaced {name}")
     return 1 if failed else 0
 
@@ -331,7 +458,7 @@ def main():
     if cmd == "prune":
         prune(*args)
     elif cmd == "pick":
-        pick(int(args[0]), args[1])
+        pick(int(args[0]), *args[1:])
     elif cmd == "repack":
         repack(*args)
     elif cmd == "replace":

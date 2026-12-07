@@ -1,16 +1,19 @@
 # Releases and V7 tarballs repack-v7.py deletes before it repacks the rest.
 # `TAG DOWNLOADS` deletes the release, `TAG TARBALL DOWNLOADS` the tarball and
-# its signature. DOWNLOADS is the tarballs' download count on 2026-12-07; one
-# downloaded since then, or rebuilt as ustar, is kept and repacked instead.
-# Picked from the download counts of 2026-12-06 06:00Z and 2026-12-07 11:25Z:
+# its signature. DOWNLOADS is the tarballs' download count on 2026-12-07 11:25Z;
+# one downloaded since then, or rebuilt as ustar, is kept instead, and `-`
+# deletes it anyway. A deleted version is rebuilt as ustar once someone asks
+# for it.
+#
+# Picked from the download counts of 2026-12-06 06:00Z and 2026-12-07 11:25Z,
+# leaving out the crates.io default version of crates with 200,000 downloads,
+# which the popular queue would rebuild right away:
 # - releases older than the latest 2 versions of their crate, downloaded at
 #   most 1000 times in all, and not downloaded between the two;
-# - V7 tarballs not downloaded between the two and at most 100 times in all.
+# - V7 tarballs, of any version, not downloaded between the two and downloaded
+#   at most 100 times in all, as whole releases where that is all of them;
+# - unsigned V7 tarballs (`-`), which cannot be re-signed.
 a-flags-0.2.0 5
-a11ywatch_cli-0.10.15 a11ywatch_cli-0.10.15-aarch64-apple-darwin.tar.gz 1
-a11ywatch_cli-0.10.15 a11ywatch_cli-0.10.15-aarch64-pc-windows-msvc.tar.gz 1
-a11ywatch_cli-0.10.15 a11ywatch_cli-0.10.15-x86_64-apple-darwin.tar.gz 1
-a11ywatch_cli-0.10.15 a11ywatch_cli-0.10.15-x86_64-pc-windows-msvc.tar.gz 3
 a2a-cli-0.1.3 2
 a2a-cli-0.1.4 2
 a2a-cli-0.1.6 3
@@ -97,7 +100,6 @@ advent-of-code-2024.27.0 2
 advent-of-code-2025.0.0 12
 advent-of-code-2025.1.0 17
 advent-of-code-2025.2.0 11
-advent-of-code-2025.5.0 12
 aftman-0.3.0 3
 ag-0.19.5 ag-0.19.5-aarch64-apple-darwin.tar.gz 15
 ag-0.19.5 ag-0.19.5-x86_64-apple-darwin.tar.gz 3
@@ -207,7 +209,6 @@ aki-xcat-0.2.2 3
 alacritty-0.15.1 14
 alacritty-0.16.0 6
 alacritty-0.16.1 96
-alacritty-0.17.0 145
 alacritty-opacity-0.1.1 5
 alacritty-theme-switcher-0.1.5 4
 alass-cli-2.0.0 51
@@ -249,14 +250,12 @@ allium-cli-3.6.1 3
 allmytoes-0.5.1 23
 alloc-no-stdlib-2.0.4 10
 alloc-stdlib-0.2.2 10
-alloc-stdlib-0.3.0 10
 alpha-counter-cli-0.3.5 2
 alphai-tui-0.29.0 2
 als-manager-0.1.0 6
 amalgamation-rs-0.1.0 6
 amber-0.6.0 17
 amber-0.6.1 55
-amd-0.2.2 11
 amdb-0.4.0 3
 amoxide-0.2.0 6
 amoxide-tui-0.2.0 3
@@ -270,7 +269,6 @@ android-xml-converter-0.2.2 4
 anew-0.1.4 6
 anilist_moe-0.3.3 3
 annas-archive-mcp-0.1.3 2
-anomaly-0.99.0 10
 anonlink-0.1.4 2
 ansee-0.1.3 3
 ansimage-0.2.0 3
@@ -297,23 +295,8 @@ apimock-4.5.9 3
 apimock-4.6.4 2
 apisnip-1.4.60 9
 apkeep-0.18.0 6
-app-store-connect-0.7.0 10
 appimagetool-0.5.3 4
 apple-bindgen-0.2.0 11
-apple-bindgen-0.3.0 12
-apple-bom-0.3.0 apple-bom-0.3.0-aarch64-apple-darwin.tar.gz 2
-apple-bom-0.3.0 apple-bom-0.3.0-aarch64-pc-windows-msvc.tar.gz 2
-apple-bom-0.3.0 apple-bom-0.3.0-aarch64-unknown-linux-gnu.tar.gz 2
-apple-bom-0.3.0 apple-bom-0.3.0-aarch64-unknown-linux-musl.tar.gz 2
-apple-bom-0.3.0 apple-bom-0.3.0-armv7-unknown-linux-gnueabihf.tar.gz 2
-apple-bom-0.3.0 apple-bom-0.3.0-armv7-unknown-linux-musleabihf.tar.gz 2
-apple-bom-0.3.0 apple-bom-0.3.0-x86_64-pc-windows-msvc.tar.gz 2
-apple-bom-0.3.0 apple-bom-0.3.0-x86_64-unknown-linux-gnu.tar.gz 2
-apple-bom-0.3.0 apple-bom-0.3.0-x86_64-unknown-linux-musl.tar.gz 2
-apple-codesign-0.29.0 apple-codesign-0.29.0-aarch64-pc-windows-msvc.tar.gz 1
-apple-codesign-0.29.0 apple-codesign-0.29.0-aarch64-unknown-linux-musl.tar.gz 9
-apple-codesign-0.29.0 apple-codesign-0.29.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-apple-codesign-0.29.0 apple-codesign-0.29.0-armv7-unknown-linux-musleabihf.tar.gz 1
 apple-music-tui-0.2.3 3
 apply-license-0.3.1 2
 arborium-cli-2.13.0 5
@@ -341,7 +324,6 @@ arta-tui-0.9.0 7
 artcraft-0.1.2 5
 arti-1.5.0 3
 arti-2.5.0 3
-arwen-0.0.5 11
 asahi-wifisync-0.2.3 2
 asahi-wifisync-0.2.4 3
 asak-0.3.4 4
@@ -373,12 +355,10 @@ askama_fmt-0.4.1 18
 askpass-1p-0.1.1 1
 asm-lsp-0.10.1 7
 asn1-compiler-0.7.2 4
-assert_cli-0.6.3 10
 assert_cmd-2.1.1 30
 assert_cmd-2.1.2 21
 assert_cmd-2.2.0 10
 assert_cmd-2.2.1 24
-assert_cmd-2.2.2 16
 assumls-0.0.0 3
 ast-bro-3.0.0 73
 ast-bro-4.0.0 45
@@ -470,12 +450,6 @@ aube-2.2.8 4
 aube-2.2.9 3
 aube-2.8.2 9
 aubeshim-0.5.0 2
-audio-mixer-0.2.1 audio-mixer-0.2.1-aarch64-pc-windows-msvc.tar.gz 2
-audio-mixer-0.2.1 audio-mixer-0.2.1-aarch64-unknown-linux-musl.tar.gz 2
-audio-mixer-0.2.1 audio-mixer-0.2.1-armv7-unknown-linux-gnueabihf.tar.gz 2
-audio-mixer-0.2.1 audio-mixer-0.2.1-x86_64-pc-windows-msvc.tar.gz 2
-audio-mixer-0.2.1 audio-mixer-0.2.1-x86_64-unknown-linux-gnu.tar.gz 2
-audio-mixer-0.2.1 audio-mixer-0.2.1-x86_64-unknown-linux-musl.tar.gz 2
 audiobook-forge-2.10.0 2
 audiobook-forge-2.11.2 3
 audiobook-forge-2.13.0 audiobook-forge-2.13.0-aarch64-apple-darwin.tar.gz 3
@@ -624,9 +598,6 @@ bacon-3.25.0 bacon-3.25.0-aarch64-unknown-linux-gnu.tar.gz 20
 bacon-3.25.0 bacon-3.25.0-aarch64-unknown-linux-musl.tar.gz 3
 bacon-3.25.0 bacon-3.25.0-x86_64-apple-darwin.tar.gz 2
 bacon-3.25.0 bacon-3.25.0-x86_64-unknown-linux-musl.tar.gz 63
-bacon-3.26.0 bacon-3.26.0-aarch64-unknown-linux-musl.tar.gz 11
-bacon-3.26.0 bacon-3.26.0-x86_64-apple-darwin.tar.gz 33
-bacon-3.26.0 bacon-3.26.0-x86_64-unknown-linux-musl.tar.gz 47
 bacon-ls-0.22.0 5
 bacon-ls-0.23.0 3
 bacon-ls-0.26.0 8
@@ -663,8 +634,6 @@ basalt-tui-0.12.6 24
 basalt-tui-0.12.7 51
 basalt-tui-0.13.0 92
 base-ui-1.0.2 3
-base2histogram-0.2.3 13
-base64_light-0.1.6 20
 bash-peek-2.0.0 3
 bashrs-6.32.1 6
 bashrs-6.41.0 6
@@ -698,7 +667,6 @@ bb-0.4.4 13
 bbcli-0.1.0 2
 bbshark-1.0.0 2
 bcder-0.7.6 10
-bcder-0.7.7 20
 bcmr-0.3.23 5
 bdt-0.18.0 3
 beads_rust-0.1.23 1
@@ -715,7 +683,6 @@ beancount-language-server-1.9.2 23
 bed2gtf-2.0.0 2
 bench-1.1.0 7
 bend-lang-0.2.38 19
-benfred-read-process-memory-0.2.1 9
 bestest-0.1.0 2
 bestest-0.1.1 3
 bestest-0.2.0 4
@@ -774,11 +741,6 @@ bindgen-cli-0.72.1 bindgen-cli-0.72.1-aarch64-unknown-linux-musl.tar.gz 13
 bindgen-cli-0.72.1 bindgen-cli-0.72.1-armv7-unknown-linux-gnueabihf.tar.gz 4
 bindgen-cli-0.72.1 bindgen-cli-0.72.1-armv7-unknown-linux-musleabihf.tar.gz 1
 bindgen-cli-0.73.0 4
-bindgen-cli-0.73.2 bindgen-cli-0.73.2-aarch64-pc-windows-msvc.tar.gz 9
-bindgen-cli-0.73.2 bindgen-cli-0.73.2-aarch64-unknown-linux-musl.tar.gz 10
-bindgen-cli-0.73.2 bindgen-cli-0.73.2-armv7-unknown-linux-gnueabihf.tar.gz 1
-bindgen-cli-0.73.2 bindgen-cli-0.73.2-armv7-unknown-linux-musleabihf.tar.gz 1
-bindgen-cli-0.73.2 bindgen-cli-0.73.2-x86_64-apple-darwin.tar.gz 22
 bingrep-0.11.0 8
 bingrep-0.12.1 151
 binocular-cli-0.1.1 4
@@ -811,7 +773,6 @@ bloaty-0.3.0 4
 bloaty-0.4.0 3
 bloaty-metafile-0.1.8 3
 blobby-0.4.0 14
-block-cipher-0.99.99 10
 blockwatch-0.14.1 5
 blogr-cli-0.3.0 1
 blogtato-0.1.26 4
@@ -897,7 +858,6 @@ bootimage-0.10.4 bootimage-0.10.4-armv7-unknown-linux-musleabihf.tar.gz 1
 bootimage-0.10.4 bootimage-0.10.4-x86_64-apple-darwin.tar.gz 6
 bootimage-0.10.4 bootimage-0.10.4-x86_64-pc-windows-msvc.tar.gz 12
 bootimage-0.10.4 bootimage-0.10.4-x86_64-unknown-linux-musl.tar.gz 3
-bootimage-0.10.5 81
 bore-0.4.1 15
 boringtun-cli-0.7.0 42
 boringtun-cli-0.7.1 4
@@ -916,8 +876,6 @@ bottom-0.14.6 5
 bottom-0.14.7 7
 bottom-0.14.8 2
 bottom-0.14.9 15
-bottom-0.15.0 bottom-0.15.0-aarch64-apple-darwin.tar.gz 2
-bottom-0.15.0 bottom-0.15.0-x86_64-apple-darwin.tar.gz 2
 bovenop-0.1.0 2
 boxmux-0.190.0 1
 bp-0.1.5 bp-0.1.5-x86_64-apple-darwin.tar.gz 2
@@ -962,7 +920,6 @@ broot-1.58.0 12
 broot-1.59.0 18
 broot-1.60.0 9
 broot-1.60.2 29
-broot-1.62.0 broot-1.62.0-x86_64-apple-darwin.tar.gz 11
 bropages-1.41.0 7
 brotli-8.0.3 11
 brotli-8.0.4 23
@@ -979,7 +936,6 @@ brush-shell-0.4.0 brush-shell-0.4.0-x86_64-unknown-linux-musl.tar.gz 3
 bssh-1.7.0 4
 bssh-2.0.1 4
 bssh-2.1.2 3
-btm-3.0.1 91
 btop-0.1.0 btop-0.1.0-aarch64-apple-darwin.tar.gz 20
 btop-0.1.0 btop-0.1.0-aarch64-unknown-linux-gnu.tar.gz 18
 btop-0.1.0 btop-0.1.0-aarch64-unknown-linux-musl.tar.gz 2
@@ -995,14 +951,6 @@ bu-0.0.0 2
 buck2-0.1.0 3
 buffa-codegen-0.8.1 19
 buffa-codegen-0.9.1 16
-buffa-codegen-0.9.2 buffa-codegen-0.9.2-aarch64-pc-windows-msvc.tar.gz 3
-buffa-codegen-0.9.2 buffa-codegen-0.9.2-aarch64-unknown-linux-gnu.tar.gz 3
-buffa-codegen-0.9.2 buffa-codegen-0.9.2-aarch64-unknown-linux-musl.tar.gz 3
-buffa-codegen-0.9.2 buffa-codegen-0.9.2-armv7-unknown-linux-gnueabihf.tar.gz 3
-buffa-codegen-0.9.2 buffa-codegen-0.9.2-armv7-unknown-linux-musleabihf.tar.gz 3
-buffa-codegen-0.9.2 buffa-codegen-0.9.2-x86_64-pc-windows-msvc.tar.gz 3
-buffa-codegen-0.9.2 buffa-codegen-0.9.2-x86_64-unknown-linux-gnu.tar.gz 4
-buffa-codegen-0.9.2 buffa-codegen-0.9.2-x86_64-unknown-linux-musl.tar.gz 5
 buffer-language-server-0.1.0 31
 bugstalker-0.3.4 9
 bugstalker-0.3.5 22
@@ -1090,7 +1038,6 @@ c2rust-0.22.0 4
 c2rust-0.22.1 17
 cabinpkg-0.16.0 4
 cache_bust_cli-0.2.0 6
-cachedir-0.3.1 10
 cachyos-dotfiles-tui-1.2.2 2
 caffeine-cli-1.0.1 6
 cai-0.12.0 3
@@ -1207,10 +1154,6 @@ cargo-all-features-1.11.0 cargo-all-features-1.11.0-armv7-unknown-linux-gnueabih
 cargo-all-features-1.11.0 cargo-all-features-1.11.0-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-all-features-1.11.0 cargo-all-features-1.11.0-x86_64-apple-darwin.tar.gz 1
 cargo-all-features-1.11.0 cargo-all-features-1.11.0-x86_64-unknown-linux-musl.tar.gz 5
-cargo-all-features-1.12.0 cargo-all-features-1.12.0-aarch64-pc-windows-msvc.tar.gz 4
-cargo-all-features-1.12.0 cargo-all-features-1.12.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-all-features-1.12.0 cargo-all-features-1.12.0-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-all-features-1.12.0 cargo-all-features-1.12.0-x86_64-apple-darwin.tar.gz 8
 cargo-all-features-1.9.0 1
 cargo-ament-build-0.1.8 4
 cargo-anatomy-0.7.11 2
@@ -1220,14 +1163,6 @@ cargo-anatomy-0.7.9 6
 cargo-anatomy-0.8.0 3
 cargo-aoc-0.3.8 29
 cargo-apfs-compress-0.1.2 3
-cargo-apk-0.10.0 cargo-apk-0.10.0-aarch64-pc-windows-msvc.tar.gz 1
-cargo-apk-0.10.0 cargo-apk-0.10.0-aarch64-unknown-linux-gnu.tar.gz 2
-cargo-apk-0.10.0 cargo-apk-0.10.0-aarch64-unknown-linux-musl.tar.gz 2
-cargo-apk-0.10.0 cargo-apk-0.10.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-apk-0.10.0 cargo-apk-0.10.0-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-apk-0.10.0 cargo-apk-0.10.0-x86_64-apple-darwin.tar.gz 4
-cargo-apk-0.10.0 cargo-apk-0.10.0-x86_64-pc-windows-msvc.tar.gz 35
-cargo-apk-0.10.0 cargo-apk-0.10.0-x86_64-unknown-linux-musl.tar.gz 6
 cargo-apk2-1.3.10 3
 cargo-apk2-1.3.11 14
 cargo-apk2-1.3.13 4
@@ -1279,10 +1214,6 @@ cargo-audit-0.22.1 cargo-audit-0.22.1-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-audit-0.22.2 cargo-audit-0.22.2-aarch64-pc-windows-msvc.tar.gz 28
 cargo-audit-0.22.2 cargo-audit-0.22.2-armv7-unknown-linux-gnueabihf.tar.gz 1
 cargo-audit-0.22.2 cargo-audit-0.22.2-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-audit-0.23.0 cargo-audit-0.23.0-aarch64-apple-darwin.tar.gz 10
-cargo-audit-0.23.0 cargo-audit-0.23.0-aarch64-pc-windows-msvc.tar.gz 2
-cargo-audit-0.23.0 cargo-audit-0.23.0-aarch64-unknown-linux-gnu.tar.gz 26
-cargo-audit-0.23.0 cargo-audit-0.23.0-x86_64-pc-windows-msvc.tar.gz 12
 cargo-auditable-0.6.5 2
 cargo-auditable-0.7.1 195
 cargo-auditable-0.7.2 282
@@ -1364,17 +1295,10 @@ cargo-binstall-1.27.0 12
 cargo-binstall-1.28.0 8
 cargo-binutils-0.3.3 2
 cargo-binutils-0.3.6 cargo-binutils-0.3.6-x86_64-unknown-linux-musl.tar.gz 6
-cargo-binutils-0.4.0 cargo-binutils-0.4.0-aarch64-pc-windows-msvc.tar.gz 5
-cargo-binutils-0.4.0 cargo-binutils-0.4.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-binutils-0.4.0 cargo-binutils-0.4.0-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-binutils-0.4.0 cargo-binutils-0.4.0-x86_64-apple-darwin.tar.gz 33
 cargo-bisect-rustc-0.6.11 5
 cargo-bisect-rustc-0.6.12 2
 cargo-blaze-0.0.1 19
 cargo-blinc-0.1.2 3
-cargo-bloat-0.12.1 cargo-bloat-0.12.1-aarch64-pc-windows-msvc.tar.gz 32
-cargo-bloat-0.12.1 cargo-bloat-0.12.1-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-bloat-0.12.1 cargo-bloat-0.12.1-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-bloated-0.1.0 17
 cargo-bloated-0.2.0 18
 cargo-bolero-0.13.4 cargo-bolero-0.13.4-aarch64-apple-darwin.tar.gz 15
@@ -1437,20 +1361,12 @@ cargo-c-0.10.25+cargo-0.99.0 cargo-c-0.10.25+cargo-0.99.0-aarch64-unknown-linux-
 cargo-c-0.10.25+cargo-0.99.0 cargo-c-0.10.25+cargo-0.99.0-x86_64-apple-darwin.tar.gz 55
 cargo-c-0.10.25+cargo-0.99.0 cargo-c-0.10.25+cargo-0.99.0-x86_64-unknown-linux-musl.tar.gz 3
 cargo-c-0.10.26+cargo-0.100.0 cargo-c-0.10.26+cargo-0.100.0-x86_64-apple-darwin.tar.gz 5
-cargo-c-0.10.28+cargo-0.101.0 cargo-c-0.10.28+cargo-0.101.0-armv7-unknown-linux-musleabihf.tar.gz 8
 cargo-c-0.10.9+cargo-0.85.0 4
 cargo-cache-0.8.2 3
-cargo-cache-0.8.3 cargo-cache-0.8.3-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-cache-0.8.3 cargo-cache-0.8.3-armv7-unknown-linux-musleabihf.tar.gz 4
 cargo-call-stack-0.1.16 cargo-call-stack-0.1.16-x86_64-apple-darwin.tar.gz 1
 cargo-call-stack-0.1.16 cargo-call-stack-0.1.16-x86_64-pc-windows-msvc.tar.gz 5
 cargo-call-stack-0.1.16 cargo-call-stack-0.1.16-x86_64-unknown-linux-gnu.tar.gz 31
 cargo-call-stack-0.1.16 cargo-call-stack-0.1.16-x86_64-unknown-linux-musl.tar.gz 1
-cargo-careful-0.4.10 cargo-careful-0.4.10-aarch64-unknown-linux-musl.tar.gz 10
-cargo-careful-0.4.10 cargo-careful-0.4.10-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-careful-0.4.10 cargo-careful-0.4.10-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-careful-0.4.10 cargo-careful-0.4.10-x86_64-apple-darwin.tar.gz 1
-cargo-careful-0.4.10 cargo-careful-0.4.10-x86_64-unknown-linux-musl.tar.gz 51
 cargo-cargo-1.0.3 3
 cargo-cargofmt-0.1.2 1
 cargo-cargofmt-0.1.3 12
@@ -1483,13 +1399,6 @@ cargo-chef-0.1.77 cargo-chef-0.1.77-aarch64-unknown-linux-musl.tar.gz 7
 cargo-chef-0.1.77 cargo-chef-0.1.77-armv7-unknown-linux-gnueabihf.tar.gz 1
 cargo-chef-0.1.77 cargo-chef-0.1.77-armv7-unknown-linux-musleabihf.tar.gz 2
 cargo-chef-0.1.77 cargo-chef-0.1.77-x86_64-unknown-linux-musl.tar.gz 16
-cargo-chef-0.1.78 cargo-chef-0.1.78-aarch64-unknown-linux-gnu.tar.gz 2
-cargo-chef-0.1.78 cargo-chef-0.1.78-aarch64-unknown-linux-musl.tar.gz 1
-cargo-chef-0.1.78 cargo-chef-0.1.78-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-chef-0.1.78 cargo-chef-0.1.78-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-chef-0.1.78 cargo-chef-0.1.78-x86_64-apple-darwin.tar.gz 13
-cargo-chef-0.1.78 cargo-chef-0.1.78-x86_64-unknown-linux-gnu.tar.gz 77
-cargo-chef-0.1.78 cargo-chef-0.1.78-x86_64-unknown-linux-musl.tar.gz 25
 cargo-ci-cache-clean-0.0.4 44
 cargo-clean-0.1.1 28
 cargo-clean-all-0.6.5 cargo-clean-all-0.6.5-aarch64-apple-darwin.tar.gz 31
@@ -1544,8 +1453,6 @@ cargo-codspeed-5.0.2 4
 cargo-component-0.16.0 4
 cargo-component-0.19.0 12
 cargo-component-0.20.0 15
-cargo-component-0.21.1 cargo-component-0.21.1-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-component-0.21.1 cargo-component-0.21.1-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-concordium-4.2.0 10
 cargo-config-0.1.1 cargo-config-0.1.1-x86_64-unknown-linux-gnu.tar.gz 9
 cargo-contract-5.0.3 8
@@ -1581,11 +1488,6 @@ cargo-crev-0.26.5 cargo-crev-0.26.5-aarch64-unknown-linux-gnu.tar.gz 29
 cargo-crev-0.26.5 cargo-crev-0.26.5-aarch64-unknown-linux-musl.tar.gz 3
 cargo-crev-0.26.5 cargo-crev-0.26.5-x86_64-apple-darwin.tar.gz 1
 cargo-crev-0.26.5 cargo-crev-0.26.5-x86_64-unknown-linux-musl.tar.gz 56
-cargo-criterion-1.1.0 cargo-criterion-1.1.0-aarch64-apple-darwin.tar.gz 77
-cargo-criterion-1.1.0 cargo-criterion-1.1.0-aarch64-pc-windows-msvc.tar.gz 1
-cargo-criterion-1.1.0 cargo-criterion-1.1.0-aarch64-unknown-linux-musl.tar.gz 15
-cargo-criterion-1.1.0 cargo-criterion-1.1.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-criterion-1.1.0 cargo-criterion-1.1.0-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-cross-1.0.9 6
 cargo-cross-1.1.1 4
 cargo-cross-1.2.1 6
@@ -1606,9 +1508,6 @@ cargo-cross-1.6.0 cargo-cross-1.6.0-x86_64-unknown-linux-musl.tar.gz 4
 cargo-cunew-0.15.0 4
 cargo-cycles-0.1.0 58
 cargo-cycles-0.2.0 cargo-cycles-0.2.0-x86_64-unknown-linux-musl.tar.gz 2
-cargo-cyclonedx-0.5.10 cargo-cyclonedx-0.5.10-aarch64-apple-darwin.tar.gz 27
-cargo-cyclonedx-0.5.10 cargo-cyclonedx-0.5.10-aarch64-unknown-linux-gnu.tar.gz 5
-cargo-cyclonedx-0.5.10 cargo-cyclonedx-0.5.10-aarch64-unknown-linux-musl.tar.gz 6
 cargo-cyclonedx-0.5.7 cargo-cyclonedx-0.5.7-aarch64-apple-darwin.tar.gz 3
 cargo-cyclonedx-0.5.7 cargo-cyclonedx-0.5.7-aarch64-pc-windows-msvc.tar.gz 1
 cargo-cyclonedx-0.5.7 cargo-cyclonedx-0.5.7-armv7-unknown-linux-gnueabihf.tar.gz 1
@@ -1664,8 +1563,6 @@ cargo-deb-3.7.0 cargo-deb-3.7.0-armv7-unknown-linux-gnueabihf.tar.gz 1
 cargo-deb-3.7.0 cargo-deb-3.7.0-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-deb-3.7.0 cargo-deb-3.7.0-x86_64-apple-darwin.tar.gz 6
 cargo-deb-3.7.0 cargo-deb-3.7.0-x86_64-pc-windows-msvc.tar.gz 12
-cargo-deb-3.8.0 cargo-deb-3.8.0-x86_64-apple-darwin.tar.gz 1
-cargo-deb-3.8.0 cargo-deb-3.8.0-x86_64-pc-windows-msvc.tar.gz 8
 cargo-dedupe-0.0.1 22
 cargo-deduplicate-warnings-0.1.0 cargo-deduplicate-warnings-0.1.0-aarch64-unknown-linux-gnu.tar.gz 89
 cargo-deduplicate-warnings-0.1.0 cargo-deduplicate-warnings-0.1.0-aarch64-unknown-linux-musl.tar.gz 1
@@ -1814,8 +1711,6 @@ cargo-edit-0.13.10 cargo-edit-0.13.10-x86_64-apple-darwin.tar.gz 95
 cargo-edit-0.13.12 587
 cargo-edit-0.13.13 cargo-edit-0.13.13-armv7-unknown-linux-gnueabihf.tar.gz 1
 cargo-edit-0.13.13 cargo-edit-0.13.13-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-edit-0.13.14 cargo-edit-0.13.14-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-edit-0.13.14 cargo-edit-0.13.14-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-edit-0.13.2 53
 cargo-edit-0.13.8 cargo-edit-0.13.8-aarch64-pc-windows-msvc.tar.gz 3
 cargo-edit-0.13.8 cargo-edit-0.13.8-aarch64-unknown-linux-musl.tar.gz 83
@@ -1958,31 +1853,12 @@ cargo-fresh-1.0.0 7
 cargo-fuzz-0.11.2 19
 cargo-fuzz-0.12.0 cargo-fuzz-0.12.0-x86_64-unknown-linux-gnu.tar.gz 32
 cargo-fuzz-0.12.0 cargo-fuzz-0.12.0-x86_64-unknown-linux-musl.tar.gz 1
-cargo-fuzz-0.13.2 cargo-fuzz-0.13.2-aarch64-pc-windows-msvc.tar.gz 1
-cargo-fuzz-0.13.2 cargo-fuzz-0.13.2-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-fuzz-0.13.2 cargo-fuzz-0.13.2-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-fuzz-0.13.2 cargo-fuzz-0.13.2-x86_64-apple-darwin.tar.gz 4
-cargo-fuzz-0.13.2 cargo-fuzz-0.13.2-x86_64-pc-windows-msvc.tar.gz 4
-cargo-gc-bin-0.1.7 cargo-gc-bin-0.1.7-aarch64-apple-darwin.tar.gz 2
-cargo-gc-bin-0.1.7 cargo-gc-bin-0.1.7-aarch64-pc-windows-msvc.tar.gz 1
-cargo-gc-bin-0.1.7 cargo-gc-bin-0.1.7-aarch64-unknown-linux-gnu.tar.gz 1
-cargo-gc-bin-0.1.7 cargo-gc-bin-0.1.7-aarch64-unknown-linux-musl.tar.gz 1
-cargo-gc-bin-0.1.7 cargo-gc-bin-0.1.7-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-gc-bin-0.1.7 cargo-gc-bin-0.1.7-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-gc-bin-0.1.7 cargo-gc-bin-0.1.7-x86_64-apple-darwin.tar.gz 2
-cargo-gc-bin-0.1.7 cargo-gc-bin-0.1.7-x86_64-unknown-linux-gnu.tar.gz 31
-cargo-gc-bin-0.1.7 cargo-gc-bin-0.1.7-x86_64-unknown-linux-musl.tar.gz 3
 cargo-gccrs-0.0.1 3
 cargo-geiger-0.12.0 290
 cargo-geiger-0.13.0 cargo-geiger-0.13.0-aarch64-pc-windows-msvc.tar.gz 17
 cargo-geiger-0.13.0 cargo-geiger-0.13.0-armv7-unknown-linux-gnueabihf.tar.gz 1
 cargo-geiger-0.13.0 cargo-geiger-0.13.0-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-geiger-0.13.0 cargo-geiger-0.13.0-x86_64-apple-darwin.tar.gz 14
-cargo-geiger-0.14.0 cargo-geiger-0.14.0-aarch64-pc-windows-msvc.tar.gz 3
-cargo-geiger-0.14.0 cargo-geiger-0.14.0-aarch64-unknown-linux-musl.tar.gz 50
-cargo-geiger-0.14.0 cargo-geiger-0.14.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-geiger-0.14.0 cargo-geiger-0.14.0-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-geiger-0.14.0 cargo-geiger-0.14.0-x86_64-apple-darwin.tar.gz 12
 cargo-generate-0.23.10 6
 cargo-generate-0.23.11 18
 cargo-generate-0.23.12 12
@@ -1996,14 +1872,6 @@ cargo-generate-0.23.9 15
 cargo-generate-0.24.0 11
 cargo-generate-0.25.0 13
 cargo-generate-0.25.1 36
-cargo-generate-0.26.0 cargo-generate-0.26.0-aarch64-pc-windows-msvc.tar.gz 1
-cargo-generate-0.26.0 cargo-generate-0.26.0-aarch64-unknown-linux-gnu.tar.gz 2
-cargo-generate-0.26.0 cargo-generate-0.26.0-aarch64-unknown-linux-musl.tar.gz 1
-cargo-generate-0.26.0 cargo-generate-0.26.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-generate-0.26.0 cargo-generate-0.26.0-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-generate-0.26.0 cargo-generate-0.26.0-x86_64-apple-darwin.tar.gz 2
-cargo-generate-0.26.0 cargo-generate-0.26.0-x86_64-pc-windows-msvc.tar.gz 1
-cargo-generate-0.26.0 cargo-generate-0.26.0-x86_64-unknown-linux-musl.tar.gz 9
 cargo-generate-license-1.0.0 6
 cargo-generate-rpm-0.15.0 3
 cargo-generate-rpm-0.15.2 3
@@ -2028,13 +1896,11 @@ cargo-generate-rpm-0.21.0 cargo-generate-rpm-0.21.0-armv7-unknown-linux-musleabi
 cargo-generate-rpm-0.21.0 cargo-generate-rpm-0.21.0-x86_64-apple-darwin.tar.gz 3
 cargo-generate-rpm-0.21.0 cargo-generate-rpm-0.21.0-x86_64-pc-windows-msvc.tar.gz 79
 cargo-generate-rpm-0.21.0 cargo-generate-rpm-0.21.0-x86_64-unknown-linux-musl.tar.gz 27
-cargo-get-1.4.0 45
 cargo-gha-1.0.2 2
 cargo-goosectl-0.5.0 2
 cargo-gpu-0.1.0 7
 cargo-gpu-0.11.0 6
 cargo-group-imports-0.1.5 2
-cargo-groups-0.1.9 17
 cargo-hack-0.6.38 15
 cargo-hack-0.6.39 58
 cargo-hack-0.6.40 20
@@ -2062,15 +1928,6 @@ cargo-hakari-0.9.36 cargo-hakari-0.9.36-x86_64-apple-darwin.tar.gz 2
 cargo-hakari-0.9.36 cargo-hakari-0.9.36-x86_64-pc-windows-msvc.tar.gz 1
 cargo-hakari-0.9.37 208
 cargo-hakari-0.9.38 119
-cargo-hakari-0.9.39 cargo-hakari-0.9.39-aarch64-apple-darwin.tar.gz 3
-cargo-hakari-0.9.39 cargo-hakari-0.9.39-aarch64-pc-windows-msvc.tar.gz 1
-cargo-hakari-0.9.39 cargo-hakari-0.9.39-aarch64-unknown-linux-gnu.tar.gz 22
-cargo-hakari-0.9.39 cargo-hakari-0.9.39-aarch64-unknown-linux-musl.tar.gz 9
-cargo-hakari-0.9.39 cargo-hakari-0.9.39-armv7-unknown-linux-gnueabihf.tar.gz 2
-cargo-hakari-0.9.39 cargo-hakari-0.9.39-armv7-unknown-linux-musleabihf.tar.gz 2
-cargo-hakari-0.9.39 cargo-hakari-0.9.39-x86_64-apple-darwin.tar.gz 3
-cargo-hakari-0.9.39 cargo-hakari-0.9.39-x86_64-pc-windows-msvc.tar.gz 8
-cargo-hakari-0.9.39 cargo-hakari-0.9.39-x86_64-unknown-linux-musl.tar.gz 52
 cargo-heaptrack-0.1.0 cargo-heaptrack-0.1.0-aarch64-apple-darwin.tar.gz 2
 cargo-heaptrack-0.1.0 cargo-heaptrack-0.1.0-x86_64-apple-darwin.tar.gz 4
 cargo-heaptrack-0.1.0 cargo-heaptrack-0.1.0-x86_64-unknown-linux-musl.tar.gz 1
@@ -2136,9 +1993,6 @@ cargo-insta-1.48.0 cargo-insta-1.48.0-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-insta-1.48.0 cargo-insta-1.48.0-x86_64-apple-darwin.tar.gz 1
 cargo-insta-1.48.0 cargo-insta-1.48.0-x86_64-pc-windows-msvc.tar.gz 2
 cargo-insta-1.48.0 cargo-insta-1.48.0-x86_64-unknown-linux-musl.tar.gz 28
-cargo-insta-1.49.0 cargo-insta-1.49.0-aarch64-unknown-linux-musl.tar.gz 14
-cargo-insta-1.49.0 cargo-insta-1.49.0-x86_64-pc-windows-msvc.tar.gz 2
-cargo-insta-1.49.0 cargo-insta-1.49.0-x86_64-unknown-linux-musl.tar.gz 65
 cargo-install-describe-0.1.0 3
 cargo-install-describe-0.2.0 5
 cargo-installed-0.1.2 4
@@ -2154,11 +2008,6 @@ cargo-jump-0.1.3 2
 cargo-lambda-1.8.6 17
 cargo-lambda-1.9.0 18
 cargo-lambda-1.9.1 59
-cargo-lambda-1.9.2 cargo-lambda-1.9.2-aarch64-pc-windows-msvc.tar.gz 0
-cargo-lambda-1.9.2 cargo-lambda-1.9.2-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-lambda-1.9.2 cargo-lambda-1.9.2-x86_64-pc-windows-msvc.tar.gz 1
-cargo-lambda-1.9.2 cargo-lambda-1.9.2-x86_64-unknown-linux-gnu.tar.gz 20
-cargo-lambda-1.9.2 cargo-lambda-1.9.2-x86_64-unknown-linux-musl.tar.gz 3
 cargo-ledger-1.12.2 6
 cargo-ledger-1.14.0 6
 cargo-ledger-1.8.1 448
@@ -2200,15 +2049,6 @@ cargo-liner-0.11.0 32
 cargo-liner-0.9.0 1
 cargo-linked-0.1.0 4
 cargo-lipo-3.1.1 4
-cargo-lipo-3.3.1 cargo-lipo-3.3.1-aarch64-pc-windows-msvc.tar.gz 1
-cargo-lipo-3.3.1 cargo-lipo-3.3.1-aarch64-unknown-linux-gnu.tar.gz 1
-cargo-lipo-3.3.1 cargo-lipo-3.3.1-aarch64-unknown-linux-musl.tar.gz 1
-cargo-lipo-3.3.1 cargo-lipo-3.3.1-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-lipo-3.3.1 cargo-lipo-3.3.1-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-lipo-3.3.1 cargo-lipo-3.3.1-x86_64-apple-darwin.tar.gz 14
-cargo-lipo-3.3.1 cargo-lipo-3.3.1-x86_64-pc-windows-msvc.tar.gz 3
-cargo-lipo-3.3.1 cargo-lipo-3.3.1-x86_64-unknown-linux-gnu.tar.gz 34
-cargo-lipo-3.3.1 cargo-lipo-3.3.1-x86_64-unknown-linux-musl.tar.gz 1
 cargo-list-0.33.0 16
 cargo-list-0.33.3 11
 cargo-list-0.33.4 4
@@ -2250,19 +2090,11 @@ cargo-llvm-lines-0.4.46 cargo-llvm-lines-0.4.46-x86_64-apple-darwin.tar.gz 33
 cargo-llvm-lines-0.4.46 cargo-llvm-lines-0.4.46-x86_64-pc-windows-msvc.tar.gz 33
 cargo-llvm-lines-0.4.48 cargo-llvm-lines-0.4.48-aarch64-unknown-linux-musl.tar.gz 25
 cargo-loc-0.1.2 20
-cargo-local-registry-0.2.12 cargo-local-registry-0.2.12-aarch64-apple-darwin.tar.gz 2
-cargo-local-registry-0.2.12 cargo-local-registry-0.2.12-aarch64-unknown-linux-musl.tar.gz 2
-cargo-local-registry-0.2.12 cargo-local-registry-0.2.12-armv7-unknown-linux-gnueabihf.tar.gz 2
-cargo-local-registry-0.2.12 cargo-local-registry-0.2.12-armv7-unknown-linux-musleabihf.tar.gz 2
-cargo-local-registry-0.2.12 cargo-local-registry-0.2.12-x86_64-apple-darwin.tar.gz 2
-cargo-local-registry-0.2.12 cargo-local-registry-0.2.12-x86_64-unknown-linux-gnu.tar.gz 17
-cargo-local-registry-0.2.12 cargo-local-registry-0.2.12-x86_64-unknown-linux-musl.tar.gz 2
 cargo-local-registry-0.2.9 92
 cargo-lockdiff-0.5.0 25
 cargo-lookup-0.1.0 3
 cargo-lpatch-0.1.0 3
 cargo-ls-crates-0.4.7 6
-cargo-machete-0.10.1 cargo-machete-0.10.1-x86_64-pc-windows-msvc.tar.gz 3
 cargo-machete-0.6.0 38
 cargo-machete-0.7.0 887
 cargo-machete-0.8.0 26
@@ -2287,11 +2119,6 @@ cargo-make-0.36.6 4
 cargo-make-0.37.18 cargo-make-0.37.18-aarch64-unknown-linux-musl.tar.gz 9
 cargo-make-0.37.2 3
 cargo-make-0.37.23 16
-cargo-make-0.37.24 cargo-make-0.37.24-aarch64-pc-windows-msvc.tar.gz 1
-cargo-make-0.37.24 cargo-make-0.37.24-armv7-unknown-linux-gnueabihf.tar.gz 19
-cargo-make-0.37.24 cargo-make-0.37.24-armv7-unknown-linux-musleabihf.tar.gz 20
-cargo-make-0.37.24 cargo-make-0.37.24-x86_64-apple-darwin.tar.gz 27
-cargo-make-0.37.24 cargo-make-0.37.24-x86_64-pc-windows-msvc.tar.gz 48
 cargo-make-0.37.9 15
 cargo-makepad-0.4.0 4
 cargo-makepkg-0.1.0 2
@@ -2335,7 +2162,6 @@ cargo-modules-0.27.0 cargo-modules-0.27.0-armv7-unknown-linux-musleabihf.tar.gz 
 cargo-modules-0.27.0 cargo-modules-0.27.0-x86_64-apple-darwin.tar.gz 8
 cargo-modules-0.27.0 cargo-modules-0.27.0-x86_64-pc-windows-msvc.tar.gz 65
 cargo-modules-0.27.0 cargo-modules-0.27.0-x86_64-unknown-linux-musl.tar.gz 5
-cargo-modules-0.28.0 cargo-modules-0.28.0-x86_64-apple-darwin.tar.gz 8
 cargo-mono-0.5.0 1
 cargo-mop-0.1.0 4
 cargo-msrv-0.18.4 cargo-msrv-0.18.4-aarch64-apple-darwin.tar.gz 2
@@ -2358,7 +2184,6 @@ cargo-msrv-0.19.3 cargo-msrv-0.19.3-x86_64-apple-darwin.tar.gz 1
 cargo-msrv-0.19.3 cargo-msrv-0.19.3-x86_64-pc-windows-msvc.tar.gz 21
 cargo-msrv-0.19.3 cargo-msrv-0.19.3-x86_64-unknown-linux-musl.tar.gz 19
 cargo-msrv-0.19.4 9
-cargo-msrv-0.19.6 cargo-msrv-0.19.6-aarch64-unknown-linux-musl.tar.gz 48
 cargo-msrv-prep-2.1.1 3
 cargo-multivers-0.10.0 2
 cargo-multivers-0.11.1 8
@@ -2386,10 +2211,6 @@ cargo-mutants-27.0.0 cargo-mutants-27.0.0-aarch64-pc-windows-msvc.tar.gz 1
 cargo-mutants-27.0.0 cargo-mutants-27.0.0-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-mutants-27.0.0 cargo-mutants-27.0.0-x86_64-apple-darwin.tar.gz 1
 cargo-mutants-27.0.0 cargo-mutants-27.0.0-x86_64-pc-windows-msvc.tar.gz 7
-cargo-mutants-27.1.0 cargo-mutants-27.1.0-aarch64-pc-windows-msvc.tar.gz 5
-cargo-mutants-27.1.0 cargo-mutants-27.1.0-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-mutants-27.1.0 cargo-mutants-27.1.0-x86_64-apple-darwin.tar.gz 4
-cargo-mutants-27.1.0 cargo-mutants-27.1.0-x86_64-pc-windows-msvc.tar.gz 16
 cargo-nav-1.4.0 2
 cargo-nav-1.5.0 4
 cargo-ndk-3.5.4 cargo-ndk-3.5.4-x86_64-apple-darwin.tar.gz 1
@@ -2496,7 +2317,6 @@ cargo-nextest-0.9.149 683
 cargo-nextest-0.9.150 277
 cargo-nextest-0.9.151 cargo-nextest-0.9.151-aarch64-apple-darwin.tar.gz 12
 cargo-nextest-0.9.151 cargo-nextest-0.9.151-x86_64-pc-windows-msvc.tar.gz 25
-cargo-nextest-0.9.152 cargo-nextest-0.9.152-x86_64-pc-windows-msvc.tar.gz 23
 cargo-nextest-0.9.17 6
 cargo-nextest-0.9.3 10
 cargo-nextest-0.9.50 7
@@ -2561,7 +2381,6 @@ cargo-override-0.0.6 1
 cargo-override-0.0.7 4
 cargo-override-0.0.8 7
 cargo-oxichrome-0.2.0 4
-cargo-packager-0.11.8 cargo-packager-0.11.8-x86_64-unknown-linux-musl.tar.gz 46
 cargo-pants-0.4.33 18
 cargo-pants-0.4.38 cargo-pants-0.4.38-aarch64-unknown-linux-gnu.tar.gz 3
 cargo-pants-0.4.38 cargo-pants-0.4.38-aarch64-unknown-linux-musl.tar.gz 1
@@ -2583,7 +2402,6 @@ cargo-pgrx-0.19.1 19
 cargo-pgrx-0.19.2 25
 cargo-pgrx-0.19.3 19
 cargo-pgrx-0.20.0 6
-cargo-pgrx-0.20.1 cargo-pgrx-0.20.1-aarch64-apple-darwin.tar.gz 9
 cargo-php-0.2.0 2
 cargo-pio-0.26.0 63
 cargo-play-0.5.1 9
@@ -2661,13 +2479,6 @@ cargo-quickinstall-0.3.55 cargo-quickinstall-0.3.55-armv7-unknown-linux-gnueabih
 cargo-quickinstall-0.3.55 cargo-quickinstall-0.3.55-armv7-unknown-linux-musleabihf.tar.gz 51
 cargo-quickinstall-0.3.55 cargo-quickinstall-0.3.55-x86_64-apple-darwin.tar.gz 53
 cargo-quickinstall-0.3.55 cargo-quickinstall-0.3.55-x86_64-unknown-linux-musl.tar.gz 53
-cargo-quickinstall-0.3.56 cargo-quickinstall-0.3.56-aarch64-pc-windows-msvc.tar.gz 4
-cargo-quickinstall-0.3.56 cargo-quickinstall-0.3.56-aarch64-unknown-linux-gnu.tar.gz 4
-cargo-quickinstall-0.3.56 cargo-quickinstall-0.3.56-aarch64-unknown-linux-musl.tar.gz 4
-cargo-quickinstall-0.3.56 cargo-quickinstall-0.3.56-armv7-unknown-linux-gnueabihf.tar.gz 2
-cargo-quickinstall-0.3.56 cargo-quickinstall-0.3.56-armv7-unknown-linux-musleabihf.tar.gz 2
-cargo-quickinstall-0.3.56 cargo-quickinstall-0.3.56-x86_64-apple-darwin.tar.gz 5
-cargo-quickinstall-0.3.56 cargo-quickinstall-0.3.56-x86_64-unknown-linux-musl.tar.gz 10
 cargo-rail-0.10.1 3
 cargo-rail-0.13.4 2
 cargo-rail-0.30.1 3
@@ -2792,10 +2603,6 @@ cargo-rpm-0.8.0 91
 cargo-run-0.5.2 10
 cargo-run-0.6.0 15
 cargo-run-bin-1.7.4 5
-cargo-run-bin-1.7.5 cargo-run-bin-1.7.5-aarch64-pc-windows-msvc.tar.gz 2
-cargo-run-bin-1.7.5 cargo-run-bin-1.7.5-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-run-bin-1.7.5 cargo-run-bin-1.7.5-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-run-bin-1.7.5 cargo-run-bin-1.7.5-x86_64-unknown-linux-musl.tar.gz 20
 cargo-run-script-0.2.0 25
 cargo-runner-cli-2.1.4 2
 cargo-rust-unused-0.1.0 6
@@ -2805,12 +2612,6 @@ cargo-samply-0.3.4 3
 cargo-samply-0.4.1 12
 cargo-samply-0.4.2 31
 cargo-sane-0.2.0 4
-cargo-sbom-0.10.0 cargo-sbom-0.10.0-aarch64-apple-darwin.tar.gz 1
-cargo-sbom-0.10.0 cargo-sbom-0.10.0-aarch64-pc-windows-msvc.tar.gz 1
-cargo-sbom-0.10.0 cargo-sbom-0.10.0-aarch64-unknown-linux-musl.tar.gz 5
-cargo-sbom-0.10.0 cargo-sbom-0.10.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-sbom-0.10.0 cargo-sbom-0.10.0-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-sbom-0.10.0 cargo-sbom-0.10.0-x86_64-apple-darwin.tar.gz 1
 cargo-scaffold-0.14.0 1
 cargo-scan-0.1.0 12
 cargo-scout-0.6.0 3
@@ -2909,7 +2710,6 @@ cargo-show-asm-0.2.64 cargo-show-asm-0.2.64-aarch64-unknown-linux-gnu.tar.gz 5
 cargo-show-asm-0.2.64 cargo-show-asm-0.2.64-aarch64-unknown-linux-musl.tar.gz 78
 cargo-show-asm-0.2.64 cargo-show-asm-0.2.64-x86_64-apple-darwin.tar.gz 17
 cargo-show-asm-0.2.64 cargo-show-asm-0.2.64-x86_64-pc-windows-msvc.tar.gz 34
-cargo-show-asm-0.2.65 cargo-show-asm-0.2.65-aarch64-unknown-linux-musl.tar.gz 5
 cargo-shuttle-0.57.2 cargo-shuttle-0.57.2-aarch64-apple-darwin.tar.gz 31
 cargo-shuttle-0.57.2 cargo-shuttle-0.57.2-aarch64-unknown-linux-gnu.tar.gz 3
 cargo-shuttle-0.57.2 cargo-shuttle-0.57.2-aarch64-unknown-linux-musl.tar.gz 2
@@ -2972,9 +2772,6 @@ cargo-sort-derives-0.13.0 cargo-sort-derives-0.13.0-aarch64-apple-darwin.tar.gz 
 cargo-sort-derives-0.14.0 7
 cargo-sort-derives-0.14.1 cargo-sort-derives-0.14.1-aarch64-apple-darwin.tar.gz 5
 cargo-spellcheck-0.15.5 22
-cargo-spellcheck-0.15.7 cargo-spellcheck-0.15.7-aarch64-pc-windows-msvc.tar.gz 11
-cargo-spellcheck-0.15.7 cargo-spellcheck-0.15.7-x86_64-apple-darwin.tar.gz 5
-cargo-spellcheck-0.15.7 cargo-spellcheck-0.15.7-x86_64-pc-windows-msvc.tar.gz 42
 cargo-stale-0.1.6 cargo-stale-0.1.6-aarch64-apple-darwin.tar.gz 6
 cargo-stale-0.1.6 cargo-stale-0.1.6-x86_64-apple-darwin.tar.gz 3
 cargo-stale-0.1.6 cargo-stale-0.1.6-x86_64-unknown-linux-musl.tar.gz 1
@@ -2984,7 +2781,6 @@ cargo-strip-0.2.3 cargo-strip-0.2.3-x86_64-unknown-linux-musl.tar.gz 1
 cargo-stylus-0.10.10 6
 cargo-stylus-0.10.7 3
 cargo-stylus-0.10.9 7
-cargo-subcommand-0.12.0 41
 cargo-subspace-0.2.1 4
 cargo-subspace-0.2.2 4
 cargo-subspace-0.2.3 11
@@ -3002,10 +2798,6 @@ cargo-sweep-0.7.0 cargo-sweep-0.7.0-aarch64-pc-windows-msvc.tar.gz 1
 cargo-sweep-0.7.0 cargo-sweep-0.7.0-armv7-unknown-linux-gnueabihf.tar.gz 1
 cargo-sweep-0.7.0 cargo-sweep-0.7.0-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-sweep-0.7.0 cargo-sweep-0.7.0-x86_64-apple-darwin.tar.gz 3
-cargo-sweep-0.8.0 cargo-sweep-0.8.0-aarch64-pc-windows-msvc.tar.gz 7
-cargo-sweep-0.8.0 cargo-sweep-0.8.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-sweep-0.8.0 cargo-sweep-0.8.0-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-sweep-0.8.0 cargo-sweep-0.8.0-x86_64-apple-darwin.tar.gz 52
 cargo-swift-0.10.0 206
 cargo-swift-0.11.0 cargo-swift-0.11.0-x86_64-apple-darwin.tar.gz 3
 cargo-swift-0.11.1 32
@@ -3065,14 +2857,6 @@ cargo-thanku-0.5.1 7
 cargo-thesaurust-0.1.2 4
 cargo-tomlfmt-0.2.1 cargo-tomlfmt-0.2.1-x86_64-apple-darwin.tar.gz 1
 cargo-tomlfmt-0.2.1 cargo-tomlfmt-0.2.1-x86_64-unknown-linux-musl.tar.gz 2
-cargo-tree-0.29.0 cargo-tree-0.29.0-aarch64-apple-darwin.tar.gz 28
-cargo-tree-0.29.0 cargo-tree-0.29.0-aarch64-pc-windows-msvc.tar.gz 2
-cargo-tree-0.29.0 cargo-tree-0.29.0-aarch64-unknown-linux-musl.tar.gz 12
-cargo-tree-0.29.0 cargo-tree-0.29.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-tree-0.29.0 cargo-tree-0.29.0-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-tree-0.29.0 cargo-tree-0.29.0-x86_64-apple-darwin.tar.gz 2
-cargo-tree-0.29.0 cargo-tree-0.29.0-x86_64-pc-windows-msvc.tar.gz 30
-cargo-tree-0.29.0 cargo-tree-0.29.0-x86_64-unknown-linux-musl.tar.gz 5
 cargo-trim-0.13.0 2
 cargo-trim-0.14.0 11
 cargo-trim-0.15.0 42
@@ -3108,14 +2892,6 @@ cargo-typify-0.8.0 cargo-typify-0.8.0-aarch64-apple-darwin.tar.gz 13
 cargo-typify-0.8.0 cargo-typify-0.8.0-x86_64-unknown-linux-musl.tar.gz 7
 cargo-udeps-0.1.59 86
 cargo-udeps-0.1.60 127
-cargo-udeps-0.1.61 cargo-udeps-0.1.61-aarch64-pc-windows-msvc.tar.gz 4
-cargo-udeps-0.1.61 cargo-udeps-0.1.61-aarch64-unknown-linux-gnu.tar.gz 15
-cargo-udeps-0.1.61 cargo-udeps-0.1.61-aarch64-unknown-linux-musl.tar.gz 7
-cargo-udeps-0.1.61 cargo-udeps-0.1.61-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-udeps-0.1.61 cargo-udeps-0.1.61-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-udeps-0.1.61 cargo-udeps-0.1.61-x86_64-apple-darwin.tar.gz 1
-cargo-udeps-0.1.61 cargo-udeps-0.1.61-x86_64-pc-windows-msvc.tar.gz 25
-cargo-udeps-0.1.61 cargo-udeps-0.1.61-x86_64-unknown-linux-musl.tar.gz 64
 cargo-ui-0.3.3 9
 cargo-unlock-1.0.13 6
 cargo-unlock-1.0.14 4
@@ -3218,23 +2994,12 @@ cargo-vet-0.10.2 cargo-vet-0.10.2-aarch64-unknown-linux-musl.tar.gz 6
 cargo-vet-0.10.2 cargo-vet-0.10.2-armv7-unknown-linux-gnueabihf.tar.gz 1
 cargo-vet-0.10.2 cargo-vet-0.10.2-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-vet-0.10.2 cargo-vet-0.10.2-x86_64-apple-darwin.tar.gz 9
-cargo-vet-0.10.3 cargo-vet-0.10.3-aarch64-pc-windows-msvc.tar.gz 1
-cargo-vet-0.10.3 cargo-vet-0.10.3-aarch64-unknown-linux-musl.tar.gz 12
-cargo-vet-0.10.3 cargo-vet-0.10.3-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-vet-0.10.3 cargo-vet-0.10.3-x86_64-pc-windows-msvc.tar.gz 2
-cargo-vet-0.10.3 cargo-vet-0.10.3-x86_64-unknown-linux-musl.tar.gz 13
 cargo-vistree-0.1.2 6
 cargo-wabt-0.0.1 4
 cargo-warehouse-2.3.0 9
 cargo-warloc-0.1.0 4
 cargo-warloc-0.1.1 cargo-warloc-0.1.1-aarch64-apple-darwin.tar.gz 6
 cargo-warloc-0.1.1 cargo-warloc-0.1.1-x86_64-apple-darwin.tar.gz 2
-cargo-wasi-0.1.28 cargo-wasi-0.1.28-aarch64-pc-windows-msvc.tar.gz 1
-cargo-wasi-0.1.28 cargo-wasi-0.1.28-aarch64-unknown-linux-musl.tar.gz 1
-cargo-wasi-0.1.28 cargo-wasi-0.1.28-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-wasi-0.1.28 cargo-wasi-0.1.28-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-wasi-0.1.28 cargo-wasi-0.1.28-x86_64-apple-darwin.tar.gz 5
-cargo-wasi-0.1.28 cargo-wasi-0.1.28-x86_64-unknown-linux-musl.tar.gz 12
 cargo-wasix-0.1.25 3
 cargo-wasix-0.1.26 34
 cargo-wasix-0.1.27 3
@@ -3246,27 +3011,14 @@ cargo-wasix-0.1.34 cargo-wasix-0.1.34-aarch64-apple-darwin.tar.gz 3
 cargo-wasix-0.1.34 cargo-wasix-0.1.34-x86_64-apple-darwin.tar.gz 1
 cargo-wasm2map-0.1.0 4
 cargo-wasmer-0.4.0 4
-cargo-watch-8.5.3 cargo-watch-8.5.3-aarch64-apple-darwin.tar.gz 81
-cargo-watch-8.5.3 cargo-watch-8.5.3-aarch64-pc-windows-msvc.tar.gz 1
-cargo-watch-8.5.3 cargo-watch-8.5.3-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-watch-8.5.3 cargo-watch-8.5.3-armv7-unknown-linux-musleabihf.tar.gz 20
-cargo-watch-8.5.3 cargo-watch-8.5.3-x86_64-apple-darwin.tar.gz 2
-cargo-watch-8.5.3 cargo-watch-8.5.3-x86_64-pc-windows-msvc.tar.gz 37
-cargo-watch-8.5.3 cargo-watch-8.5.3-x86_64-unknown-linux-musl.tar.gz 87
 cargo-watchdoc-0.2.0 11
 cargo-web-0.6.26 15
 cargo-wgsl-0.2.0 38
 cargo-whatfeatures-0.9.13 48
-cargo-when-0.1.0 17
 cargo-why-0.2.0 21
 cargo-why-slow-0.1.0 3
 cargo-wipe-0.3.3 14
 cargo-wipe-0.4.0 132
-cargo-wix-0.3.9 cargo-wix-0.3.9-aarch64-unknown-linux-gnu.tar.gz 1
-cargo-wix-0.3.9 cargo-wix-0.3.9-aarch64-unknown-linux-musl.tar.gz 1
-cargo-wix-0.3.9 cargo-wix-0.3.9-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-wix-0.3.9 cargo-wix-0.3.9-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-wix-0.3.9 cargo-wix-0.3.9-x86_64-unknown-linux-musl.tar.gz 1
 cargo-wizard-0.2.2 112
 cargo-wizard-0.2.3 cargo-wizard-0.2.3-aarch64-unknown-linux-musl.tar.gz 1
 cargo-wizard-0.2.3 cargo-wizard-0.2.3-x86_64-apple-darwin.tar.gz 9
@@ -3297,13 +3049,8 @@ cargo-workspaces-0.4.1 cargo-workspaces-0.4.1-armv7-unknown-linux-gnueabihf.tar.
 cargo-workspaces-0.4.1 cargo-workspaces-0.4.1-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo-workspaces-0.4.1 cargo-workspaces-0.4.1-x86_64-apple-darwin.tar.gz 10
 cargo-workspaces-0.4.1 cargo-workspaces-0.4.1-x86_64-unknown-linux-musl.tar.gz 70
-cargo-workspaces-0.4.2 cargo-workspaces-0.4.2-aarch64-unknown-linux-musl.tar.gz 4
-cargo-workspaces-0.4.2 cargo-workspaces-0.4.2-armv7-unknown-linux-gnueabihf.tar.gz 1
-cargo-workspaces-0.4.2 cargo-workspaces-0.4.2-armv7-unknown-linux-musleabihf.tar.gz 1
-cargo-workspaces-0.4.2 cargo-workspaces-0.4.2-x86_64-apple-darwin.tar.gz 17
 cargo-worktree-1.0.0 2
 cargo-ws-0.3.1 26
-cargo-xbuild-0.6.6 42
 cargo-xcode-1.11.0 11
 cargo-xcode-1.11.2 1
 cargo-xcode-1.7.0 6
@@ -3384,12 +3131,6 @@ cargo2junit-0.1.14 cargo2junit-0.1.14-armv7-unknown-linux-gnueabihf.tar.gz 1
 cargo2junit-0.1.14 cargo2junit-0.1.14-armv7-unknown-linux-musleabihf.tar.gz 1
 cargo2junit-0.1.14 cargo2junit-0.1.14-x86_64-apple-darwin.tar.gz 1
 cargo2junit-0.1.14 cargo2junit-0.1.14-x86_64-pc-windows-msvc.tar.gz 32
-cargo2junit-0.1.15 cargo2junit-0.1.15-aarch64-pc-windows-msvc.tar.gz 2
-cargo2junit-0.1.15 cargo2junit-0.1.15-aarch64-unknown-linux-gnu.tar.gz 47
-cargo2junit-0.1.15 cargo2junit-0.1.15-aarch64-unknown-linux-musl.tar.gz 2
-cargo2junit-0.1.15 cargo2junit-0.1.15-armv7-unknown-linux-gnueabihf.tar.gz 2
-cargo2junit-0.1.15 cargo2junit-0.1.15-armv7-unknown-linux-musleabihf.tar.gz 2
-cargo2junit-0.1.15 cargo2junit-0.1.15-x86_64-apple-darwin.tar.gz 2
 cargotomllsp-0.1.1 5
 cargox-0.0.2 2
 carl-0.4.0 17
@@ -3420,9 +3161,6 @@ cbindgen-0.29.3 cbindgen-0.29.3-armv7-unknown-linux-gnueabihf.tar.gz 1
 cbindgen-0.29.3 cbindgen-0.29.3-armv7-unknown-linux-musleabihf.tar.gz 1
 cbindgen-0.29.3 cbindgen-0.29.3-x86_64-apple-darwin.tar.gz 9
 cbindgen-0.29.3 cbindgen-0.29.3-x86_64-unknown-linux-musl.tar.gz 6
-cbindgen-0.29.4 cbindgen-0.29.4-aarch64-pc-windows-msvc.tar.gz 43
-cbindgen-0.29.4 cbindgen-0.29.4-armv7-unknown-linux-gnueabihf.tar.gz 1
-cbindgen-0.29.4 cbindgen-0.29.4-armv7-unknown-linux-musleabihf.tar.gz 1
 cblt-0.6.2 3
 cbor-cli-0.5.0 6
 cbor-cli-0.7.0 7
@@ -3454,7 +3192,6 @@ cddl-0.10.3 87
 cddl-0.10.4 48
 cddl-0.10.5 9
 cddl-0.10.6 66
-cddl-0.10.7 80
 cdviz-collector-0.15.0 1
 cdviz-collector-0.19.4 4
 cdviz-collector-0.25.1 3
@@ -3541,7 +3278,6 @@ ck-search-0.3.4 1
 ck-search-0.3.5 3
 ckb-0.204.0 1
 ckb-vm-definitions-0.24.14 10
-ckb-vm-definitions-0.24.15 ckb-vm-definitions-0.24.15-x86_64-apple-darwin.tar.gz 6
 cktool-1.4.0 2
 clang-tidy-sarif-0.8.0 1
 clap-4.5.47 11
@@ -3687,14 +3423,6 @@ cocogitto-6.5.0 cocogitto-6.5.0-armv7-unknown-linux-musleabihf.tar.gz 1
 cocogitto-6.5.0 cocogitto-6.5.0-x86_64-apple-darwin.tar.gz 1
 cocogitto-6.5.0 cocogitto-6.5.0-x86_64-pc-windows-msvc.tar.gz 1
 cocogitto-6.5.0 cocogitto-6.5.0-x86_64-unknown-linux-gnu.tar.gz 16
-cocogitto-7.0.0 cocogitto-7.0.0-aarch64-apple-darwin.tar.gz 1
-cocogitto-7.0.0 cocogitto-7.0.0-aarch64-pc-windows-msvc.tar.gz 1
-cocogitto-7.0.0 cocogitto-7.0.0-aarch64-unknown-linux-gnu.tar.gz 1
-cocogitto-7.0.0 cocogitto-7.0.0-aarch64-unknown-linux-musl.tar.gz 2
-cocogitto-7.0.0 cocogitto-7.0.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-cocogitto-7.0.0 cocogitto-7.0.0-armv7-unknown-linux-musleabihf.tar.gz 1
-cocogitto-7.0.0 cocogitto-7.0.0-x86_64-apple-darwin.tar.gz 1
-cocogitto-7.0.0 cocogitto-7.0.0-x86_64-pc-windows-msvc.tar.gz 3
 cocomo-0.11.3 3
 cocomo-0.11.4 3
 cocomo-0.11.5 11
@@ -3738,7 +3466,6 @@ codeix-0.4.1 2
 codeix-0.5.0 2
 codemux-0.2.4 3
 codemux-0.3.0 3
-codeowners-enforcer-1.0.3 10
 codepack-0.11.7 5
 codesize-0.2.2 3
 codesnap-cli-0.13.2 17
@@ -3820,7 +3547,6 @@ coinvert-0.0.3 2
 colap-0.1.0 2
 coldsnap-0.10.0 2
 coldsnap-0.11.0 18
-coldsnap-0.12.0 21
 coldsnap-0.9.0 53
 colo-0.4.1 7
 colo-rs-0.1.0 2
@@ -3828,7 +3554,6 @@ colorbuddy-0.1.6 3
 colorrs-1.0.1 4
 columnar-0.13.0 6
 columnar-0.13.1 22
-columnation-0.1.2 20
 comchan-0.10.0 3
 comchan-0.10.1 2
 comchan-0.12.0 1
@@ -3874,7 +3599,6 @@ compendium-0.1.0 4
 compile-typst-site-0.2.2 2
 compiledb-1.1.5 2
 compiledb-1.2.0 2
-compress-0.2.1 11
 compresscli-0.1.8 4
 computer-use-linux-0.2.9 2
 computer-use-linux-0.4.2 2
@@ -3905,7 +3629,6 @@ comrak-0.55.0 11
 connectrpc-codegen-0.7.0 4
 connectrpc-codegen-0.8.0 23
 conserve-24.8.0 7
-container-device-interface-1.1.1 5
 context-builder-0.10.0 2
 context-creator-1.5.0 3
 convco-0.5.1 4
@@ -3943,8 +3666,6 @@ coreutils-0.9.0 5
 corgi-build-0.1.49 1
 corn-cli-0.10.0 12
 cornucopia-1.0.0 25
-cornucopia-1.0.1 cornucopia-1.0.1-x86_64-pc-windows-msvc.tar.gz 4
-cornucopia-1.0.1 cornucopia-1.0.1-x86_64-unknown-linux-musl.tar.gz 3
 cosmic-ctl-1.4.0 8
 cosmwasm-check-3.0.10 10
 cosmwasm-check-3.0.11 cosmwasm-check-3.0.11-aarch64-apple-darwin.tar.gz 3
@@ -4047,9 +3768,7 @@ cratesio-mcp-0.4.1 2
 crawlberg-cli-1.3.0 4
 crc-fast-1.5.0 10
 crc-fast-1.6.0 30
-crc64-2.0.0 12
 crc64fast-nvme-1.2.0 11
-crc64fast-nvme-1.2.1 34
 create-gpui-app-0.1.5 30
 create-rust-app_cli-11.0.3 8
 create-tauri-app-4.7.0 856
@@ -4060,14 +3779,6 @@ create-tauri-app-4.7.4 349
 create-tauri-app-4.8.0 create-tauri-app-4.8.0-aarch64-unknown-linux-musl.tar.gz 10
 create-tauri-app-4.8.0 create-tauri-app-4.8.0-x86_64-apple-darwin.tar.gz 9
 crgx-0.1.0 3
-critcmp-0.1.8 critcmp-0.1.8-aarch64-pc-windows-msvc.tar.gz 1
-critcmp-0.1.8 critcmp-0.1.8-aarch64-unknown-linux-gnu.tar.gz 5
-critcmp-0.1.8 critcmp-0.1.8-aarch64-unknown-linux-musl.tar.gz 58
-critcmp-0.1.8 critcmp-0.1.8-armv7-unknown-linux-gnueabihf.tar.gz 1
-critcmp-0.1.8 critcmp-0.1.8-armv7-unknown-linux-musleabihf.tar.gz 1
-critcmp-0.1.8 critcmp-0.1.8-x86_64-apple-darwin.tar.gz 1
-critcmp-0.1.8 critcmp-0.1.8-x86_64-pc-windows-msvc.tar.gz 12
-critcmp-0.1.8 critcmp-0.1.8-x86_64-unknown-linux-musl.tar.gz 28
 criterion-table-0.4.2 8
 crm-0.2.3 80
 croft-software-0.1.701 6
@@ -4075,11 +3786,6 @@ croft-software-0.1.758 8
 croft-software-0.1.942 10
 croft-software-0.2.3 17
 cronrunner-2.15.0 3
-cross-0.2.5 cross-0.2.5-aarch64-pc-windows-msvc.tar.gz 1
-cross-0.2.5 cross-0.2.5-armv7-unknown-linux-gnueabihf.tar.gz 2
-cross-0.2.5 cross-0.2.5-armv7-unknown-linux-musleabihf.tar.gz 1
-cross-0.2.5 cross-0.2.5-x86_64-pc-windows-msvc.tar.gz 12
-cross-0.2.5 cross-0.2.5-x86_64-unknown-linux-musl.tar.gz 41
 cross-stream-0.14.1 5
 cross-stream-0.15.0 2
 cross-stream-0.15.1 3
@@ -4127,8 +3833,6 @@ crw-cli-0.43.2 2
 crw-cli-0.49.1 1
 crw-mcp-0.37.2 1
 cryo_cli-0.3.2 3
-crypto-cli-tools-1.4.35 crypto-cli-tools-1.4.35-aarch64-apple-darwin.tar.gz 1
-crypto-cli-tools-1.4.35 crypto-cli-tools-1.4.35-x86_64-apple-darwin.tar.gz 1
 crypto-wallet-0.1.0 4
 cs-0.0.4 7
 cseq_benchmark-0.1.6 1
@@ -4161,21 +3865,12 @@ cube-tui-0.1.20 3
 cuda-rust-wasm-0.1.7 2
 cuenv-0.40.6 2
 cuid-1.3.3 11
-cuid-2.0.4 22
 cuid2-0.1.4 11
-cuid2-0.1.6 13
 cuniq-2.0.0 4
-cupid-0.6.1 10
 customasm-0.13.13 1
 customasm-0.14.1 2
 customasm-0.14.2 10
 cw-0.7.0 10
-cw20-2.0.0 10
-cw20-base-2.0.0 10
-cw20-ics20-2.0.0 18
-cw3-2.0.0 10
-cw4-2.0.0 10
-cw4-group-2.0.0 20
 cwdemangle-bin-1.0.0 3
 cx-0.1.0 2
 cxxbridge-cmd-1.0.126 53
@@ -4199,8 +3894,6 @@ cxxbridge-cmd-1.0.199 23
 cxxbridge-cmd-1.0.200 3
 cxxbridge-cmd-1.0.202 6
 cxxbridge-cmd-1.0.204 6
-cxxbridge-cmd-1.0.205 cxxbridge-cmd-1.0.205-x86_64-apple-darwin.tar.gz 4
-cxxbridge-cmd-1.0.205 cxxbridge-cmd-1.0.205-x86_64-unknown-linux-musl.tar.gz 3
 cyberdrop-dl-0.3.2 2
 cyme-2.2.6 1
 cyme-2.2.8 4
@@ -4263,7 +3956,6 @@ datafusion-cli-55.0.0 datafusion-cli-55.0.0-x86_64-unknown-linux-musl.tar.gz 1
 datafusion-cli-55.1.0 155
 datafusion-cli-55.2.0 244
 datafusion-cli-55.3.0 21
-datafusion-cli-56.0.0 datafusion-cli-56.0.0-aarch64-apple-darwin.tar.gz 3
 datafusion-dft-0.3.0 2
 datafusion-postgres-cli-0.12.0 7
 datafusion-postgres-cli-0.13.0 4
@@ -4298,7 +3990,6 @@ dbg-swc-65.0.0 10
 dbhub-1.5.0 9
 dbn-cli-0.41.0 2
 dbn-cli-0.42.0 4
-dbpnoise-0.1.2 10
 dcbor-cli-0.17.1 2
 dd-rust-license-tool-1.0.3 12
 dd-rust-license-tool-1.0.5 205
@@ -4311,7 +4002,6 @@ dd-rust-license-tool-1.0.7 dd-rust-license-tool-1.0.7-x86_64-unknown-linux-musl.
 ddcset-0.0.5 1
 ddh-0.13.0 18
 ddsfile-0.5.2 10
-ddsfile-0.6.0 20
 ddt-0.3.2 4
 ddup-bak-0.7.3 1
 ddv-0.3.1 2
@@ -4329,7 +4019,6 @@ deciduous-0.13.9 2
 deciduous-0.15.0 4
 deciduous-0.16.0 4
 deciduous-0.17.1 2
-decimal-2.1.0 10
 decompose-0.2.4 1
 decoreco-0.2.3 6
 dedoc-0.2.8 16
@@ -4455,7 +4144,6 @@ depyler-4.1.2 2
 deqp-runner-0.23.0 8
 derivre-0.3.11 8
 derivre-0.3.12 20
-derivre-0.3.13 15
 derivre-0.3.9 3
 desed-1.2.2 18
 desed-1.2.3 desed-1.2.3-x86_64-apple-darwin.tar.gz 4
@@ -4466,7 +4154,6 @@ deslop-0.2.0 2
 detached-shell-0.1.4 2
 detect-0.3.0 7
 detect-desktop-environment-1.2.0 10
-detect-desktop-environment-1.3.0 22
 detect-targets-0.1.58 30
 detect-targets-0.1.59 30
 detect-targets-0.1.60 10
@@ -4528,7 +4215,6 @@ diesel_cli-2.4.0 14
 diesel_cli_ext-0.3.17 43
 diffedit3-0.6.0 2
 diffedit3-0.6.1 diffedit3-0.6.1-aarch64-unknown-linux-musl.tar.gz 2
-difference-2.0.0 11
 diffr-0.1.5 25
 difft-0.1.0 50
 difftastic-0.64.0 3
@@ -4542,10 +4228,8 @@ difftastic-0.72.0 13
 difftastic_mod_for_windows-0.27.0 2
 diffutils-0.4.2 758
 diffutils-0.5.0 102
-diffutils-0.6.0 32
 diffx-0.6.1 7
 dify-0.7.4 10
-dify-0.8.0 12
 dijo-0.2.7 3
 dioxus-browser-extension-builder-0.1.10 5
 dioxus-browser-extension-builder-0.1.9 4
@@ -4608,7 +4292,6 @@ disktree-0.3.0 7
 disktui-1.1.2 3
 disktui-1.2.0 5
 disktui-1.3.0 22
-diskus-0.9.0 19
 diskwatch-0.1.1 4
 diskwatch-0.1.2 11
 diskwatch-0.1.3 11
@@ -4645,7 +4328,6 @@ dnssec-prover-0.6.9 4
 dnstracer-1.1.6 3
 dnstracer-1.1.8 2
 doc-drift-0.2.0 2
-doccy-0.3.2 11
 dociium-1.0.0 2
 docker-bisect-0.1.0 1
 dockerfile-roast-1.4.10 4
@@ -4665,7 +4347,6 @@ docket-0.7.1 4
 dockpack-0.1.5 2
 dockrtui-0.1.1 4
 dockrtui-0.1.3 21
-docopt-1.1.1 10
 docrawl-0.1.6 3
 docserve-0.1.5 2
 docsrs-mcp-0.1.0 docsrs-mcp-0.1.0-aarch64-apple-darwin.tar.gz 3
@@ -4680,7 +4361,6 @@ doe-1.1.76 23
 doe-1.1.77 11
 doe-1.1.80 30
 doe-1.1.85 20
-doe-1.1.90 16
 dogdns-0.8.0 7
 dogdns-0.8.2 1
 dogdns-0.9.0 2
@@ -4790,7 +4470,6 @@ dsql-lint-0.2.22 8
 dsql-lint-0.2.6 3
 dsql-lint-0.2.9 6
 dssim-3.4.0 14
-dssim-3.5.1 dssim-3.5.1-armv7-unknown-linux-musleabihf.tar.gz 2
 dsync-0.1.0 9
 dtg-6.4.1 7
 dtg-6.4.3 5
@@ -4861,15 +4540,8 @@ ducker-0.6.3 29
 ducker-0.6.4 9
 ducker-0.6.5 78
 duckman-0.1.2 2
-duckscript_cli-0.11.1 duckscript_cli-0.11.1-aarch64-pc-windows-msvc.tar.gz 1
-duckscript_cli-0.11.1 duckscript_cli-0.11.1-aarch64-unknown-linux-gnu.tar.gz 5
-duckscript_cli-0.11.1 duckscript_cli-0.11.1-aarch64-unknown-linux-musl.tar.gz 8
-duckscript_cli-0.11.1 duckscript_cli-0.11.1-armv7-unknown-linux-gnueabihf.tar.gz 1
-duckscript_cli-0.11.1 duckscript_cli-0.11.1-armv7-unknown-linux-musleabihf.tar.gz 1
-duckscript_cli-0.11.1 duckscript_cli-0.11.1-x86_64-unknown-linux-musl.tar.gz 12
 duct-1.1.0 10
 duct-1.1.1 34
-duct-1.1.2 8
 duf-0.19.0 duf-0.19.0-aarch64-apple-darwin.tar.gz 30
 duf-0.19.0 duf-0.19.0-aarch64-unknown-linux-gnu.tar.gz 34
 duf-0.19.0 duf-0.19.0-aarch64-unknown-linux-musl.tar.gz 7
@@ -4985,7 +4657,6 @@ ebook-rs-0.16.2 2
 ebook-rs-0.16.6 4
 ebook-rs-0.17.1 3
 ebook-rs-0.17.3 4
-ec2_instance_metadata-0.3.0 9
 echoes-0.7.0 5
 ecolog-lsp-0.5.1 2
 ecolog-lsp-0.6.0 3
@@ -5023,7 +4694,6 @@ ekphos-0.60.10 7
 ekphos-0.60.20 30
 elapsed-cmd-0.2.1 3
 elbey-0.8.3 3
-electron-hardener-0.2.2 10
 electron-injector-1.0.2 2
 elf-info-0.3.0 7
 elf2flash-0.1.0 12
@@ -5041,7 +4711,6 @@ elio-1.15.0 4
 elio-1.3.0 2
 elma-tui-0.1.0 3
 elma-tui-0.3.0 1
-els-0.1.65 31
 emacs-lsp-booster-0.2.1 5
 embacle-server-0.20.0 5
 embacle-server-0.26.0 3
@@ -5138,7 +4807,6 @@ envoke-cli-1.6.0 1
 epic-harness-0.3.7 3
 epub2mdbook-0.16.1 6
 erdtree-3.1.2 25
-erg_compiler-0.6.53 10
 erldash-0.3.0 2
 erldash-0.4.0 5
 eryx-precompile-0.16.0 1
@@ -5146,8 +4814,6 @@ eryx-precompile-0.4.2 2
 eryx-precompile-0.4.6 3
 eryx-precompile-0.4.7 4
 escargot-0.5.15 13
-esp-config-0.8.0 esp-config-0.8.0-aarch64-apple-darwin.tar.gz 19
-esp-config-0.8.0 esp-config-0.8.0-x86_64-apple-darwin.tar.gz 3
 esp-generate-0.5.0 4
 esp-generate-0.6.0 3
 esp-generate-1.0.1 3
@@ -5163,7 +4829,6 @@ espflash-4.3.0 19
 espflash-4.4.0 18
 espflash-4.5.0 13
 espflash-4.6.0 8
-espflash-4.7.0 19
 espmonitor-0.10.0 53
 esptools-0.1.2 5
 espup-0.16.0 23
@@ -5171,7 +4836,6 @@ espup-0.17.1 33
 essh-0.2.6 5
 essh-0.2.7 5
 essh-0.2.8 1
-etch-0.4.2 10
 etoon-0.6.0 2
 etoon-0.7.1 5
 eva-0.3.1 117
@@ -5181,8 +4845,6 @@ evalexpr-13.0.0 11
 evalexpr-13.1.0 39
 evalrs-0.0.14 1
 evcxr-0.22.0 61
-evcxr-0.23.0 evcxr-0.23.0-aarch64-apple-darwin.tar.gz 2
-evcxr-0.23.0 evcxr-0.23.0-x86_64-apple-darwin.tar.gz 6
 evcxr_jupyter-0.18.0 114
 evcxr_jupyter-0.21.1 25
 evcxr_jupyter-0.22.0 21
@@ -5192,18 +4854,10 @@ evcxr_repl-0.22.0 evcxr_repl-0.22.0-aarch64-unknown-linux-musl.tar.gz 1
 evcxr_repl-0.22.0 evcxr_repl-0.22.0-x86_64-apple-darwin.tar.gz 7
 evcxr_repl-0.22.0 evcxr_repl-0.22.0-x86_64-pc-windows-msvc.tar.gz 62
 evcxr_repl-0.22.0 evcxr_repl-0.22.0-x86_64-unknown-linux-musl.tar.gz 86
-evcxr_repl-0.23.0 evcxr_repl-0.23.0-x86_64-apple-darwin.tar.gz 4
-evcxr_repl-0.23.0 evcxr_repl-0.23.0-x86_64-unknown-linux-musl.tar.gz 47
 every-0.1.0 4
 evtx-0.11.2 2
 evtx-0.12.2 15
 evtx-0.12.3 7
-exa-0.10.1 exa-0.10.1-aarch64-apple-darwin.tar.gz 72
-exa-0.10.1 exa-0.10.1-aarch64-unknown-linux-musl.tar.gz 5
-exa-0.10.1 exa-0.10.1-armv7-unknown-linux-gnueabihf.tar.gz 2
-exa-0.10.1 exa-0.10.1-armv7-unknown-linux-musleabihf.tar.gz 1
-exa-0.10.1 exa-0.10.1-x86_64-apple-darwin.tar.gz 10
-exa-0.10.1 exa-0.10.1-x86_64-unknown-linux-musl.tar.gz 18
 excalidraw-image-0.1.2 3
 excel-cli-0.4.2 4
 excel-cli-1.3.2 4
@@ -5224,10 +4878,6 @@ eza-0.23.4 eza-0.23.4-aarch64-unknown-linux-musl.tar.gz 27
 eza-0.23.4 eza-0.23.4-armv7-unknown-linux-gnueabihf.tar.gz 1
 eza-0.23.4 eza-0.23.4-armv7-unknown-linux-musleabihf.tar.gz 3
 eza-0.23.4 eza-0.23.4-x86_64-unknown-linux-musl.tar.gz 8
-eza-0.23.5 eza-0.23.5-aarch64-unknown-linux-gnu.tar.gz 12
-eza-0.23.5 eza-0.23.5-armv7-unknown-linux-gnueabihf.tar.gz 4
-eza-0.23.5 eza-0.23.5-armv7-unknown-linux-musleabihf.tar.gz 2
-eza-0.23.5 eza-0.23.5-x86_64-unknown-linux-musl.tar.gz 36
 fail2ban-rs-1.0.0 2
 fakecloud-0.10.1 3
 fakehub-0.0.10 6
@@ -5255,17 +4905,7 @@ fallow-cli-3.8.1 3
 fallow-cli-3.9.1 4
 famulus-0.0.6 3
 fast-cli-0.1.5 4
-fastbloom-rs-0.5.10 fastbloom-rs-0.5.10-aarch64-apple-darwin.tar.gz 1
-fastbloom-rs-0.5.10 fastbloom-rs-0.5.10-aarch64-pc-windows-msvc.tar.gz 1
-fastbloom-rs-0.5.10 fastbloom-rs-0.5.10-aarch64-unknown-linux-gnu.tar.gz 1
-fastbloom-rs-0.5.10 fastbloom-rs-0.5.10-aarch64-unknown-linux-musl.tar.gz 1
-fastbloom-rs-0.5.10 fastbloom-rs-0.5.10-armv7-unknown-linux-gnueabihf.tar.gz 1
-fastbloom-rs-0.5.10 fastbloom-rs-0.5.10-armv7-unknown-linux-musleabihf.tar.gz 1
-fastbloom-rs-0.5.10 fastbloom-rs-0.5.10-x86_64-apple-darwin.tar.gz 1
-fastbloom-rs-0.5.10 fastbloom-rs-0.5.10-x86_64-pc-windows-msvc.tar.gz 1
-fastbloom-rs-0.5.10 fastbloom-rs-0.5.10-x86_64-unknown-linux-musl.tar.gz 4
 faster-beamer-0.1.7 2
-fastfield_codecs-0.3.1 10
 fastmod-0.4.4 fastmod-0.4.4-aarch64-apple-darwin.tar.gz 26
 fastmod-0.4.4 fastmod-0.4.4-x86_64-apple-darwin.tar.gz 1
 fastmod-0.4.4 fastmod-0.4.4-x86_64-unknown-linux-musl.tar.gz 14
@@ -5306,7 +4946,6 @@ fd-find-10.5.0 fd-find-10.5.0-aarch64-pc-windows-msvc.tar.gz 20
 fd-find-10.5.0 fd-find-10.5.0-aarch64-unknown-linux-musl.tar.gz 4
 fd-find-10.5.0 fd-find-10.5.0-armv7-unknown-linux-gnueabihf.tar.gz 7
 fd-find-10.5.0 fd-find-10.5.0-armv7-unknown-linux-musleabihf.tar.gz 2
-fd-find-10.5.2 53
 fd-find-enhance-10.1.1026 5
 feather-cli-0.1.1 feather-cli-0.1.1-x86_64-unknown-linux-musl.tar.gz 2
 features-cli-0.2.0 3
@@ -5342,7 +4981,6 @@ ferium-4.7.1 12
 ferlet-0.0.0 6
 fermaid-cli-0.5.0 8
 fermium-22605.0.0 21
-fermium-22605.0.1 12
 ferox-0.7.0 6
 feroxbuster-2.12.0 13
 feroxbuster-2.13.0 6
@@ -5377,7 +5015,6 @@ ffmpreg-0.1.2 4
 fhc-0.11.3 5
 fhc-0.12.0 3
 fig2json-0.3.0 4
-fil_actor_bundler-8.1.0 18
 file_peek-0.1.0 6
 filebyte-4.8.6 1
 files-to-prompt-1.0.2 4
@@ -5439,8 +5076,6 @@ flamegraph-0.6.14 flamegraph-0.6.14-armv7-unknown-linux-gnueabihf.tar.gz 1
 flamegraph-0.6.14 flamegraph-0.6.14-armv7-unknown-linux-musleabihf.tar.gz 1
 flamegraph-0.6.14 flamegraph-0.6.14-x86_64-apple-darwin.tar.gz 27
 flamegraph-0.6.14 flamegraph-0.6.14-x86_64-unknown-linux-musl.tar.gz 24
-flamegraph-0.6.15 flamegraph-0.6.15-aarch64-unknown-linux-musl.tar.gz 5
-flamegraph-0.6.15 flamegraph-0.6.15-x86_64-pc-windows-msvc.tar.gz 75
 flamegraph-0.6.5 5
 flamegraph-0.6.7 6
 flamegraph-0.6.9 973
@@ -5452,12 +5087,10 @@ flash_tmux-0.1.2 4
 flash_tmux-0.3.2 4
 flashkraft-1.2.2 3
 flashthing-cli-0.6.0 4
-flatten-serde-json-0.1.0 10
 flavours-0.7.1 5
 fleche-6.19.1 3
 fleche-6.19.2 4
 flexlint-0.2.7 2
-flexpolyline-1.0.0 10
 flf-0.1.3 4
 fli-tool-0.1.3 2
 flicense-0.5.0 2
@@ -5475,14 +5108,6 @@ flip-link-0.1.10 flip-link-0.1.10-x86_64-unknown-linux-musl.tar.gz 8
 flip-link-0.1.11 flip-link-0.1.11-aarch64-apple-darwin.tar.gz 7
 flip-link-0.1.11 flip-link-0.1.11-x86_64-apple-darwin.tar.gz 4
 flip-link-0.1.11 flip-link-0.1.11-x86_64-unknown-linux-musl.tar.gz 2
-flip-link-0.1.12 flip-link-0.1.12-aarch64-apple-darwin.tar.gz 3
-flip-link-0.1.12 flip-link-0.1.12-aarch64-pc-windows-msvc.tar.gz 3
-flip-link-0.1.12 flip-link-0.1.12-aarch64-unknown-linux-gnu.tar.gz 3
-flip-link-0.1.12 flip-link-0.1.12-armv7-unknown-linux-gnueabihf.tar.gz 3
-flip-link-0.1.12 flip-link-0.1.12-armv7-unknown-linux-musleabihf.tar.gz 3
-flip-link-0.1.12 flip-link-0.1.12-x86_64-apple-darwin.tar.gz 3
-flip-link-0.1.12 flip-link-0.1.12-x86_64-pc-windows-msvc.tar.gz 5
-flip-link-0.1.12 flip-link-0.1.12-x86_64-unknown-linux-musl.tar.gz 39
 flip-link-0.1.9 3
 flipperzero-tools-0.15.0 20
 flirt-0.4.1 6
@@ -5522,15 +5147,6 @@ flutter_rust_bridge_codegen-2.12.0 flutter_rust_bridge_codegen-2.12.0-armv7-unkn
 flutter_rust_bridge_codegen-2.12.0 flutter_rust_bridge_codegen-2.12.0-x86_64-apple-darwin.tar.gz 43
 flutter_rust_bridge_codegen-2.12.0 flutter_rust_bridge_codegen-2.12.0-x86_64-pc-windows-msvc.tar.gz 8
 flutter_rust_bridge_codegen-2.12.0 flutter_rust_bridge_codegen-2.12.0-x86_64-unknown-linux-musl.tar.gz 9
-flutter_rust_bridge_codegen-2.13.0 flutter_rust_bridge_codegen-2.13.0-aarch64-apple-darwin.tar.gz 2
-flutter_rust_bridge_codegen-2.13.0 flutter_rust_bridge_codegen-2.13.0-aarch64-pc-windows-msvc.tar.gz 1
-flutter_rust_bridge_codegen-2.13.0 flutter_rust_bridge_codegen-2.13.0-aarch64-unknown-linux-gnu.tar.gz 2
-flutter_rust_bridge_codegen-2.13.0 flutter_rust_bridge_codegen-2.13.0-aarch64-unknown-linux-musl.tar.gz 1
-flutter_rust_bridge_codegen-2.13.0 flutter_rust_bridge_codegen-2.13.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-flutter_rust_bridge_codegen-2.13.0 flutter_rust_bridge_codegen-2.13.0-armv7-unknown-linux-musleabihf.tar.gz 1
-flutter_rust_bridge_codegen-2.13.0 flutter_rust_bridge_codegen-2.13.0-x86_64-apple-darwin.tar.gz 9
-flutter_rust_bridge_codegen-2.13.0 flutter_rust_bridge_codegen-2.13.0-x86_64-pc-windows-msvc.tar.gz 14
-flutter_rust_bridge_codegen-2.13.0 flutter_rust_bridge_codegen-2.13.0-x86_64-unknown-linux-musl.tar.gz 6
 flutter_rust_bridge_codegen-2.9.0 5
 flux-cli-0.1.2 2
 flux-cli-0.2.0 6
@@ -5733,8 +5349,6 @@ gandr-0.3.0 3
 garage-2.1.0 2
 garage-2.3.0 21
 garbage-0.4.3 10
-gatekeeper-3.0.0 23
-gcc-0.3.55 20
 geckodriver-0.36.0 127
 geckodriver-0.37.0 103
 geckodriver-0.37.1 geckodriver-0.37.1-aarch64-apple-darwin.tar.gz 7
@@ -5767,10 +5381,8 @@ genotype_cli-0.14.0 20
 genpass-0.5.27 5
 genson-cli-0.1.0 9
 genson-cli-0.1.3 2
-geodate-0.5.0 10
 geode-cli-1.2.1 5
 geographiclib-rs-0.2.6 10
-geographiclib-rs-0.2.7 23
 geomag-wmm-0.1.0 1
 geph5-client-0.2.83 9
 geph5-client-0.3.0 2
@@ -5868,9 +5480,6 @@ git-cliff-2.11.0 317
 git-cliff-2.12.0 834
 git-cliff-2.13.1 738
 git-cliff-2.14.1 27
-git-cliff-2.14.2 git-cliff-2.14.2-x86_64-apple-darwin.tar.gz 2
-git-cliff-2.14.2 git-cliff-2.14.2-x86_64-pc-windows-msvc.tar.gz 79
-git-cliff-2.14.2 git-cliff-2.14.2-x86_64-unknown-linux-musl.tar.gz 7
 git-cliff-2.7.0 2
 git-cliff-2.8.0 2
 git-commitizen-0.1.1 22
@@ -5882,7 +5491,6 @@ git-conform-0.2.4 3
 git-credential-keepassxc-0.14.2 11
 git-credential-keepassxc-0.14.3 8
 git-credential-keepassxc-0.14.4 11
-git-credential-null-1.0.1 10
 git-credential-oo7-0.7.0 1
 git-cz-0.7.2 7
 git-dash-0.2.0 6
@@ -5909,7 +5517,6 @@ git-delta-0.22.0 git-delta-0.22.0-aarch64-unknown-linux-musl.tar.gz 23
 git-delta-0.22.0 git-delta-0.22.0-x86_64-apple-darwin.tar.gz 39
 git-delta-0.22.0 git-delta-0.22.0-x86_64-pc-windows-msvc.tar.gz 25
 git-disjoint-0.13.1 6
-git-disjoint-0.16.7 16
 git-gamble-2.11.0 5
 git-gamble-2.12.1 10
 git-gamble-2.13.1 2
@@ -5976,7 +5583,6 @@ gitbundle-xtask-1.0.2 14
 gitbundle-xtask-1.0.3 4
 gitgraph-0.0.0 4
 giti-0.1.2 5
-gitignore-1.0.8 10
 gitlab-ci-ls-1.2.2 4
 gitlab-ci-ls-1.2.4 2
 gitlab-ci-ls-1.2.5 2
@@ -6055,16 +5661,8 @@ gloss-word-0.3.4 4
 gloss-word-0.3.5 3
 gloves-0.5.6 3
 glry-0.1.1 4
-gltfgen-0.9.1 12
 glues-0.8.1 7
 gluesql-0.18.0 3
-gluesql-0.21.0 gluesql-0.21.0-aarch64-apple-darwin.tar.gz 2
-gluesql-0.21.0 gluesql-0.21.0-aarch64-pc-windows-msvc.tar.gz 1
-gluesql-0.21.0 gluesql-0.21.0-aarch64-unknown-linux-gnu.tar.gz 1
-gluesql-0.21.0 gluesql-0.21.0-aarch64-unknown-linux-musl.tar.gz 1
-gluesql-0.21.0 gluesql-0.21.0-x86_64-pc-windows-msvc.tar.gz 1
-gluesql-0.21.0 gluesql-0.21.0-x86_64-unknown-linux-gnu.tar.gz 2
-gluesql-0.21.0 gluesql-0.21.0-x86_64-unknown-linux-musl.tar.gz 1
 gluesql-cli-0.18.0 5
 gluon_language-server-0.18.1 3
 gluon_repl-0.18.2 3
@@ -6078,13 +5676,6 @@ goblin_book_gobbler-0.2.0 4
 godsays-0.1.4 3
 godust-0.1.1 3
 gof-rs-0.2.4 4
-gofer-0.2.0 gofer-0.2.0-aarch64-apple-darwin.tar.gz 4
-gofer-0.2.0 gofer-0.2.0-aarch64-pc-windows-msvc.tar.gz 5
-gofer-0.2.0 gofer-0.2.0-aarch64-unknown-linux-gnu.tar.gz 4
-gofer-0.2.0 gofer-0.2.0-armv7-unknown-linux-musleabihf.tar.gz 3
-gofer-0.2.0 gofer-0.2.0-x86_64-apple-darwin.tar.gz 4
-gofer-0.2.0 gofer-0.2.0-x86_64-pc-windows-msvc.tar.gz 4
-gofer-0.2.0 gofer-0.2.0-x86_64-unknown-linux-musl.tar.gz 3
 goku-bench-3.0.0 3
 goldfish-0.1.0 6
 google-androidmanagement1-cli-7.0.0+20251216 1
@@ -6118,15 +5709,6 @@ gpiocdev-cli-0.6.0 4
 gpt-image-2-web-0.7.1 3
 gptengage-1.1.2 4
 gptop-0.2.0 12
-gpui_perf-0.2.2 gpui_perf-0.2.2-aarch64-apple-darwin.tar.gz 1
-gpui_perf-0.2.2 gpui_perf-0.2.2-aarch64-pc-windows-msvc.tar.gz 1
-gpui_perf-0.2.2 gpui_perf-0.2.2-aarch64-unknown-linux-gnu.tar.gz 1
-gpui_perf-0.2.2 gpui_perf-0.2.2-aarch64-unknown-linux-musl.tar.gz 1
-gpui_perf-0.2.2 gpui_perf-0.2.2-armv7-unknown-linux-gnueabihf.tar.gz 1
-gpui_perf-0.2.2 gpui_perf-0.2.2-armv7-unknown-linux-musleabihf.tar.gz 1
-gpui_perf-0.2.2 gpui_perf-0.2.2-x86_64-pc-windows-msvc.tar.gz 1
-gpui_perf-0.2.2 gpui_perf-0.2.2-x86_64-unknown-linux-gnu.tar.gz 1
-gpui_perf-0.2.2 gpui_perf-0.2.2-x86_64-unknown-linux-musl.tar.gz 1
 grab-cli-0.2.0 6
 gradio-0.4.2 5
 granc-0.7.1 4
@@ -6145,15 +5727,6 @@ graphql_client_cli-0.16.0 graphql_client_cli-0.16.0-aarch64-apple-darwin.tar.gz 
 graphql_client_cli-0.16.0 graphql_client_cli-0.16.0-aarch64-pc-windows-msvc.tar.gz 1
 graphql_client_cli-0.16.0 graphql_client_cli-0.16.0-x86_64-apple-darwin.tar.gz 3
 graphql_client_cli-0.16.0 graphql_client_cli-0.16.0-x86_64-pc-windows-msvc.tar.gz 14
-grass-0.13.4 grass-0.13.4-aarch64-apple-darwin.tar.gz 4
-grass-0.13.4 grass-0.13.4-aarch64-pc-windows-msvc.tar.gz 1
-grass-0.13.4 grass-0.13.4-aarch64-unknown-linux-gnu.tar.gz 2
-grass-0.13.4 grass-0.13.4-aarch64-unknown-linux-musl.tar.gz 3
-grass-0.13.4 grass-0.13.4-armv7-unknown-linux-gnueabihf.tar.gz 1
-grass-0.13.4 grass-0.13.4-armv7-unknown-linux-musleabihf.tar.gz 1
-grass-0.13.4 grass-0.13.4-x86_64-apple-darwin.tar.gz 3
-grass-0.13.4 grass-0.13.4-x86_64-pc-windows-msvc.tar.gz 3
-grass-0.13.4 grass-0.13.4-x86_64-unknown-linux-musl.tar.gz 31
 grc-rs-0.3.2 15
 grcov-0.10.7 21
 grcov-0.8.20 5
@@ -6241,7 +5814,6 @@ greentic-start-0.5.16 2
 greentic-start-0.5.19 2
 greentic-types-0.5.2 1
 greetd-stub-0.3.0 3
-grex-1.4.6 13
 grimoire_css-1.6.0 4
 grimoire_css-1.7.0 7
 grimoire_css_watcher-0.1.0 2
@@ -6249,8 +5821,6 @@ grit-git-0.5.0 2
 grite-0.3.0 2
 grite-daemon-0.3.0 3
 grpc-build-8.0.0 31
-grpc-compiler-0.8.3 10
-grpcio-compiler-0.13.0 10
 gsp-0.1.7 2
 gst-plugin-webrtc-signalling-0.14.2 3
 gst-plugin-webrtc-signalling-0.14.4 9
@@ -6265,7 +5835,6 @@ gtc-1.0.5 3
 gtc-1.0.6 2
 guacamole-0.15.0 17
 guacamole-0.16.0 20
-guacamole-0.17.0 24
 guardy-0.1.0 2
 guardy-0.2.1 4
 guardy-0.2.2 4
@@ -6365,9 +5934,6 @@ helius-laserstream-0.6.0 4
 helius-laserstream-0.6.3 6
 helix-calc-1.4.0 4
 helix-calc-1.5.1 2
-hello-cli-0.2.2 21
-helloworld-0.1.0 30
-helloworld-yliu-0.1.1 10
 hematite-cli-0.14.1 1
 hen-0.18.1 1
 herdr-0.1.0 herdr-0.1.0-x86_64-pc-windows-msvc.tar.gz 21
@@ -6413,7 +5979,6 @@ himalaya-2.1.0 41
 himalaya-2.2.1 43
 hist-cli-0.5.0 3
 hist-rs-0.1.8 8
-histo-1.0.0 16
 history-redact-0.2.2 1
 hitch-0.1.1 3
 hitrace-bench-0.10.0 3
@@ -6533,10 +6098,12 @@ html-to-markdown-cli-3.6.9 2
 html-to-markdown-cli-3.9.0 3
 html2markdown-0.3.0 3
 html2md-0.2.15 15
-html2md-0.2.17 13
 html2pdf-0.9.1 7
-htmlq-0.4.0 htmlq-0.4.0-x86_64-apple-darwin.tar.gz 24
-htmlq-0.4.0 htmlq-0.4.0-x86_64-unknown-linux-musl.tar.gz 77
+htmlq-0.4.0 htmlq-0.4.0-aarch64-apple-darwin.tar.gz -
+htmlq-0.4.0 htmlq-0.4.0-x86_64-apple-darwin.tar.gz -
+htmlq-0.4.0 htmlq-0.4.0-x86_64-pc-windows-msvc.tar.gz -
+htmlq-0.4.0 htmlq-0.4.0-x86_64-unknown-linux-gnu.tar.gz -
+htmlq-0.4.0 htmlq-0.4.0-x86_64-unknown-linux-musl.tar.gz -
 htmx-lsp-0.1.0 6
 htop-0.3.0 9
 htop-0.3.1 31
@@ -6548,18 +6115,13 @@ httm-0.49.9 29
 httm-0.50.0 5
 httm-0.50.1 10
 httm-0.50.2 15
-httm-0.51.1 httm-0.51.1-aarch64-apple-darwin.tar.gz 6
-httm-0.51.1 httm-0.51.1-x86_64-apple-darwin.tar.gz 5
-httm-0.51.1 httm-0.51.1-x86_64-unknown-linux-gnu.tar.gz 3
 http-nu-0.4.6 9
 http-nu-0.5.0 4
 http-nu-0.5.1 9
 http-nu-0.6.0 6
 http-nu-0.9.0 5
 http-nu-0.9.1 1
-http-server-0.8.9 24
 http_file_uploader-0.2.0 3
-httpbis-0.9.1 9
 httprunner-0.7.46 2
 httprunner-0.8.48 2
 httprunner-1.1.54 2
@@ -6570,15 +6132,6 @@ hugr-cli-0.24.0 5
 hugr-cli-0.24.1 5
 hugr-cli-0.25.5 3
 hugr-cli-0.25.6 2
-huniq-2.7.0 huniq-2.7.0-aarch64-apple-darwin.tar.gz 7
-huniq-2.7.0 huniq-2.7.0-aarch64-pc-windows-msvc.tar.gz 1
-huniq-2.7.0 huniq-2.7.0-aarch64-unknown-linux-gnu.tar.gz 2
-huniq-2.7.0 huniq-2.7.0-aarch64-unknown-linux-musl.tar.gz 1
-huniq-2.7.0 huniq-2.7.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-huniq-2.7.0 huniq-2.7.0-armv7-unknown-linux-musleabihf.tar.gz 1
-huniq-2.7.0 huniq-2.7.0-x86_64-apple-darwin.tar.gz 2
-huniq-2.7.0 huniq-2.7.0-x86_64-pc-windows-msvc.tar.gz 7
-huniq-2.7.0 huniq-2.7.0-x86_64-unknown-linux-musl.tar.gz 3
 hunpak-1.2.0 2
 hunspell-lsp-0.1.2 2
 hunt-3.0.0 8
@@ -6588,7 +6141,6 @@ hurl-8.0.1 33
 hurl-8.1.0 18
 hurley-0.1.5 2
 hurlfmt-7.1.0 3
-hvm-2.0.22 26
 hwarang-0.4.0 1
 hwatch-0.3.19 6
 hwatch-0.3.20 2
@@ -6639,15 +6191,6 @@ hyperfine-1.20.0 hyperfine-1.20.0-armv7-unknown-linux-musleabihf.tar.gz 1
 hyperfine-1.20.0 hyperfine-1.20.0-x86_64-apple-darwin.tar.gz 14
 hyperfine-1.20.0 hyperfine-1.20.0-x86_64-pc-windows-msvc.tar.gz 36
 hyperfine-1.20.0 hyperfine-1.20.0-x86_64-unknown-linux-musl.tar.gz 79
-hyperfine-2.0.0 hyperfine-2.0.0-aarch64-apple-darwin.tar.gz 2
-hyperfine-2.0.0 hyperfine-2.0.0-aarch64-unknown-linux-gnu.tar.gz 1
-hyperfine-2.0.0 hyperfine-2.0.0-aarch64-unknown-linux-musl.tar.gz 1
-hyperfine-2.0.0 hyperfine-2.0.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-hyperfine-2.0.0 hyperfine-2.0.0-armv7-unknown-linux-musleabihf.tar.gz 1
-hyperfine-2.0.0 hyperfine-2.0.0-x86_64-apple-darwin.tar.gz 1
-hyperfine-2.0.0 hyperfine-2.0.0-x86_64-pc-windows-msvc.tar.gz 1
-hyperfine-2.0.0 hyperfine-2.0.0-x86_64-unknown-linux-gnu.tar.gz 40
-hyperfine-2.0.0 hyperfine-2.0.0-x86_64-unknown-linux-musl.tar.gz 4
 hyperlight-unikraft-0.21.0 2
 hyperlight-wasm-aot-0.10.0 6
 hyperlight-wasm-aot-0.8.0 1
@@ -6704,7 +6247,6 @@ icoutils-rs-0.2.0 2
 icoutils-rs-0.2.1 1
 id3-image-0.3.1 3
 idiom-0.8.2 2
-idl2json_cli-0.10.1 10
 ifstat-rs-3.0.0 2
 iggy-cli-0.10.0 2
 iggy-cli-0.11.0 3
@@ -6719,16 +6261,6 @@ image-to-ascii-0.7.0 7
 image-to-ascii-0.7.2 2
 image_hasher-3.0.0 10
 image_hasher-3.1.0 10
-image_hasher-3.1.1 image_hasher-3.1.1-aarch64-apple-darwin.tar.gz 1
-image_hasher-3.1.1 image_hasher-3.1.1-aarch64-pc-windows-msvc.tar.gz 1
-image_hasher-3.1.1 image_hasher-3.1.1-aarch64-unknown-linux-gnu.tar.gz 0
-image_hasher-3.1.1 image_hasher-3.1.1-aarch64-unknown-linux-musl.tar.gz 1
-image_hasher-3.1.1 image_hasher-3.1.1-armv7-unknown-linux-gnueabihf.tar.gz 1
-image_hasher-3.1.1 image_hasher-3.1.1-armv7-unknown-linux-musleabihf.tar.gz 1
-image_hasher-3.1.1 image_hasher-3.1.1-x86_64-apple-darwin.tar.gz 1
-image_hasher-3.1.1 image_hasher-3.1.1-x86_64-pc-windows-msvc.tar.gz 1
-image_hasher-3.1.1 image_hasher-3.1.1-x86_64-unknown-linux-gnu.tar.gz 1
-image_hasher-3.1.1 image_hasher-3.1.1-x86_64-unknown-linux-musl.tar.gz 1
 imagecli-0.2.1 3
 imageoptim-cli-0.1.3 3
 images_matching_subdirectories-0.1.0 2
@@ -6738,8 +6270,6 @@ imdl-0.1.15 4
 imessage-exporter-4.2.0 2
 imeye-rs-0.1.0 6
 img-squeeze-0.1.1 2
-img_hash-3.2.0 img_hash-3.2.0-aarch64-apple-darwin.tar.gz 3
-img_hash-3.2.0 img_hash-3.2.0-aarch64-pc-windows-msvc.tar.gz 3
 img_hash_linker-1.1.0 6
 imgc-0.1.2 1
 imgshrink-0.1.1 4
@@ -6763,14 +6293,6 @@ inferlab-0.16.0 2
 inferno-0.12.4 135
 inferno-0.12.6 445
 inferno-0.12.7 160
-inferno-0.12.8 inferno-0.12.8-aarch64-apple-darwin.tar.gz 26
-inferno-0.12.8 inferno-0.12.8-aarch64-pc-windows-msvc.tar.gz 1
-inferno-0.12.8 inferno-0.12.8-aarch64-unknown-linux-musl.tar.gz 1
-inferno-0.12.8 inferno-0.12.8-armv7-unknown-linux-gnueabihf.tar.gz 1
-inferno-0.12.8 inferno-0.12.8-armv7-unknown-linux-musleabihf.tar.gz 1
-inferno-0.12.8 inferno-0.12.8-x86_64-apple-darwin.tar.gz 8
-inferno-0.12.8 inferno-0.12.8-x86_64-pc-windows-msvc.tar.gz 14
-inferno-0.12.8 inferno-0.12.8-x86_64-unknown-linux-musl.tar.gz 44
 inkhaven-1.2.8 1
 inkhaven-3.0.3 2
 inlyne-0.5.1 2
@@ -6782,7 +6304,6 @@ input_py-1.0.1 3
 insert-dylib-0.1.1 5
 inspector-gguf-0.3.1 3
 insta-cmd-0.6.0 12
-insta-cmd-0.7.0 17
 intelli-shell-3.3.1 4
 interprocess-2.3.0 18
 interprocess-2.4.0 10
@@ -6851,10 +6372,7 @@ ironpress-1.5.4 2
 ironpress-1.7.0 4
 irust-1.76.1 30
 irust-1.76.2 17
-irust-1.77.0 16
-is_ci-1.2.0 10
 isee-0.2.4 5
-isin-0.1.19 10
 itm-0.3.1 19
 ivm-0.6.0 3
 iwe-0.0.35 8
@@ -7097,7 +6615,6 @@ json2parquet-0.22.3 58
 json2parquet-0.24.1 3
 json2parquet-0.26.1 17
 json2toml-0.1.2 4
-json_diff-0.1.2 29
 json_typegen_cli-0.7.0 3
 jsonata-rs-0.3.4 20
 jsondiff-0.1.0 3
@@ -7130,7 +6647,6 @@ jsonschema-cli-0.61.2 6
 jsonschema-for-toml-0.1.0 jsonschema-for-toml-0.1.0-aarch64-apple-darwin.tar.gz 1
 jsonschema-for-toml-0.1.0 jsonschema-for-toml-0.1.0-x86_64-apple-darwin.tar.gz 3
 jsonvalid-0.1.1 2
-jsonxf-1.1.1 30
 jtd-infer-0.2.1 7
 jty-converter-0.1.2 3
 ju-0.2.3 6
@@ -7214,9 +6730,6 @@ just-1.58.0 just-1.58.0-armv7-unknown-linux-gnueabihf.tar.gz 1
 just-1.58.0 just-1.58.0-armv7-unknown-linux-musleabihf.tar.gz 1
 just-1.58.0 just-1.58.0-x86_64-apple-darwin.tar.gz 2
 just-1.58.0 just-1.58.0-x86_64-pc-windows-msvc.tar.gz 50
-just-1.59.0 just-1.59.0-aarch64-unknown-linux-gnu.tar.gz 69
-just-1.59.0 just-1.59.0-aarch64-unknown-linux-musl.tar.gz 5
-just-1.59.0 just-1.59.0-x86_64-unknown-linux-musl.tar.gz 35
 just-lsp-0.11.0 29
 just-lsp-0.4.0 2
 just-lsp-0.4.1 5
@@ -7290,9 +6803,6 @@ kani-verifier-0.67.0 kani-verifier-0.67.0-armv7-unknown-linux-gnueabihf.tar.gz 2
 kani-verifier-0.67.0 kani-verifier-0.67.0-armv7-unknown-linux-musleabihf.tar.gz 2
 kani-verifier-0.67.0 kani-verifier-0.67.0-x86_64-apple-darwin.tar.gz 3
 kani-verifier-0.67.0 kani-verifier-0.67.0-x86_64-unknown-linux-musl.tar.gz 27
-kani-verifier-0.68.0 kani-verifier-0.68.0-aarch64-unknown-linux-gnu.tar.gz 12
-kani-verifier-0.68.0 kani-verifier-0.68.0-aarch64-unknown-linux-musl.tar.gz 2
-kani-verifier-0.68.0 kani-verifier-0.68.0-x86_64-apple-darwin.tar.gz 5
 kanidm_tools-1.10.0 11
 kanidm_tools-1.10.4 3
 kanidm_tools-1.7.4 3
@@ -7366,7 +6876,6 @@ kingfisher-bin-2.13.0 9
 kiroku-tui-0.4.0 3
 kitpdf-0.3.5 3
 kmeans_colors-0.7.0 9
-kmeans_colors-0.7.1 15
 kmon-1.7.1 20
 kmp-lsp-0.27.0 5
 knack-0.2.0 5
@@ -7393,7 +6902,6 @@ komac-2.13.0 13
 komac-2.14.0 26
 komac-2.15.0 39
 komac-2.16.0 88
-komac-2.17.2 komac-2.17.2-aarch64-unknown-linux-musl.tar.gz 2
 komorebi-0.1.0 2
 kondo-0.8.0 78
 kondo-0.9.0 kondo-0.9.0-aarch64-unknown-linux-musl.tar.gz 2
@@ -7410,15 +6918,6 @@ kopium-0.21.3 10
 kopium-0.22.1 10
 kopium-0.22.5 12
 kopium-0.23.0 17
-kopium-0.24.1 kopium-0.24.1-aarch64-apple-darwin.tar.gz 1
-kopium-0.24.1 kopium-0.24.1-aarch64-pc-windows-msvc.tar.gz 1
-kopium-0.24.1 kopium-0.24.1-aarch64-unknown-linux-gnu.tar.gz 1
-kopium-0.24.1 kopium-0.24.1-aarch64-unknown-linux-musl.tar.gz 1
-kopium-0.24.1 kopium-0.24.1-armv7-unknown-linux-musleabihf.tar.gz 1
-kopium-0.24.1 kopium-0.24.1-x86_64-apple-darwin.tar.gz 1
-kopium-0.24.1 kopium-0.24.1-x86_64-pc-windows-msvc.tar.gz 4
-kopium-0.24.1 kopium-0.24.1-x86_64-unknown-linux-gnu.tar.gz 1
-kopium-0.24.1 kopium-0.24.1-x86_64-unknown-linux-musl.tar.gz 1
 kotlin-lsp-0.12.0 3
 kotlin-lsp-0.19.0 2
 kotlin-lsp-0.2.1 4
@@ -7488,8 +6987,6 @@ lair_keystore_api-0.6.3 10
 lair_keystore_api-0.7.1 23
 lalrpop-0.23.0 16
 lalrpop-0.23.1 25
-lalrpop-0.23.2 lalrpop-0.23.2-aarch64-apple-darwin.tar.gz 5
-lalrpop-0.23.2 lalrpop-0.23.2-x86_64-unknown-linux-musl.tar.gz 7
 lancor-0.2.0 2
 landstrip-0.16.17 6
 landstrip-0.16.18 2
@@ -7557,7 +7054,6 @@ lddtree-0.5.0 lddtree-0.5.0-armv7-unknown-linux-gnueabihf.tar.gz 1
 lddtree-0.5.0 lddtree-0.5.0-x86_64-apple-darwin.tar.gz 1
 lddtree-0.5.0 lddtree-0.5.0-x86_64-pc-windows-msvc.tar.gz 5
 lddtree-0.5.0 lddtree-0.5.0-x86_64-unknown-linux-musl.tar.gz 33
-lddtree-0.5.1 82
 ldict-1.0.2 4
 ldict-1.0.3 4
 ldict-1.0.4 4
@@ -7567,10 +7063,6 @@ ldproxy-0.3.4 ldproxy-0.3.4-aarch64-unknown-linux-musl.tar.gz 1
 ldproxy-0.3.4 ldproxy-0.3.4-x86_64-apple-darwin.tar.gz 5
 ldproxy-0.3.4 ldproxy-0.3.4-x86_64-pc-windows-msvc.tar.gz 32
 ldproxy-0.3.4 ldproxy-0.3.4-x86_64-unknown-linux-musl.tar.gz 2
-ldproxy-0.3.5 ldproxy-0.3.5-aarch64-apple-darwin.tar.gz 90
-ldproxy-0.3.5 ldproxy-0.3.5-aarch64-unknown-linux-musl.tar.gz 1
-ldproxy-0.3.5 ldproxy-0.3.5-x86_64-apple-darwin.tar.gz 5
-ldproxy-0.3.5 ldproxy-0.3.5-x86_64-unknown-linux-musl.tar.gz 16
 ldr-1.0.3 10
 leaf-markdown-viewer-1.26.2 4
 leaf-markdown-viewer-1.27.0 2
@@ -7606,7 +7098,6 @@ lean-ctx-3.9.6 2
 lean-ctx-3.9.8 2
 leb128-0.2.5 10
 leb128-0.2.6 14
-leb128-0.2.7 10
 ledgible-0.4.0 3
 leenfetch-1.1.0 7
 leenfetch-1.2.1 2
@@ -7628,18 +7119,12 @@ lemmeknow-0.8.0 80
 leo-lang-4.0.2 3
 leo-lsp-4.4.1 5
 leon-3.0.2 20
-leon-3.0.3 leon-3.0.3-aarch64-unknown-linux-gnu.tar.gz 1
-leon-3.0.3 leon-3.0.3-aarch64-unknown-linux-musl.tar.gz 2
-leon-3.0.3 leon-3.0.3-armv7-unknown-linux-gnueabihf.tar.gz 1
-leon-3.0.3 leon-3.0.3-x86_64-apple-darwin.tar.gz 3
-leon-3.0.3 leon-3.0.3-x86_64-unknown-linux-musl.tar.gz 1
 leptosfmt-0.1.33 leptosfmt-0.1.33-aarch64-unknown-linux-musl.tar.gz 99
 leptosfmt-0.1.33 leptosfmt-0.1.33-x86_64-unknown-linux-musl.tar.gz 43
 lesser-0.1.0 4
 lessi-0.2.2 3
 lethe-0.8.0 2
 lfs-2.10.0 63
-lib-ruby-parser-4.0.6+ruby-3.1.2 14
 libcst-1.8.4 3
 libcst-1.8.5 6
 libcst-1.8.6 9
@@ -7650,14 +7135,10 @@ libreddit-0.30.1 3
 libreoffice-pure-0.5.8 3
 librespot-0.7.0 13
 librespot-0.7.1 11
-librespot-0.8.0 37
 libsui-0.14.0 17
 libsui-0.16.3 19
-libsui-0.16.4 23
 libublk-0.4.6 2
 libublk-0.4.7 4
-libublk-0.4.8 5
-libyaml-rs-0.3.0 20
 libyml-0.0.5 10
 lic-0.4.0 4
 license-gen-bin-1.1.0 2
@@ -7682,7 +7163,6 @@ linear-cli-0.3.26 71
 linear-cli-0.3.27 44
 linear-cli-0.3.7 1
 linear-cli-0.3.8 3
-linecount-0.1.0 10
 linetime-1.0.2 2
 lingua-cli-0.4.1 2
 linkage-0.3.3 2
@@ -7817,7 +7297,6 @@ lms-0.4.0 lms-0.4.0-x86_64-unknown-linux-musl.tar.gz 21
 lmsh-0.0.1 5
 lobtui-0.3.1 3
 loc-0.5.0 134
-local_ipaddress-0.1.3 10
 localgpt-0.1.2 2
 localsend-rs-0.1.2 4
 localtunnel-0.1.6 17
@@ -7830,7 +7309,6 @@ loco-1.1.0 68
 loco-1.2.0 77
 loco-1.3.0 11
 loco-1.3.1 92
-loco-cli-0.13.0 85
 loctree-0.8.17 3
 log-analyzer-pro-1.0.3 6
 logdrain-cli-0.3.2 5
@@ -7842,15 +7320,11 @@ lolcow-fortune-0.2.0 12
 lolcow-fortune-0.2.1 4
 lolr-0.3.8 2
 lolrust-0.2.0 2
-lonkero-3.7.3 lonkero-3.7.3-aarch64-apple-darwin.tar.gz 3
-lonkero-3.7.3 lonkero-3.7.3-aarch64-pc-windows-msvc.tar.gz 1
-lonkero-3.7.3 lonkero-3.7.3-x86_64-pc-windows-msvc.tar.gz 1
 loot-0.1.0 4
 loran-0.4.0 3
 lorem-ipsum-0.1.3 3
 love-fetch-1.1.2 4
 lovesense-0.1.0 3
-lowcharts-0.5.8 11
 lowfat-0.6.10 2
 lowfi-1.7.2 2
 lowfi-2.0.0 5
@@ -7864,18 +7338,10 @@ lrlex-0.13.10 10
 lrlex-0.14.0 33
 lrlex-0.14.1 20
 lrlex-0.14.2 21
-lrlex-0.15.0 14
 lsa-0.1.8 1
 lscolors-0.20.0 10
-lscolors-0.21.0 27
 lscolorsvis-0.1.0 8
 lsd-1.1.5 6
-lsd-1.2.0 lsd-1.2.0-aarch64-unknown-linux-gnu.tar.gz 6
-lsd-1.2.0 lsd-1.2.0-aarch64-unknown-linux-musl.tar.gz 4
-lsd-1.2.0 lsd-1.2.0-x86_64-apple-darwin.tar.gz 2
-lsd-1.2.0 lsd-1.2.0-x86_64-pc-windows-msvc.tar.gz 1
-lsd-1.2.0 lsd-1.2.0-x86_64-unknown-linux-gnu.tar.gz 16
-lsd-1.2.0 lsd-1.2.0-x86_64-unknown-linux-musl.tar.gz 1
 lsp-ai-0.7.0 81
 lsp-cli-0.1.4 2
 lsp-cli-0.1.5 3
@@ -7945,7 +7411,6 @@ lune-0.10.5 lune-0.10.5-x86_64-pc-windows-msvc.tar.gz 6
 lupp-0.1.3 4
 lurk-cli-0.3.14 7
 lush-0.17.0 8
-lustre_collector-0.12.1 14
 lustre_collector-0.9.2 10
 lutgen-studio-0.3.0 8
 lwc-0.19.5 2
@@ -7959,8 +7424,6 @@ lychee-0.24.0 lychee-0.24.0-x86_64-unknown-linux-musl.tar.gz 7
 lychee-0.24.1 lychee-0.24.1-x86_64-apple-darwin.tar.gz 5
 lychee-0.24.1 lychee-0.24.1-x86_64-pc-windows-msvc.tar.gz 3
 lyco_code-0.1.0 2
-lz4-1.28.1 13
-lz4-compress-0.1.1 12
 m3u_parser-0.1.3 3
 macchina-6.0.0 76
 macchina-6.4.0 macchina-6.4.0-aarch64-unknown-linux-gnu.tar.gz 14
@@ -7984,7 +7447,6 @@ macpow-0.1.19 2
 macpow-0.1.2 2
 macstats-0.1.3 2
 madato-0.7.1 34
-madato-0.8.0 23
 magi-code-0.106.3 3
 magi-code-0.109.1 2
 magi-code-0.109.2 3
@@ -8040,7 +7502,6 @@ maliput-sdk-0.25.2 10
 maliput-sdk-0.27.0 16
 maliput-sdk-0.30.0 1
 maliput-sdk-0.33.1 16
-maliput-sdk-0.34.0 10
 managarr-0.6.1 5
 managarr-0.6.2 2
 managarr-0.6.3 2
@@ -8048,9 +7509,6 @@ managarr-0.7.0 3
 mandible-0.8.4 5
 mandible-0.9.1 4
 mandown-1.1.0 16
-mandown-1.1.1 mandown-1.1.1-aarch64-unknown-linux-gnu.tar.gz 6
-mandown-1.1.1 mandown-1.1.1-x86_64-apple-darwin.tar.gz 6
-mandown-1.1.1 mandown-1.1.1-x86_64-unknown-linux-gnu.tar.gz 7
 manga-ocr-0.5.1 2
 mangofetch-0.7.6 3
 manrs-0.8.0 2
@@ -8060,7 +7518,6 @@ mapvas-0.2.6 6
 maram-0.2.0 7
 marcterm-0.3.6 3
 margo-0.0.1 18
-markdown-it-0.6.1 20
 markdown-reader-0.1.25 5
 markdown-reader-0.1.26 1
 markdown-reader-0.1.27 2
@@ -8144,7 +7601,6 @@ maturin-1.13.3 18
 maturin-1.14.0 2
 maturin-1.14.1 16
 maturin-1.15.0 30
-maturin-1.16.0 2
 maturin-1.8.3 2
 maturin-1.9.4 10
 maturin-1.9.5 10
@@ -8218,20 +7674,6 @@ mdbook-0.4.43 4
 mdbook-0.5.1 44
 mdbook-0.5.2 87
 mdbook-0.5.3 8
-mdbook-0.5.4 mdbook-0.5.4-aarch64-apple-darwin.tar.gz 2
-mdbook-0.5.4 mdbook-0.5.4-aarch64-pc-windows-msvc.tar.gz 1
-mdbook-0.5.4 mdbook-0.5.4-aarch64-unknown-linux-gnu.tar.gz 8
-mdbook-0.5.4 mdbook-0.5.4-aarch64-unknown-linux-musl.tar.gz 5
-mdbook-0.5.4 mdbook-0.5.4-armv7-unknown-linux-gnueabihf.tar.gz 6
-mdbook-0.5.4 mdbook-0.5.4-armv7-unknown-linux-musleabihf.tar.gz 1
-mdbook-0.5.4 mdbook-0.5.4-x86_64-apple-darwin.tar.gz 3
-mdbook-0.5.4 mdbook-0.5.4-x86_64-pc-windows-msvc.tar.gz 13
-mdbook-0.5.4 mdbook-0.5.4-x86_64-unknown-linux-gnu.tar.gz 81
-mdbook-admonish-1.20.0 mdbook-admonish-1.20.0-aarch64-apple-darwin.tar.gz 2
-mdbook-admonish-1.20.0 mdbook-admonish-1.20.0-aarch64-unknown-linux-gnu.tar.gz 1
-mdbook-admonish-1.20.0 mdbook-admonish-1.20.0-aarch64-unknown-linux-musl.tar.gz 1
-mdbook-admonish-1.20.0 mdbook-admonish-1.20.0-x86_64-unknown-linux-gnu.tar.gz 1
-mdbook-admonish-1.20.0 mdbook-admonish-1.20.0-x86_64-unknown-linux-musl.tar.gz 1
 mdbook-aquascope-0.4.0 5
 mdbook-auto-gen-summary-0.1.10 1
 mdbook-bib-0.0.7 3
@@ -8277,12 +7719,6 @@ mdbook-i18n-helpers-0.3.6 mdbook-i18n-helpers-0.3.6-armv7-unknown-linux-musleabi
 mdbook-i18n-helpers-0.3.6 mdbook-i18n-helpers-0.3.6-x86_64-apple-darwin.tar.gz 1
 mdbook-i18n-helpers-0.3.6 mdbook-i18n-helpers-0.3.6-x86_64-pc-windows-msvc.tar.gz 4
 mdbook-i18n-helpers-0.3.6 mdbook-i18n-helpers-0.3.6-x86_64-unknown-linux-musl.tar.gz 2
-mdbook-i18n-helpers-0.4.0 mdbook-i18n-helpers-0.4.0-aarch64-pc-windows-msvc.tar.gz 1
-mdbook-i18n-helpers-0.4.0 mdbook-i18n-helpers-0.4.0-aarch64-unknown-linux-gnu.tar.gz 3
-mdbook-i18n-helpers-0.4.0 mdbook-i18n-helpers-0.4.0-aarch64-unknown-linux-musl.tar.gz 2
-mdbook-i18n-helpers-0.4.0 mdbook-i18n-helpers-0.4.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-mdbook-i18n-helpers-0.4.0 mdbook-i18n-helpers-0.4.0-armv7-unknown-linux-musleabihf.tar.gz 1
-mdbook-i18n-helpers-0.4.0 mdbook-i18n-helpers-0.4.0-x86_64-apple-darwin.tar.gz 4
 mdbook-image-size-0.1.0 1
 mdbook-image-size-0.2.1 mdbook-image-size-0.2.1-aarch64-apple-darwin.tar.gz 4
 mdbook-image-size-0.2.1 mdbook-image-size-0.2.1-aarch64-unknown-linux-musl.tar.gz 1
@@ -8293,12 +7729,6 @@ mdbook-inline-highlighting-2.0.0 mdbook-inline-highlighting-2.0.0-aarch64-apple-
 mdbook-inline-highlighting-2.0.0 mdbook-inline-highlighting-2.0.0-x86_64-apple-darwin.tar.gz 1
 mdbook-inline-highlighting-2.0.0 mdbook-inline-highlighting-2.0.0-x86_64-pc-windows-msvc.tar.gz 5
 mdbook-inline-highlighting-2.0.0 mdbook-inline-highlighting-2.0.0-x86_64-unknown-linux-musl.tar.gz 5
-mdbook-katex-0.10.0 mdbook-katex-0.10.0-aarch64-apple-darwin.tar.gz 6
-mdbook-katex-0.10.0 mdbook-katex-0.10.0-aarch64-unknown-linux-gnu.tar.gz 21
-mdbook-katex-0.10.0 mdbook-katex-0.10.0-aarch64-unknown-linux-musl.tar.gz 1
-mdbook-katex-0.10.0 mdbook-katex-0.10.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-mdbook-katex-0.10.0 mdbook-katex-0.10.0-armv7-unknown-linux-musleabihf.tar.gz 1
-mdbook-katex-0.10.0 mdbook-katex-0.10.0-x86_64-apple-darwin.tar.gz 8
 mdbook-katex-0.9.2 mdbook-katex-0.9.2-x86_64-unknown-linux-musl.tar.gz 5
 mdbook-katex-0.9.3 mdbook-katex-0.9.3-aarch64-apple-darwin.tar.gz 1
 mdbook-katex-0.9.3 mdbook-katex-0.9.3-x86_64-apple-darwin.tar.gz 5
@@ -8308,10 +7738,6 @@ mdbook-kroki-preprocessor-0.2.1 3
 mdbook-last-changed-0.2.1 5
 mdbook-linkcheck-0.7.5 3
 mdbook-linkcheck-0.7.6 2
-mdbook-linkcheck-0.7.7 mdbook-linkcheck-0.7.7-aarch64-pc-windows-msvc.tar.gz 17
-mdbook-linkcheck-0.7.7 mdbook-linkcheck-0.7.7-armv7-unknown-linux-gnueabihf.tar.gz 1
-mdbook-linkcheck-0.7.7 mdbook-linkcheck-0.7.7-armv7-unknown-linux-musleabihf.tar.gz 1
-mdbook-linkcheck-0.7.7 mdbook-linkcheck-0.7.7-x86_64-apple-darwin.tar.gz 11
 mdbook-linkcheck2-0.10.0 5
 mdbook-linkcheck2-0.11.0 mdbook-linkcheck2-0.11.0-aarch64-apple-darwin.tar.gz 15
 mdbook-linkcheck2-0.11.0 mdbook-linkcheck2-0.11.0-x86_64-pc-windows-msvc.tar.gz 10
@@ -8343,7 +7769,6 @@ mdbook-mermaid-0.16.0 mdbook-mermaid-0.16.0-x86_64-pc-windows-msvc.tar.gz 30
 mdbook-mermaid-0.16.1 16
 mdbook-mermaid-0.16.2 25
 mdbook-mermaid-0.17.0 52
-mdbook-mermaid-0.17.1 127
 mdbook-mermaid-mmdr-0.1.2 1
 mdbook-mermaid-mmdr-0.1.3 3
 mdbook-newday-0.3.0 2
@@ -8380,15 +7805,6 @@ mdbook-svgbob-0.2.2 mdbook-svgbob-0.2.2-x86_64-apple-darwin.tar.gz 8
 mdbook-svgbob-0.2.2 mdbook-svgbob-0.2.2-x86_64-pc-windows-msvc.tar.gz 16
 mdbook-svgbob-0.2.2 mdbook-svgbob-0.2.2-x86_64-unknown-linux-musl.tar.gz 1
 mdbook-svgbob-0.3.0 mdbook-svgbob-0.3.0-x86_64-unknown-linux-musl.tar.gz 3
-mdbook-svgbob-0.3.1 mdbook-svgbob-0.3.1-aarch64-apple-darwin.tar.gz 5
-mdbook-svgbob-0.3.1 mdbook-svgbob-0.3.1-aarch64-pc-windows-msvc.tar.gz 1
-mdbook-svgbob-0.3.1 mdbook-svgbob-0.3.1-aarch64-unknown-linux-gnu.tar.gz 1
-mdbook-svgbob-0.3.1 mdbook-svgbob-0.3.1-aarch64-unknown-linux-musl.tar.gz 1
-mdbook-svgbob-0.3.1 mdbook-svgbob-0.3.1-armv7-unknown-linux-gnueabihf.tar.gz 1
-mdbook-svgbob-0.3.1 mdbook-svgbob-0.3.1-armv7-unknown-linux-musleabihf.tar.gz 1
-mdbook-svgbob-0.3.1 mdbook-svgbob-0.3.1-x86_64-apple-darwin.tar.gz 2
-mdbook-svgbob-0.3.1 mdbook-svgbob-0.3.1-x86_64-pc-windows-msvc.tar.gz 10
-mdbook-svgbob-0.3.1 mdbook-svgbob-0.3.1-x86_64-unknown-linux-musl.tar.gz 1
 mdbook-svgdx-0.11.0 7
 mdbook-tabs-1.0.1 mdbook-tabs-1.0.1-x86_64-apple-darwin.tar.gz 4
 mdbook-tabs-1.0.1 mdbook-tabs-1.0.1-x86_64-pc-windows-msvc.tar.gz 6
@@ -8402,14 +7818,6 @@ mdbook-toc-0.15.0 7
 mdbook-toc-0.15.1 33
 mdbook-toc-0.15.2 64
 mdbook-toc-0.15.3 20
-mdbook-toc-0.15.4 mdbook-toc-0.15.4-aarch64-pc-windows-msvc.tar.gz 2
-mdbook-toc-0.15.4 mdbook-toc-0.15.4-aarch64-unknown-linux-gnu.tar.gz 2
-mdbook-toc-0.15.4 mdbook-toc-0.15.4-aarch64-unknown-linux-musl.tar.gz 3
-mdbook-toc-0.15.4 mdbook-toc-0.15.4-armv7-unknown-linux-gnueabihf.tar.gz 2
-mdbook-toc-0.15.4 mdbook-toc-0.15.4-armv7-unknown-linux-musleabihf.tar.gz 2
-mdbook-toc-0.15.4 mdbook-toc-0.15.4-x86_64-pc-windows-msvc.tar.gz 4
-mdbook-toc-0.15.4 mdbook-toc-0.15.4-x86_64-unknown-linux-gnu.tar.gz 24
-mdbook-toc-0.15.4 mdbook-toc-0.15.4-x86_64-unknown-linux-musl.tar.gz 7
 mdbook-treesitter-1.1.0 5
 mdbook-trunk-1.0.1 2
 mdbook-typst-0.1.10 8
@@ -8439,7 +7847,6 @@ mdcat-2.17.0 44
 mdcat-2.18.0 30
 mdcat-2.19.0 29
 mdcat-2.20.1 13
-mdcat-2.20.2 mdcat-2.20.2-aarch64-apple-darwin.tar.gz 27
 mdcat-2.7.1 61
 mdcat-2.9.1 27
 mdedit-2.0.1 9
@@ -8514,13 +7921,11 @@ meilisearch-importer-0.2.4 9
 meli-0.8.13 56
 melody_cli-0.20.0 2
 memex-0.2.4 2
-mempool_space-0.0.60 11
 memry-0.1.0 3
 memtrace-0.2.3 3
 memtrace-ui-0.5.2 2
 memvid-cli-2.0.131 2
 memvid-cli-2.0.140 4
-merge-junit-0.2.1 197
 mergiraf-0.14.0 5
 mergiraf-0.15.0 3
 mergiraf-0.16.3 27
@@ -8579,7 +7984,6 @@ mieli-0.28.2 2
 migu-0.1.6 1
 minecraft-fancy-rcon-cli-0.1.0 6
 minesweep-6.0.54 8
-mini-redis-0.4.1 84
 minibeads-0.25.0 4
 minidump-stackwalk-0.26.1 6
 minidump-writer-0.10.2 10
@@ -8604,7 +8008,6 @@ minot-0.10.2 4
 minutes-cli-0.25.2 3
 minutes-cli-0.25.3 2
 mips-language-server-0.1.0 3
-miracl_core-2.7.0 26
 mirador-1.5.0 1
 mirage-proxy-0.7.9 2
 miri-sarif-0.8.0 17
@@ -8811,7 +8214,6 @@ mit-prepare-commit-msg-6.5.3 6
 mitts-0.3.38 20
 mk-0.7.18 3
 mkemptyfile-0.9.2 6
-mkpasswd-0.3.0 19
 mlc-0.16.3 306
 mlc-1.1.0 2
 mlc-1.2.0 19
@@ -8822,7 +8224,6 @@ mlt-0.5.1 4
 mmdflux-2.1.0 5
 mmdflux-2.6.0 2
 mnem-cli-0.1.7 3
-mnemonic-1.1.1 10
 mnemoria-0.3.5 1
 moa-submitter-cli-1.0.0 1
 moa-submitter-cli-1.0.2 4
@@ -8888,19 +8289,9 @@ moxen-0.3.0 3
 moxen-0.3.1 4
 moxide-0.2.0 4
 mozbuild-0.1.0 18
-mozrunner-0.16.0 30
 mozwire-0.8.1 12
 mp4converter-0.2.0 2
-mp4san-0.5.4 mp4san-0.5.4-aarch64-apple-darwin.tar.gz 5
-mp4san-0.5.4 mp4san-0.5.4-aarch64-unknown-linux-gnu.tar.gz 4
-mp4san-0.5.4 mp4san-0.5.4-armv7-unknown-linux-gnueabihf.tar.gz 2
-mp4san-0.5.4 mp4san-0.5.4-armv7-unknown-linux-musleabihf.tar.gz 3
-mp4san-0.5.4 mp4san-0.5.4-x86_64-apple-darwin.tar.gz 5
-mp4san-0.5.4 mp4san-0.5.4-x86_64-pc-windows-msvc.tar.gz 3
-mp4san-0.5.4 mp4san-0.5.4-x86_64-unknown-linux-gnu.tar.gz 4
-mp4san-0.5.4 mp4san-0.5.4-x86_64-unknown-linux-musl.tar.gz 4
 mpatch-1.6.4 6
-mpatch-1.8.1 52
 mpqtool-0.1.4 2
 mprocs-0.8.0 25
 mprocs-0.8.1 24
@@ -8935,7 +8326,6 @@ mqttv5-cli-0.28.3 2
 msg_tool-0.2.3 2
 msgpack-cli-0.2.2 9
 mspacman-0.7.0 4
-msvc-demangler-0.11.0 10
 msvc-kit-0.2.22 7
 mtorrent-cli-0.10.0 4
 mtorrent-cli-0.10.1 1
@@ -8955,7 +8345,6 @@ mucad-0.6.1 3
 mucad-0.6.2 2
 multibg-wayland-0.2.4 9
 multibg-wayland-0.2.5 10
-multipart-0.18.0 10
 multiversx-sc-meta-0.66.2 20
 music21-rs-0.2.1 2
 muxox-0.2.3 7
@@ -8977,7 +8366,6 @@ nail-parquet-1.7.0 8
 nail-parquet-1.8.0 4
 nail-parquet-1.9.0 5
 name-0.1.1 2
-names-0.14.0 47
 nanobot-0.2.19 2
 nanocl-0.17.0 3
 nanohtml2text-0.2.1 20
@@ -8986,9 +8374,7 @@ narsil-mcp-1.2.0 3
 narsil-mcp-1.3.1 8
 narsil-mcp-1.6.1 14
 narsil-mcp-1.7.0 12
-nat-detect-0.1.7 10
 natls-2.1.14 5
-nats_test_server-0.3.0 10
 navi-2.23.0 4
 navi-2.24.0 navi-2.24.0-x86_64-apple-darwin.tar.gz 20
 navi-2.24.0 navi-2.24.0-x86_64-unknown-linux-gnu.tar.gz 20
@@ -9138,7 +8524,6 @@ nix-user-chroot-2.1.0 6
 nix-user-chroot-2.1.1 12
 nixfmt_rs-0.5.1 2
 nixpacks-1.40.0 13
-nixpacks-1.41.0 16
 nixpkgs-fmt-1.3.0 17
 nj-cli-0.4.4 nj-cli-0.4.4-aarch64-unknown-linux-gnu.tar.gz 3
 nj-cli-0.4.4 nj-cli-0.4.4-aarch64-unknown-linux-musl.tar.gz 2
@@ -9161,7 +8546,6 @@ nnd-0.77.0 3
 nnd-0.78.0 2
 nnd-0.80.0 5
 nnnoiseless-0.5.1 12
-nnnoiseless-0.5.2 24
 noctavox-0.3.5 8
 nodtool-1.4.4 3
 noil-0.1.2 9
@@ -9182,7 +8566,6 @@ nrfdfu-0.2.1 5
 nsh-0.4.2 nsh-0.4.2-x86_64-unknown-linux-gnu.tar.gz 5
 nsh-0.4.2 nsh-0.4.2-x86_64-unknown-linux-musl.tar.gz 3
 ntlm-info-0.1.2 2
-ntp-0.5.0 10
 nu-0.107.0 12
 nu-0.108.0 22
 nu-0.109.0 20
@@ -9577,13 +8960,6 @@ nu_plugin_xlsx-0.3.1+nu-0.115.1 5
 nu_plugin_xlsx-0.3.2+nu-0.116.0 4
 nub-0.1.0 4
 nuls-0.2.0 3
-num2words-1.2.0 num2words-1.2.0-aarch64-unknown-linux-gnu.tar.gz 2
-num2words-1.2.0 num2words-1.2.0-aarch64-unknown-linux-musl.tar.gz 2
-num2words-1.2.0 num2words-1.2.0-armv7-unknown-linux-musleabihf.tar.gz 2
-num2words-1.2.0 num2words-1.2.0-x86_64-apple-darwin.tar.gz 3
-num2words-1.2.0 num2words-1.2.0-x86_64-pc-windows-msvc.tar.gz 2
-num2words-1.2.0 num2words-1.2.0-x86_64-unknown-linux-gnu.tar.gz 2
-num2words-1.2.0 num2words-1.2.0-x86_64-unknown-linux-musl.tar.gz 2
 numa-0.13.0 2
 numa-0.14.1 2
 numa-0.14.2 7
@@ -9617,7 +8993,6 @@ nvm-rust-0.4.3 2
 nvtop-0.1.1 6
 nyaa-0.9.1 6
 nym-cli-0.1.0 2
-nyse-holiday-cal-0.2.5 20
 oas3-gen-0.22.0 4
 oas3-gen-0.22.1 6
 oas3-gen-0.24.0 3
@@ -9636,10 +9011,6 @@ obsidian-rs-lsp-0.5.0 2
 ochat-0.5.1 2
 ochat-iced-0.5.1 1
 oci-api-0.8.0 10
-oci-api-0.9.0 oci-api-0.9.0-aarch64-apple-darwin.tar.gz 3
-oci-api-0.9.0 oci-api-0.9.0-aarch64-pc-windows-msvc.tar.gz 2
-oci-api-0.9.0 oci-api-0.9.0-x86_64-apple-darwin.tar.gz 3
-oci-api-0.9.0 oci-api-0.9.0-x86_64-pc-windows-msvc.tar.gz 2
 oci-tar-builder-0.4.0 3
 ocipkg-cli-0.4.0 3
 ocr-0.1.0 2
@@ -9727,17 +9098,14 @@ ollama-lan-share-0.1.1 2
 ollama-proxy-0.1.0 2
 ollama-proxy-rs-0.1.1 3
 ollama2llama-0.1.1 5
-olpc-cjson-0.1.4 10
 omake-0.2.0 4
 omd-0.2.2 2
-omicron-zone-package-0.12.3 16
 omnibor-cli-0.9.3 14
 omnidiff-0.3.0 2
 omnidiff-0.5.0 2
 omniparse-0.2.1 1
 omniparse-0.3.0 6
 omniparse-0.4.0 20
-omniparse-0.4.1 26
 omry-cli-0.15.4 5
 omry-cli-0.16.0 4
 omt-0.3.0 5
@@ -9759,8 +9127,6 @@ oo7-cli-0.5.0 4
 ookcite-mcp-0.1.1 2
 ookcite-mcp-0.4.1 3
 ookcite-mcp-0.4.2 4
-opd-parser-0.5.0 opd-parser-0.5.0-aarch64-apple-darwin.tar.gz 3
-opd-parser-0.5.0 opd-parser-0.5.0-x86_64-unknown-linux-musl.tar.gz 4
 open-5.3.2 10
 open-5.3.3 32
 open-5.3.4 21
@@ -9798,7 +9164,6 @@ opencv-binding-generator-0.98.0 4
 opencv-binding-generator-0.99.0 6
 opendocswork-mcp-0.2.0 7
 openpgp-card-tools-0.11.12 3
-openpty-0.2.0 6
 openring-0.3.11 4
 openring-0.5.2 5
 openrouter-cli-0.2.0 7
@@ -9897,7 +9262,6 @@ oyo-0.1.61 2
 oyo-0.1.72 11
 oyui-0.1.0 2
 oyui-0.2.0 2
-p3-goldilocks-0.8.0 22
 pacaptr-0.23.2 2
 pacc-0.1.3 2
 pacdef-1.7.2 2
@@ -9962,7 +9326,6 @@ panic-attacker-1.0.1 2
 papr-0.1.1 5
 papr-tui-0.1.1 2
 papyr-0.2.0 3
-papyrus_storage-0.3.0 2
 paq-1.3.3 5
 par-fractal-0.8.1 2
 par-particle-life-0.3.0 2
@@ -9993,7 +9356,6 @@ parol-5.0.0 14
 parol-5.0.2 19
 parol-5.0.3 25
 parol-5.0.4 9
-parol-5.0.5 parol-5.0.5-x86_64-apple-darwin.tar.gz 3
 parol-ls-4.0.1 2
 parol-ls-4.0.2 7
 parol-ls-4.1.0 7
@@ -10010,23 +9372,9 @@ parui-1.0.18 6
 parui-1.0.19 12
 passless-0.0.1 1
 passt-0.3.0 24
-passt-0.4.0 passt-0.4.0-aarch64-apple-darwin.tar.gz 0
-passt-0.4.0 passt-0.4.0-aarch64-pc-windows-msvc.tar.gz 2
-passt-0.4.0 passt-0.4.0-aarch64-unknown-linux-gnu.tar.gz 2
-passt-0.4.0 passt-0.4.0-aarch64-unknown-linux-musl.tar.gz 2
-passt-0.4.0 passt-0.4.0-armv7-unknown-linux-gnueabihf.tar.gz 2
-passt-0.4.0 passt-0.4.0-armv7-unknown-linux-musleabihf.tar.gz 2
-passt-0.4.0 passt-0.4.0-x86_64-apple-darwin.tar.gz 5
-passt-0.4.0 passt-0.4.0-x86_64-pc-windows-msvc.tar.gz 5
-passt-0.4.0 passt-0.4.0-x86_64-unknown-linux-gnu.tar.gz 3
-passt-0.4.0 passt-0.4.0-x86_64-unknown-linux-musl.tar.gz 2
 passwdx-0.0.1 5
 pastel-0.10.0 11
 pastel-0.11.0 14
-pastel-0.12.0 40
-patch-crate-0.1.13 patch-crate-0.1.13-aarch64-apple-darwin.tar.gz 29
-patch-crate-0.1.13 patch-crate-0.1.13-aarch64-pc-windows-msvc.tar.gz 1
-patch-crate-0.1.13 patch-crate-0.1.13-x86_64-pc-windows-msvc.tar.gz 32
 patch-hub-0.1.7 3
 patchwork-cli-0.2.0 3
 patent-0.1.0 2
@@ -10051,7 +9399,6 @@ pay-respects-module-runtime-rules-0.1.10 30
 pay-respects-module-runtime-rules-0.1.11 5
 pay-respects-module-runtime-rules-0.1.14 78
 pay-respects-module-runtime-rules-0.2.0 15
-pb-rs-0.10.0 15
 pbj-0.3.0 2
 pcb-jlcpcb-0.1.1 2
 pcb-jlcpcb-0.1.2 3
@@ -10104,13 +9451,10 @@ pe-parser-0.7.0 5
 pedant-0.25.0 3
 peek-0.0.0 3
 peg-macros-0.8.5 10
-peg-macros-0.8.6 14
-pelite-0.10.0 11
 penguin-app-0.2.7 12
 penumbra-0.1.0 2
 perbase-1.4.1 6
 perf-focus-1.1.0 5
-perfcnt-0.8.0 5
 permsearch-1.0.1 1
 perorustbot-0.1.2 3
 perseus-cli-0.4.2 9
@@ -10134,7 +9478,6 @@ pest_railroad_gen-0.1.0 2
 petname-2.0.2 28
 petname-3.0.0 34
 petname-3.1.0 12
-petname-3.2.0 41
 pez-0.1.3 1
 pez-0.3.0 1
 pfetch-2.11.1 36
@@ -10161,7 +9504,6 @@ phantom_ci-0.2.3 5
 phd-0.1.15 3
 phetch-1.2.0 5
 phf_generator-0.13.1 33
-phf_generator-0.14.0 10
 phonto-0.5.0 5
 photo-captioner-0.1.3 1
 photocraft-0.1.2 5
@@ -10225,7 +9567,6 @@ pks-0.2.29 20
 pks-0.2.35 30
 pks-0.2.37 8
 pks-0.2.39 7
-pks-0.2.40 15
 places-cli-0.1.2 14
 plank-0.1.0 11
 plank-0.1.1 3
@@ -10261,14 +9602,6 @@ pngtosvg-0.6.2 4
 pngyou-0.2.0 5
 pnp-0.12.10 28
 pnp-0.12.11 10
-pnp-0.12.12 pnp-0.12.12-aarch64-apple-darwin.tar.gz 5
-pnp-0.12.12 pnp-0.12.12-aarch64-pc-windows-msvc.tar.gz 2
-pnp-0.12.12 pnp-0.12.12-aarch64-unknown-linux-gnu.tar.gz 5
-pnp-0.12.12 pnp-0.12.12-aarch64-unknown-linux-musl.tar.gz 3
-pnp-0.12.12 pnp-0.12.12-armv7-unknown-linux-gnueabihf.tar.gz 2
-pnp-0.12.12 pnp-0.12.12-armv7-unknown-linux-musleabihf.tar.gz 3
-pnp-0.12.12 pnp-0.12.12-x86_64-apple-darwin.tar.gz 3
-pnp-0.12.12 pnp-0.12.12-x86_64-unknown-linux-gnu.tar.gz 3
 pnp-0.12.8 17
 pnpm-0.0.0 16
 pnut-cli-0.1.0 3
@@ -10287,7 +9620,6 @@ polars-plan-0.51.0 10
 polars-plan-0.52.0 28
 polars-plan-0.53.0 10
 polars-plan-0.54.4 20
-polars-plan-0.55.2 38
 polars-view-0.50.0 4
 polars-view-0.51.2 8
 polars-view-0.52.0 2
@@ -10374,9 +9706,6 @@ pressakey-0.1.8 4
 presse-0.2.0 5
 presse-0.3.2 2
 prettier-0.1.5 10
-pretty-bytes-0.2.2 14
-prettytable-0.10.0 10
-prettytable-rs-0.10.0 10
 prideful-0.1.0 4
 print_key-2.1.0 7
 privacy-flow-0.5.0 1
@@ -10421,11 +9750,6 @@ procs-0.14.11 procs-0.14.11-armv7-unknown-linux-musleabihf.tar.gz 2
 procs-0.14.11 procs-0.14.11-x86_64-apple-darwin.tar.gz 17
 procs-0.14.11 procs-0.14.11-x86_64-pc-windows-msvc.tar.gz 96
 procs-0.14.11 procs-0.14.11-x86_64-unknown-linux-musl.tar.gz 32
-procs-0.14.12 procs-0.14.12-aarch64-pc-windows-msvc.tar.gz 2
-procs-0.14.12 procs-0.14.12-aarch64-unknown-linux-musl.tar.gz 9
-procs-0.14.12 procs-0.14.12-armv7-unknown-linux-gnueabihf.tar.gz 6
-procs-0.14.12 procs-0.14.12-armv7-unknown-linux-musleabihf.tar.gz 1
-procs-0.14.12 procs-0.14.12-x86_64-apple-darwin.tar.gz 26
 procutils-pkill-0.2.0 4
 progenitor-cli-0.3.0 6
 progpick-0.3.0 2
@@ -10433,7 +9757,6 @@ proj4rs-0.1.10 24
 proj4rs-0.1.9 20
 proj4rs-0.3.0 1
 project_ares-0.12.0 6
-project_init-3.1.23 1
 projm-0.7.3 2
 prollytree-0.3.1 5
 promocrypt-cli2-1.0.0 4
@@ -10488,26 +9811,15 @@ proto_cli-0.54.2 10
 proto_cli-0.55.2 13
 proto_cli-0.55.4 23
 proto_cli-0.62.0 10
-protobuf-codegen-3.7.2 85
-protobuf-codegen-pure-2.28.0 10
-protobuf-parse-3.7.2 10
 protobug-0.1.2 2
 protobug-0.1.3 3
 protobug-0.2.0 2
 protobug-0.2.1 2
-protoc-bin-vendored-3.3.0 protoc-bin-vendored-3.3.0-aarch64-unknown-linux-gnu.tar.gz 3
-protoc-bin-vendored-3.3.0 protoc-bin-vendored-3.3.0-armv7-unknown-linux-gnueabihf.tar.gz 4
-protoc-bin-vendored-3.3.0 protoc-bin-vendored-3.3.0-x86_64-pc-windows-msvc.tar.gz 7
 protoc-gen-buffa-0.3.0 3
 protoc-gen-buffa-0.4.0 5
 protoc-gen-buffa-0.7.1 5
 protoc-gen-buffa-0.9.0 3
 protoc-gen-buffa-0.9.1 21
-protoc-gen-buffa-0.9.2 protoc-gen-buffa-0.9.2-aarch64-unknown-linux-gnu.tar.gz 2
-protoc-gen-buffa-0.9.2 protoc-gen-buffa-0.9.2-aarch64-unknown-linux-musl.tar.gz 2
-protoc-gen-buffa-0.9.2 protoc-gen-buffa-0.9.2-armv7-unknown-linux-musleabihf.tar.gz 2
-protoc-gen-buffa-0.9.2 protoc-gen-buffa-0.9.2-x86_64-apple-darwin.tar.gz 6
-protoc-gen-buffa-0.9.2 protoc-gen-buffa-0.9.2-x86_64-pc-windows-msvc.tar.gz 5
 protoc-gen-buffa-packaging-0.3.0 4
 protoc-gen-buffa-packaging-0.4.0 2
 protoc-gen-buffa-packaging-0.6.0 2
@@ -10515,43 +9827,12 @@ protoc-gen-buffa-packaging-0.7.0 3
 protoc-gen-buffa-packaging-0.7.1 4
 protoc-gen-buffa-packaging-0.8.1 4
 protoc-gen-buffa-packaging-0.9.0 3
-protoc-gen-buffa-packaging-0.9.2 protoc-gen-buffa-packaging-0.9.2-aarch64-unknown-linux-musl.tar.gz 3
 protoc-gen-prost-0.4.0 108
-protoc-gen-prost-0.5.0 protoc-gen-prost-0.5.0-aarch64-pc-windows-msvc.tar.gz 1
-protoc-gen-prost-0.5.0 protoc-gen-prost-0.5.0-aarch64-unknown-linux-musl.tar.gz 2
-protoc-gen-prost-0.5.0 protoc-gen-prost-0.5.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-protoc-gen-prost-0.5.0 protoc-gen-prost-0.5.0-armv7-unknown-linux-musleabihf.tar.gz 1
-protoc-gen-prost-0.5.0 protoc-gen-prost-0.5.0-x86_64-apple-darwin.tar.gz 4
-protoc-gen-prost-0.5.0 protoc-gen-prost-0.5.0-x86_64-pc-windows-msvc.tar.gz 6
-protoc-gen-prost-0.5.0 protoc-gen-prost-0.5.0-x86_64-unknown-linux-musl.tar.gz 78
 protoc-gen-prost-crate-0.3.1 13
 protoc-gen-prost-crate-0.4.1 65
-protoc-gen-prost-crate-0.5.0 protoc-gen-prost-crate-0.5.0-aarch64-apple-darwin.tar.gz 23
-protoc-gen-prost-crate-0.5.0 protoc-gen-prost-crate-0.5.0-aarch64-pc-windows-msvc.tar.gz 1
-protoc-gen-prost-crate-0.5.0 protoc-gen-prost-crate-0.5.0-aarch64-unknown-linux-musl.tar.gz 1
-protoc-gen-prost-crate-0.5.0 protoc-gen-prost-crate-0.5.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-protoc-gen-prost-crate-0.5.0 protoc-gen-prost-crate-0.5.0-armv7-unknown-linux-musleabihf.tar.gz 1
-protoc-gen-prost-crate-0.5.0 protoc-gen-prost-crate-0.5.0-x86_64-apple-darwin.tar.gz 1
-protoc-gen-prost-crate-0.5.0 protoc-gen-prost-crate-0.5.0-x86_64-pc-windows-msvc.tar.gz 2
-protoc-gen-prost-crate-0.5.0 protoc-gen-prost-crate-0.5.0-x86_64-unknown-linux-musl.tar.gz 41
 protoc-gen-prost-serde-0.3.1 81
-protoc-gen-prost-serde-0.4.0 protoc-gen-prost-serde-0.4.0-aarch64-apple-darwin.tar.gz 24
-protoc-gen-prost-serde-0.4.0 protoc-gen-prost-serde-0.4.0-aarch64-pc-windows-msvc.tar.gz 3
-protoc-gen-prost-serde-0.4.0 protoc-gen-prost-serde-0.4.0-aarch64-unknown-linux-musl.tar.gz 4
-protoc-gen-prost-serde-0.4.0 protoc-gen-prost-serde-0.4.0-armv7-unknown-linux-gnueabihf.tar.gz 3
-protoc-gen-prost-serde-0.4.0 protoc-gen-prost-serde-0.4.0-armv7-unknown-linux-musleabihf.tar.gz 3
-protoc-gen-prost-serde-0.4.0 protoc-gen-prost-serde-0.4.0-x86_64-apple-darwin.tar.gz 3
-protoc-gen-prost-serde-0.4.0 protoc-gen-prost-serde-0.4.0-x86_64-pc-windows-msvc.tar.gz 3
-protoc-gen-prost-serde-0.4.0 protoc-gen-prost-serde-0.4.0-x86_64-unknown-linux-musl.tar.gz 37
 protoc-gen-tonic-0.4.0 3
 protoc-gen-tonic-0.4.1 62
-protoc-gen-tonic-0.5.0 protoc-gen-tonic-0.5.0-aarch64-pc-windows-msvc.tar.gz 1
-protoc-gen-tonic-0.5.0 protoc-gen-tonic-0.5.0-aarch64-unknown-linux-musl.tar.gz 1
-protoc-gen-tonic-0.5.0 protoc-gen-tonic-0.5.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-protoc-gen-tonic-0.5.0 protoc-gen-tonic-0.5.0-armv7-unknown-linux-musleabihf.tar.gz 1
-protoc-gen-tonic-0.5.0 protoc-gen-tonic-0.5.0-x86_64-apple-darwin.tar.gz 3
-protoc-gen-tonic-0.5.0 protoc-gen-tonic-0.5.0-x86_64-pc-windows-msvc.tar.gz 2
-protoc-gen-tonic-0.5.0 protoc-gen-tonic-0.5.0-x86_64-unknown-linux-musl.tar.gz 75
 protofetch-0.1.11 10
 protofetch-0.1.12 14
 protofetch-0.1.13 32
@@ -10560,7 +9841,6 @@ protofetch-0.1.15 38
 protofetch-0.1.18 16
 protofetch-0.1.19 21
 protofetch-0.1.21 24
-protofetch-0.1.22 protofetch-0.1.22-x86_64-apple-darwin.tar.gz 3
 protols-0.12.9 2
 protonmail-cli-0.1.1 2
 protonmail-cli-0.1.2 3
@@ -10577,15 +9857,6 @@ proximity-sort-1.3.0 20
 proxygen-0.5.1 5
 proxyparser-0.1.0 2
 prqlc-0.13.11 4
-prqlc-0.13.14 prqlc-0.13.14-aarch64-apple-darwin.tar.gz 1
-prqlc-0.13.14 prqlc-0.13.14-aarch64-pc-windows-msvc.tar.gz 2
-prqlc-0.13.14 prqlc-0.13.14-aarch64-unknown-linux-gnu.tar.gz 2
-prqlc-0.13.14 prqlc-0.13.14-aarch64-unknown-linux-musl.tar.gz 2
-prqlc-0.13.14 prqlc-0.13.14-armv7-unknown-linux-gnueabihf.tar.gz 2
-prqlc-0.13.14 prqlc-0.13.14-armv7-unknown-linux-musleabihf.tar.gz 2
-prqlc-0.13.14 prqlc-0.13.14-x86_64-pc-windows-msvc.tar.gz 2
-prqlc-0.13.14 prqlc-0.13.14-x86_64-unknown-linux-gnu.tar.gz 2
-prqlc-0.13.14 prqlc-0.13.14-x86_64-unknown-linux-musl.tar.gz 2
 prs-cli-0.5.4 4
 ps-organizer-1.5.1 1
 psmux-0.2.0 6
@@ -10630,14 +9901,11 @@ pulldown-cmark-0.13.1 13
 pulldown-cmark-0.13.3 13
 pulldown-cmark-0.13.4 18
 pulldown-cmark-0.13.5 43
-pulldown-cmark-0.13.6 pulldown-cmark-0.13.6-x86_64-apple-darwin.tar.gz 1
-pulldown-cmark-0.13.6 pulldown-cmark-0.13.6-x86_64-unknown-linux-gnu.tar.gz 11
 pumas-0.3.1 17
 pumas-0.3.3 2
 pumas-0.3.4 11
 pumas-0.5.0 25
 pumlformat-0.1.0 3
-punycode-0.4.1 10
 pure-tui-0.4.2 5
 pure-tui-0.6.0 8
 pure-tui-0.7.0 3
@@ -10734,12 +10002,6 @@ qrscan-0.1.9 2
 qrtool-0.12.1 13
 qs-cli-0.4.1 13
 qsv-13.0.0 44
-qsv-sniffer-0.12.2 qsv-sniffer-0.12.2-aarch64-pc-windows-msvc.tar.gz 3
-qsv-sniffer-0.12.2 qsv-sniffer-0.12.2-aarch64-unknown-linux-gnu.tar.gz 3
-qsv-sniffer-0.12.2 qsv-sniffer-0.12.2-aarch64-unknown-linux-musl.tar.gz 3
-qsv-sniffer-0.12.2 qsv-sniffer-0.12.2-armv7-unknown-linux-musleabihf.tar.gz 3
-qsv-sniffer-0.12.2 qsv-sniffer-0.12.2-x86_64-unknown-linux-musl.tar.gz 3
-quad-alsa-sys-0.3.2 quad-alsa-sys-0.3.2-x86_64-unknown-linux-gnu.tar.gz 2
 quadio-cli-1.1.1 5
 quake-modoki-0.2.0 3
 quax-0.1.2 3
@@ -10879,7 +10141,6 @@ rapidhash-4.2.0 11
 rapidhash-4.2.1 22
 rapidhash-4.4.0 14
 rapidhash-4.4.1 26
-rapidhash-4.5.1 rapidhash-4.5.1-aarch64-apple-darwin.tar.gz 2
 raptor-cli-0.1.91 4
 rargs-0.3.0 20
 rargz-0.1.5 7
@@ -10900,12 +10161,6 @@ rattler_index-0.31.2 1
 ratty-0.2.0 3
 ratty-0.3.0 3
 ratty-0.4.0 4
-rav1e-0.8.1 rav1e-0.8.1-aarch64-apple-darwin.tar.gz 5
-rav1e-0.8.1 rav1e-0.8.1-aarch64-unknown-linux-gnu.tar.gz 2
-rav1e-0.8.1 rav1e-0.8.1-aarch64-unknown-linux-musl.tar.gz 1
-rav1e-0.8.1 rav1e-0.8.1-armv7-unknown-linux-gnueabihf.tar.gz 1
-rav1e-0.8.1 rav1e-0.8.1-armv7-unknown-linux-musleabihf.tar.gz 1
-rav1e-0.8.1 rav1e-0.8.1-x86_64-pc-windows-msvc.tar.gz 3
 ravedude-0.2.1 11
 ravedude-0.2.2 ravedude-0.2.2-aarch64-apple-darwin.tar.gz 14
 ravedude-0.2.2 ravedude-0.2.2-aarch64-unknown-linux-musl.tar.gz 45
@@ -10913,7 +10168,6 @@ ravedude-0.2.2 ravedude-0.2.2-x86_64-apple-darwin.tar.gz 4
 ravedude-0.2.2 ravedude-0.2.2-x86_64-pc-windows-msvc.tar.gz 22
 ravedude-0.3.0 ravedude-0.3.0-armv7-unknown-linux-musleabihf.tar.gz 3
 ravedude-0.3.0 ravedude-0.3.0-x86_64-pc-windows-msvc.tar.gz 3
-rawler-0.8.0 22
 rawloader-0.37.1 10
 rblake3sum-0.4.0 2
 rbonsai-0.1.5 9
@@ -11126,9 +10380,6 @@ resvg-0.49.0 resvg-0.49.0-armv7-unknown-linux-musleabihf.tar.gz 1
 resvg-0.49.0 resvg-0.49.0-x86_64-apple-darwin.tar.gz 7
 resvg-0.49.0 resvg-0.49.0-x86_64-pc-windows-msvc.tar.gz 3
 resvg-0.49.0 resvg-0.49.0-x86_64-unknown-linux-musl.tar.gz 7
-resvg-0.50.0 resvg-0.50.0-aarch64-apple-darwin.tar.gz 13
-resvg-0.50.0 resvg-0.50.0-aarch64-unknown-linux-musl.tar.gz 3
-resvg-0.50.0 resvg-0.50.0-x86_64-unknown-linux-musl.tar.gz 87
 resynth-0.4.0 1
 ret2script-1.8.10 3
 ret2script-1.8.9 3
@@ -11148,7 +10399,6 @@ rgc-0.3.4 2
 rgrc-0.6.11 3
 rgrc-0.6.12 7
 rgs-0.0.1 3
-rgwml-2.0.0 10
 rhabdomancer-0.8.1 1
 rhack-0.1.0 3
 rhai-1.23.4 12
@@ -11157,7 +10407,6 @@ rhai-1.24.0 15
 rhai-1.25.1 17
 rhai-1.26.0 3
 rhai-1.26.1 5
-rhai-1.27.0 rhai-1.27.0-x86_64-unknown-linux-gnu.tar.gz 3
 rhit-2.0.3 7
 rhit-2.0.4 2
 rhiza-0.1.5 2
@@ -11175,11 +10424,6 @@ rigrep-1.0.1 6
 rim-0.1.1 4
 rinf_cli-8.10.0 291
 rinf_cli-8.10.1 97
-rinf_cli-8.11.0 rinf_cli-8.11.0-aarch64-apple-darwin.tar.gz 16
-rinf_cli-8.11.0 rinf_cli-8.11.0-aarch64-pc-windows-msvc.tar.gz 1
-rinf_cli-8.11.0 rinf_cli-8.11.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-rinf_cli-8.11.0 rinf_cli-8.11.0-armv7-unknown-linux-musleabihf.tar.gz 1
-rinf_cli-8.11.0 rinf_cli-8.11.0-x86_64-unknown-linux-musl.tar.gz 1
 rinf_cli-8.7.2 186
 rinf_cli-8.8.0 48
 rinf_cli-8.8.1 98
@@ -11245,7 +10489,6 @@ risc0-tools-2.0.0 11
 risc0-zkos-v1compat-2.2.0 10
 risc0-zkos-v1compat-2.2.1 18
 risc0-zkos-v1compat-2.2.2 22
-risc0-zkos-v1compat-2.2.3 21
 riverctl-0.2.10 3
 riverctl-0.2.18 5
 rjot-0.1.0 6
@@ -11322,10 +10565,6 @@ rmz-3.2.0 rmz-3.2.0-aarch64-pc-windows-msvc.tar.gz 1
 rmz-3.2.0 rmz-3.2.0-armv7-unknown-linux-musleabihf.tar.gz 1
 rmz-3.2.0 rmz-3.2.0-x86_64-apple-darwin.tar.gz 1
 rmz-3.2.0 rmz-3.2.0-x86_64-pc-windows-msvc.tar.gz 11
-rmz-3.2.1 rmz-3.2.1-aarch64-unknown-linux-musl.tar.gz 4
-rmz-3.2.1 rmz-3.2.1-armv7-unknown-linux-gnueabihf.tar.gz 2
-rmz-3.2.1 rmz-3.2.1-armv7-unknown-linux-musleabihf.tar.gz 1
-rmz-3.2.1 rmz-3.2.1-x86_64-apple-darwin.tar.gz 5
 rnb-0.0.4 2
 rngstr-0.3.0 4
 rnote-0.0.0 4
@@ -11351,7 +10590,6 @@ ron-lsp-0.1.2 53
 ron-lsp-0.1.3 46
 ron-lsp-0.1.4 ron-lsp-0.1.4-x86_64-pc-windows-msvc.tar.gz 1
 ron-lsp-0.1.4 ron-lsp-0.1.4-x86_64-unknown-linux-musl.tar.gz 9
-ron-parser-0.1.4 30
 ron2-cli-0.3.0 3
 ron2json-1.0.0 2
 rona-2.30.1 6
@@ -11362,12 +10600,6 @@ rops-cli-0.1.5 34
 rops-cli-0.1.6 15
 rops-cli-0.1.7 18
 ros-core-rs-0.2.6 3
-ros2-client-0.12.1 ros2-client-0.12.1-aarch64-apple-darwin.tar.gz 8
-ros2-client-0.12.1 ros2-client-0.12.1-aarch64-unknown-linux-musl.tar.gz 7
-ros2-client-0.12.1 ros2-client-0.12.1-armv7-unknown-linux-musleabihf.tar.gz 8
-ros2-client-0.12.1 ros2-client-0.12.1-x86_64-apple-darwin.tar.gz 8
-ros2-client-0.12.1 ros2-client-0.12.1-x86_64-unknown-linux-gnu.tar.gz 8
-ros2-client-0.12.1 ros2-client-0.12.1-x86_64-unknown-linux-musl.tar.gz 9
 ros2-client-0.8.2 5
 ros_new-0.1.5 2
 rosetta-0.1.0 2
@@ -11477,15 +10709,6 @@ rumdl-0.3.4 2
 ruml-0.1.0 3
 rumoca-0.7.28 3
 rumqttd-0.19.0 10
-rumqttd-0.20.0 rumqttd-0.20.0-aarch64-apple-darwin.tar.gz 1
-rumqttd-0.20.0 rumqttd-0.20.0-aarch64-pc-windows-msvc.tar.gz 2
-rumqttd-0.20.0 rumqttd-0.20.0-aarch64-unknown-linux-gnu.tar.gz 1
-rumqttd-0.20.0 rumqttd-0.20.0-aarch64-unknown-linux-musl.tar.gz 1
-rumqttd-0.20.0 rumqttd-0.20.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-rumqttd-0.20.0 rumqttd-0.20.0-armv7-unknown-linux-musleabihf.tar.gz 1
-rumqttd-0.20.0 rumqttd-0.20.0-x86_64-apple-darwin.tar.gz 2
-rumqttd-0.20.0 rumqttd-0.20.0-x86_64-pc-windows-msvc.tar.gz 3
-rumqttd-0.20.0 rumqttd-0.20.0-x86_64-unknown-linux-musl.tar.gz 4
 run-0.1.0 7
 run-ctags-0.1.15 5
 run-kit-0.1.1 7
@@ -11525,7 +10748,6 @@ rust-analyzer-mcp-0.4.0 rust-analyzer-mcp-0.4.0-aarch64-apple-darwin.tar.gz 7
 rust-analyzer-mcp-0.4.0 rust-analyzer-mcp-0.4.0-x86_64-unknown-linux-gnu.tar.gz 30
 rust-analyzer-mcp-0.4.0 rust-analyzer-mcp-0.4.0-x86_64-unknown-linux-musl.tar.gz 2
 rust-bash-0.3.0 9
-rust-bert-0.23.0 4
 rust-calendar-0.1.2 1
 rust-cli-pomodoro-1.4.6 11
 rust-code-analysis-cli-0.0.25 rust-code-analysis-cli-0.0.25-x86_64-apple-darwin.tar.gz 8
@@ -11537,7 +10759,6 @@ rust-doctor-0.4.0 2
 rust-doctor-0.5.0 2
 rust-doctor-0.6.0 4
 rust-fd-0.1.0 2
-rust-fuzzy-search-0.1.1 11
 rust-grapher-0.1.0 3
 rust-hf-downloader-1.3.2 2
 rust-hf-downloader-1.4.0 11
@@ -11567,7 +10788,6 @@ rust-web-surfer-0.1.0 3
 rust-yaml-1.0.1 3
 rust2c-0.0.1 2
 rust2go-cli-0.4.1 7
-rust2go-cli-0.4.2 21
 rust_code_visualizer-0.1.2 4
 rust_iso3166-0.1.14 11
 rust_native-1.4.0 2
@@ -11580,7 +10800,6 @@ rustac-0.2.14 7
 rustac-0.2.5 1
 rustac-0.2.8 3
 rustac-0.2.9 5
-rustbus-0.19.3 8
 rustcat-3.0.0 25
 rustcbr-0.1.0 3
 rustd-0.1.0 1
@@ -11616,19 +10835,9 @@ rustfilt-0.2.1 rustfilt-0.2.1-armv7-unknown-linux-gnueabihf.tar.gz 1
 rustfilt-0.2.1 rustfilt-0.2.1-armv7-unknown-linux-musleabihf.tar.gz 1
 rustfilt-0.2.1 rustfilt-0.2.1-x86_64-apple-darwin.tar.gz 5
 rustfilt-0.2.1 rustfilt-0.2.1-x86_64-unknown-linux-musl.tar.gz 57
-rustfilt-0.2.2 rustfilt-0.2.2-x86_64-apple-darwin.tar.gz 4
-rustfilt-0.2.2 rustfilt-0.2.2-x86_64-pc-windows-msvc.tar.gz 44
 rustfinity-0.3.0 8
 rustfinity-0.4.7 3
 rustfinity-0.4.9 3
-rustfmt-0.10.0 rustfmt-0.10.0-aarch64-apple-darwin.tar.gz 24
-rustfmt-0.10.0 rustfmt-0.10.0-aarch64-unknown-linux-musl.tar.gz 3
-rustfmt-0.10.0 rustfmt-0.10.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-rustfmt-0.10.0 rustfmt-0.10.0-armv7-unknown-linux-musleabihf.tar.gz 2
-rustfmt-0.10.0 rustfmt-0.10.0-x86_64-apple-darwin.tar.gz 2
-rustfmt-0.10.0 rustfmt-0.10.0-x86_64-pc-windows-msvc.tar.gz 14
-rustfmt-0.10.0 rustfmt-0.10.0-x86_64-unknown-linux-gnu.tar.gz 90
-rustfmt-0.10.0 rustfmt-0.10.0-x86_64-unknown-linux-musl.tar.gz 4
 rustfs-0.0.2 8
 rustfs-cli-0.1.19 3
 rustfs-cli-0.1.20 7
@@ -11681,13 +10890,6 @@ rustledger-lsp-0.21.0 3
 rustledger-lsp-0.22.0 3
 rustledger-lsp-0.9.0 1
 rustlens-0.2.1 8
-rustlings-6.5.0 rustlings-6.5.0-aarch64-pc-windows-msvc.tar.gz 1
-rustlings-6.5.0 rustlings-6.5.0-aarch64-unknown-linux-gnu.tar.gz 5
-rustlings-6.5.0 rustlings-6.5.0-aarch64-unknown-linux-musl.tar.gz 10
-rustlings-6.5.0 rustlings-6.5.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-rustlings-6.5.0 rustlings-6.5.0-armv7-unknown-linux-musleabihf.tar.gz 1
-rustlings-6.5.0 rustlings-6.5.0-x86_64-apple-darwin.tar.gz 12
-rustlings-6.5.0 rustlings-6.5.0-x86_64-unknown-linux-musl.tar.gz 3
 rustlr-0.6.6 1
 rustmark-0.6.3 4
 rustmaton-0.3.0 1
@@ -11736,7 +10938,6 @@ rustwell-cli-0.3.0 3
 rusty-ast-0.0.8 5
 rusty-broom-0.1.0 5
 rusty-do-2.0.2 2
-rusty-hook-0.11.2 109
 rusty-mail-0.1.2 3
 rusty-man-0.5.0 rusty-man-0.5.0-aarch64-apple-darwin.tar.gz 10
 rusty-man-0.5.0 rusty-man-0.5.0-x86_64-apple-darwin.tar.gz 4
@@ -11766,9 +10967,7 @@ rzup-0.1.0 2
 rzup-0.4.1 7
 rzup-0.5.1 88
 rzup-0.5.2 16
-rzup-0.6.0 rzup-0.6.0-x86_64-unknown-linux-musl.tar.gz 2
 s2-0.1.0 13
-s2-0.2.0 22
 s3grep-0.1.3 1
 s3rs-0.4.33 4
 s3sync-1.40.0 3
@@ -11788,7 +10987,6 @@ s7cmd-1.8.5 6
 sacad-3.0.4 3
 safe-find-0.2.5 2
 safe-rip-1.0.0 2
-safe_network-0.58.13 5
 safetensors-cli-0.1.0 4
 safetensors_explorer-0.2.0 safetensors_explorer-0.2.0-aarch64-apple-darwin.tar.gz 2
 safetensors_explorer-0.2.0 safetensors_explorer-0.2.0-x86_64-apple-darwin.tar.gz 2
@@ -11804,14 +11002,11 @@ sandogasa-hattrack-0.6.0 4
 sandogasa-hattrack-0.6.1 2
 sandogasa-hattrack-0.6.2 4
 sandogasa-pkg-acl-0.4.0 4
-sanitize-filename-0.6.0 12
-sanitize-filename-reader-friendly-2.3.1 11
 saphyr-parser-0.0.11 30
 saphyr-parser-0.0.12 18
 saphyr-parser-0.1.0 22
 saphyr-parser-0.3.3 35
 saphyr-parser-bw-0.0.611 15
-saphyr-parser-bw-0.0.613 12
 sara-cli-0.11.2 4
 sarif-fmt-0.6.5 4
 sarif-fmt-0.7.0 10
@@ -11833,7 +11028,6 @@ sark0y_tam_rst-13.11.729 1
 sark0y_tam_rst-13.11.735 2
 sark0y_tam_rst-13.11.738 3
 sashiko-0.2.5 3
-sass-rs-0.2.2 2
 saturn-cli-0.4.5 1
 sayo-0.4.0 3
 sbat-tool-1.0.0 1
@@ -11944,14 +11138,6 @@ scryer-prolog-0.10.0 scryer-prolog-0.10.0-x86_64-apple-darwin.tar.gz 3
 scryer-prolog-0.10.0 scryer-prolog-0.10.0-x86_64-pc-windows-msvc.tar.gz 2
 scxctl-1.1.1 2
 scylla-migrate-0.1.2 5
-sd-1.0.0 sd-1.0.0-aarch64-apple-darwin.tar.gz 8
-sd-1.0.0 sd-1.0.0-aarch64-pc-windows-msvc.tar.gz 2
-sd-1.0.0 sd-1.0.0-aarch64-unknown-linux-gnu.tar.gz 34
-sd-1.0.0 sd-1.0.0-aarch64-unknown-linux-musl.tar.gz 8
-sd-1.0.0 sd-1.0.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-sd-1.0.0 sd-1.0.0-armv7-unknown-linux-musleabihf.tar.gz 1
-sd-1.0.0 sd-1.0.0-x86_64-apple-darwin.tar.gz 6
-sd-1.0.0 sd-1.0.0-x86_64-pc-windows-msvc.tar.gz 5
 sdctl-0.1.0 3
 sdctl-0.1.2 3
 sdctl-0.1.3 5
@@ -11977,7 +11163,6 @@ sea-orm-cli-2.0.0 86
 sea-orm-cli-2.0.1 88
 sea-orm-cli-2.0.2 221
 sea-orm-cli-2.0.3 89
-sea-orm-cli-2.0.4 sea-orm-cli-2.0.4-x86_64-apple-darwin.tar.gz 6
 seahorse-dev-0.2.0 2
 seahorse-lang-0.2.7 2
 seaography-cli-1.1.4 9
@@ -11998,7 +11183,6 @@ secp-0.6.0 secp-0.6.0-x86_64-apple-darwin.tar.gz 1
 secp-0.6.0 secp-0.6.0-x86_64-pc-windows-msvc.tar.gz 0
 secp-0.6.0 secp-0.6.0-x86_64-unknown-linux-gnu.tar.gz 1
 secp-0.6.0 secp-0.6.0-x86_64-unknown-linux-musl.tar.gz 2
-secp-0.7.0 16
 sed-0.1.1 7
 sed-0.3.0 11
 sed-rs-1.0.0 1
@@ -12063,9 +11247,7 @@ semantic-release-cargo-2.4.76 10
 semantic-release-cargo-2.4.78 31
 semantic-release-cargo-2.4.79 30
 semantic-release-cargo-2.4.81 37
-semantic-release-cargo-2.4.84 35
 semver-cli-0.1.3 3
-semver-parser-0.10.3 10
 semverator-0.10.1 3
 sendme-0.28.0 32
 sendme-0.29.0 26
@@ -12147,7 +11329,6 @@ servoshell-0.1.0 5
 sesters-0.3.2 2
 setrixtui-0.3.0 2
 setrixtui-0.4.2 11
-setsum-0.9.0 16
 sff-0.2.0 5
 sftpman-2.1.1 2
 sfz-0.7.1 5
@@ -12224,7 +11405,6 @@ shuck-cli-0.1.1 3
 shuck-cli-0.2.2 4
 shuck-cli-0.2.7 4
 shuck-cli-0.2.8 2
-shunkakinoki-4.30.3 3
 sic-0.22.4 4
 sigye-0.2.2 5
 sigye-0.2.3 4
@@ -12276,9 +11456,6 @@ skim-5.6.6 11
 skim-5.7.0 22
 skim-5.7.1 4
 skim-5.7.4 9
-skim-5.9.0 skim-5.9.0-aarch64-apple-darwin.tar.gz 7
-skim-5.9.0 skim-5.9.0-x86_64-pc-windows-msvc.tar.gz 6
-skim-5.9.0 skim-5.9.0-x86_64-unknown-linux-musl.tar.gz 6
 skrytsam-0.1.1 5
 skrytsam-0.1.5 2
 skyfolder-0.1.0 1
@@ -12336,17 +11513,10 @@ slumber-5.3.0 3
 slurmer-0.1.2 2
 smartcat-2.2.0 18
 smbios-lib-0.9.2 11
-smbios-lib-0.9.4 22
 smogon-stats-0.1.3 2
 smokey-0.4.0 5
 smolcase-1.3.0 4
 smos-0.1.0 2
-smt2parser-0.6.1 10
-sn_cli-0.95.3 9
-sn_faucet-0.5.3 9
-sn_node-0.112.6 9
-sn_node_rpc_client-0.6.36 9
-sn_testnet-0.3.50 11
 snake-terminal-0.1.0 7
 snapbox-0.6.21 10
 snapbox-0.6.22 12
@@ -12357,7 +11527,6 @@ snapbox-1.0.1 7
 snapbox-1.1.0 10
 snapbox-1.2.0 3
 snapbox-1.2.1 10
-snapbox-1.2.2 10
 snapcoin-cpu-miner-macos-1.0.3 2
 snapper-fmt-0.2.1 4
 snarkos-4.4.0 4
@@ -12454,7 +11623,6 @@ solana-gossip-3.0.5 1
 solana-gossip-3.0.6 4
 solana-gossip-3.0.7 2
 solana-gossip-3.0.8 6
-solana-install-1.18.26 11
 solana-keygen-3.0.10 6
 solana-keygen-3.0.2 2
 solana-keygen-3.0.3 4
@@ -12502,7 +11670,6 @@ solana-stake-interface-4.0.0 19
 solana-stake-interface-4.1.0 20
 solana-stake-interface-4.3.1 20
 solana-stake-interface-4.4.0 17
-solana-sys-tuner-1.14.29 10
 solana-tokens-3.0.0 5
 solana-tokens-3.0.10 6
 solana-tokens-3.0.2 4
@@ -12526,7 +11693,6 @@ solana-tokens-4.2.1 4
 solana-tokens-4.3.0 18
 solana-tokens-4.4.1 10
 solana-verify-0.4.11 4
-solana-watchtower-1.18.26 10
 solar-compiler-0.2.0 20
 soldeer-0.10.0 4
 soldeer-0.10.1 2
@@ -12568,7 +11734,6 @@ soundscope-1.9.1 10
 source_viewer-0.2.6 2
 sozu-1.1.0 5
 sozu-1.1.1 15
-sp1-core-executor-runner-binary-6.10.0 14
 sp1-core-executor-runner-binary-6.3.1 8
 sp1-core-executor-runner-binary-6.8.1 18
 space-operator-cli-0.11.0 2
@@ -12710,7 +11875,6 @@ sq-0.5.6 8
 sql-cli-1.71.1 3
 sql-cli-1.79.1 3
 sql-json-path-0.1.1 18
-sql-json-path-0.2.0 24
 sql-schema-0.6.1 2
 sql-schema-0.6.2 5
 sql_reverse-0.1.21 1
@@ -12736,7 +11900,6 @@ sqlx-cli-0.8.2 sqlx-cli-0.8.2-x86_64-unknown-linux-musl.tar.gz 30
 sqlx-cli-0.8.3 sqlx-cli-0.8.3-x86_64-apple-darwin.tar.gz 2
 sqlx-cli-0.9.0 sqlx-cli-0.9.0-armv7-unknown-linux-gnueabihf.tar.gz 1
 sqlx-cli-0.9.0 sqlx-cli-0.9.0-armv7-unknown-linux-musleabihf.tar.gz 1
-sqlx-cli-0.9.1 sqlx-cli-0.9.1-armv7-unknown-linux-musleabihf.tar.gz 14
 sqruff-0.29.3 577
 sqruff-0.30.1 7
 sqruff-0.31.0 6
@@ -12829,10 +11992,8 @@ static-file-server-0.0.3 3
 static-web-server-2.39.0 4
 staticlib-fucker-0.1.0 4
 statix-4.8.3 13
-stats-cli-3.0.1 11
 statsig-rs-0.8.0 12
 statsig-rs-0.9.1 8
-statsig-rs-0.9.2 7
 statui-0.1.1 5
 statui-0.1.2 8
 statui-0.2.0 8
@@ -12891,7 +12052,6 @@ strace-0.1.0 4
 strace-analyzer-0.5.6 4
 strace-tui-1.0.1 2
 stratos-0.1.11 1
-stream-cipher-0.99.99 10
 streamdeck-0.10.0 2
 streamgui-0.1.0 7
 streamgui-0.2.0 3
@@ -12935,14 +12095,11 @@ stylua-2.5.2 stylua-2.5.2-armv7-unknown-linux-musleabihf.tar.gz 1
 stylua-2.5.2 stylua-2.5.2-x86_64-apple-darwin.tar.gz 9
 stylua-2.5.2 stylua-2.5.2-x86_64-pc-windows-msvc.tar.gz 42
 stylua-2.5.2 stylua-2.5.2-x86_64-unknown-linux-musl.tar.gz 3
-stylua-2.6.0 stylua-2.6.0-aarch64-unknown-linux-musl.tar.gz 3
-stylua-2.6.0 stylua-2.6.0-x86_64-unknown-linux-musl.tar.gz 1
 stylus-cli-0.1.0 5
 styx-cli-3.0.0 2
 styx-cli-3.0.1 3
 styx-cli-3.0.2 5
 styx-cli-4.0.0 5
-sublime_fuzzy-0.7.0 10
 subprocess-0.2.13 16
 subprocess-0.2.14 20
 subprocess-0.2.15 20
@@ -12951,7 +12108,6 @@ subprocess-1.0.0 16
 subprocess-1.0.3 17
 subprocess-1.1.0 24
 subprocess-1.2.1 14
-substrate-txtesttool-0.8.0 17
 subxt-cli-0.37.0 3
 subxt-cli-0.44.0 subxt-cli-0.44.0-aarch64-apple-darwin.tar.gz 9
 subxt-cli-0.44.0 subxt-cli-0.44.0-x86_64-apple-darwin.tar.gz 1
@@ -12962,7 +12118,6 @@ subxt-cli-0.50.1 117
 subxt-cli-0.50.2 3
 subxt-cli-0.50.3 8
 sudoku-tui-0.2.0 5
-suffix-1.3.0 10
 sunsetr-0.12.4 2
 supabase-0.0.0 3
 supac-0.4.0 5
@@ -13003,15 +12158,6 @@ suvadu-0.5.2 3
 svc-mgr-0.1.1 4
 svd2rust-0.28.0 4
 svd2rust-0.37.0 68
-svd2rust-0.37.1 svd2rust-0.37.1-aarch64-apple-darwin.tar.gz 10
-svd2rust-0.37.1 svd2rust-0.37.1-aarch64-pc-windows-msvc.tar.gz 1
-svd2rust-0.37.1 svd2rust-0.37.1-aarch64-unknown-linux-gnu.tar.gz 1
-svd2rust-0.37.1 svd2rust-0.37.1-aarch64-unknown-linux-musl.tar.gz 1
-svd2rust-0.37.1 svd2rust-0.37.1-armv7-unknown-linux-gnueabihf.tar.gz 1
-svd2rust-0.37.1 svd2rust-0.37.1-armv7-unknown-linux-musleabihf.tar.gz 1
-svd2rust-0.37.1 svd2rust-0.37.1-x86_64-apple-darwin.tar.gz 3
-svd2rust-0.37.1 svd2rust-0.37.1-x86_64-pc-windows-msvc.tar.gz 3
-svd2rust-0.37.1 svd2rust-0.37.1-x86_64-unknown-linux-musl.tar.gz 5
 svdtools-0.2.0 3
 svdtools-0.5.0 11
 svg-hush-0.9.5 2
@@ -13053,10 +12199,6 @@ sway-ir-0.70.3 11
 sway-ir-0.71.0 30
 sway-ir-0.71.2 20
 sway-ir-0.72.0 16
-sway-ir-0.72.1 sway-ir-0.72.1-aarch64-apple-darwin.tar.gz 3
-sway-ir-0.72.1 sway-ir-0.72.1-aarch64-unknown-linux-gnu.tar.gz 3
-sway-ir-0.72.1 sway-ir-0.72.1-aarch64-unknown-linux-musl.tar.gz 1
-sway-ir-0.72.1 sway-ir-0.72.1-x86_64-unknown-linux-musl.tar.gz 3
 sway-scratchpad-0.2.1 3
 swaycons-0.3.1 3
 swayr-0.28.1 6
@@ -13140,7 +12282,6 @@ swpui-0.10.0 3
 swpui-0.7.2 2
 swpui-0.8.0 1
 swpui-0.9.0 2
-sxd-document-0.3.2 11
 symdis-0.3.0 4
 symposium-0.1.0 5
 symposium-0.2.1 4
@@ -13226,7 +12367,6 @@ taplo-cli-0.8.0 13
 taplo-cli-0.8.1 taplo-cli-0.8.1-x86_64-unknown-linux-musl.tar.gz 38
 taplo-cli-0.9.3 taplo-cli-0.9.3-aarch64-unknown-linux-musl.tar.gz 4
 taplo-cli-0.9.3 taplo-cli-0.9.3-x86_64-pc-windows-msvc.tar.gz 4
-target-2.1.0 11
 target-gen-0.30.0 4
 target-gen-0.32.0 4
 tarn-0.12.0 3
@@ -13388,9 +12528,7 @@ temprs-0.6.0 2
 temprs-0.9.0 3
 temprs-2.3.0 3
 tempurview-0.16.0 2
-tendermint-testgen-0.41.0 12
 tentacli-15.2.2 2
-teo-0.3.9 12
 tera-cli-0.5.0 tera-cli-0.5.0-aarch64-apple-darwin.tar.gz 9
 tera-cli-0.5.0 tera-cli-0.5.0-x86_64-apple-darwin.tar.gz 1
 tera-cli-0.5.0 tera-cli-0.5.0-x86_64-unknown-linux-musl.tar.gz 1
@@ -13398,16 +12536,13 @@ teracli-0.3.0 3
 tere-1.6.0 6
 term39-0.15.0 4
 term39-0.15.3 3
-termbg-0.6.2 10
 termbg-with-async-stdin-0.1.2 2
 termcalc-1.0.1 4
 termfarm-2.1.0 1
 termfarm-2.1.2 3
 termflix-0.8.0 1
-termimage-1.2.2 29
 terminal-control-0.3.0 2
 terminal-light-1.9.0 20
-terminal-light-1.9.1 13
 terminal-voice-0.1.0 2
 terminalmap-0.1.0 4
 termscp-0.19.1 2
@@ -13417,8 +12552,6 @@ terraphim-markdown-parser-1.19.3 3
 terraphim-session-analyzer-1.19.3 3
 terraphim_config-1.19.3 2
 tess-cli-0.62.1 2
-test-cert-gen-0.9.0 10
-test_bin-0.6.1 20
 tetris-0.1.0 3
 tetris_gui-0.1.1 2
 tetro-tui-1.1.0 16
@@ -13440,7 +12573,6 @@ texlab-4.3.2 texlab-4.3.2-aarch64-unknown-linux-gnu.tar.gz 2
 texlab-4.3.2 texlab-4.3.2-aarch64-unknown-linux-musl.tar.gz 2
 texlab-4.3.2 texlab-4.3.2-x86_64-apple-darwin.tar.gz 3
 texlab-4.3.2 texlab-4.3.2-x86_64-unknown-linux-musl.tar.gz 4
-text-diff-0.4.0 9
 textdistance-1.1.1 12
 textris-0.2.0 1
 tftp-ro-0.2.1 6
@@ -13449,11 +12581,6 @@ tftpd-0.5.0 5
 tftpd-0.5.1 8
 tftpd-0.5.2 1
 tftpd-0.5.3 2
-tftpd-1.0.0 tftpd-1.0.0-aarch64-apple-darwin.tar.gz 1
-tftpd-1.0.0 tftpd-1.0.0-x86_64-apple-darwin.tar.gz 1
-tftpd-1.0.0 tftpd-1.0.0-x86_64-pc-windows-msvc.tar.gz 6
-tftpd-1.0.0 tftpd-1.0.0-x86_64-unknown-linux-gnu.tar.gz 6
-tftpd-1.0.0 tftpd-1.0.0-x86_64-unknown-linux-musl.tar.gz 3
 tgrep-1.6.15 9
 tgt-1.0.0 25
 tgv-0.2.0 1
@@ -13475,7 +12602,6 @@ tidy-1.0.1 5
 tig-0.1.0 3
 tightbeam-rs-0.6.1 2
 timeago-0.6.0 10
-timeago-0.6.1 20
 timerr-0.1.0 2
 timerr-0.1.1 3
 timg-2.1.0 7
@@ -13567,8 +12693,6 @@ tokei-13.0.0 tokei-13.0.0-x86_64-apple-darwin.tar.gz 23
 tokei-13.0.0 tokei-13.0.0-x86_64-unknown-linux-musl.tar.gz 22
 tokei-14.0.0 tokei-14.0.0-armv7-unknown-linux-gnueabihf.tar.gz 1
 tokei-14.0.0 tokei-14.0.0-armv7-unknown-linux-musleabihf.tar.gz 1
-tokei-15.0.0 tokei-15.0.0-aarch64-unknown-linux-musl.tar.gz 20
-tokei-15.0.0 tokei-15.0.0-x86_64-apple-darwin.tar.gz 31
 token-counter-0.1.0 10
 token-counter-0.2.0 7
 tokencount-0.1.1 7
@@ -13596,14 +12720,6 @@ tokio-console-0.1.13 tokio-console-0.1.13-armv7-unknown-linux-musleabihf.tar.gz 
 tokio-console-0.1.13 tokio-console-0.1.13-x86_64-apple-darwin.tar.gz 1
 tokio-console-0.1.13 tokio-console-0.1.13-x86_64-pc-windows-msvc.tar.gz 7
 tokio-console-0.1.13 tokio-console-0.1.13-x86_64-unknown-linux-musl.tar.gz 1
-tokio-console-0.1.14 tokio-console-0.1.14-aarch64-pc-windows-msvc.tar.gz 1
-tokio-console-0.1.14 tokio-console-0.1.14-aarch64-unknown-linux-musl.tar.gz 4
-tokio-console-0.1.14 tokio-console-0.1.14-armv7-unknown-linux-gnueabihf.tar.gz 1
-tokio-console-0.1.14 tokio-console-0.1.14-armv7-unknown-linux-musleabihf.tar.gz 1
-tokio-console-0.1.14 tokio-console-0.1.14-x86_64-apple-darwin.tar.gz 18
-tokio-console-0.1.14 tokio-console-0.1.14-x86_64-pc-windows-msvc.tar.gz 73
-tokio-console-0.1.14 tokio-console-0.1.14-x86_64-unknown-linux-musl.tar.gz 13
-tokio-process-0.2.5 9
 toktop-0.1.4 4
 toktop-0.1.5 7
 tola-0.7.1 3
@@ -13612,10 +12728,6 @@ tomato-0.2.0 5
 tomato-toml-1.0.0 tomato-toml-1.0.0-x86_64-unknown-linux-musl.tar.gz 3
 tombl-0.2.2 4
 toml-bombadil-4.2.0 104
-toml-cli-0.2.3 toml-cli-0.2.3-aarch64-pc-windows-msvc.tar.gz 4
-toml-cli-0.2.3 toml-cli-0.2.3-aarch64-unknown-linux-musl.tar.gz 66
-toml-cli-0.2.3 toml-cli-0.2.3-armv7-unknown-linux-gnueabihf.tar.gz 1
-toml-cli-0.2.3 toml-cli-0.2.3-armv7-unknown-linux-musleabihf.tar.gz 1
 toml-fmt-0.1.0 7
 toml-patch-0.1.0 9
 toml2json-1.3.2 111
@@ -13636,14 +12748,6 @@ toon-format-0.4.6 3
 toon-format-0.5.0 505
 toon-format-0.6.0 3
 toon-format-0.6.1 44
-toon-format-0.7.0 toon-format-0.7.0-aarch64-apple-darwin.tar.gz 6
-toon-format-0.7.0 toon-format-0.7.0-aarch64-unknown-linux-gnu.tar.gz 2
-toon-format-0.7.0 toon-format-0.7.0-aarch64-unknown-linux-musl.tar.gz 2
-toon-format-0.7.0 toon-format-0.7.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-toon-format-0.7.0 toon-format-0.7.0-armv7-unknown-linux-musleabihf.tar.gz 2
-toon-format-0.7.0 toon-format-0.7.0-x86_64-apple-darwin.tar.gz 3
-toon-format-0.7.0 toon-format-0.7.0-x86_64-unknown-linux-gnu.tar.gz 2
-toon-format-0.7.0 toon-format-0.7.0-x86_64-unknown-linux-musl.tar.gz 2
 top-type-sizes-0.2.0 6
 top-type-sizes-0.2.1 19
 topcoat-cli-0.1.2 3
@@ -13742,7 +12846,6 @@ tree-sitter-cli-0.26.8 996
 tree-sitter-cli-0.26.9 6
 tree-sitter-cli-0.27.0 20
 tree-sitter-cli-0.27.1 10
-tree-sitter-cli-0.27.2 9
 tree-sitter-grep-0.1.0 tree-sitter-grep-0.1.0-x86_64-apple-darwin.tar.gz 3
 treeedb-c-0.1.0 3
 treeedbgen-souffle-c-0.1.0 2
@@ -13795,10 +12898,7 @@ trop-cli-0.1.0 4
 trope-0.1.1 2
 trunk-0.22.0 2
 trunk-0.22.1 11
-trunk-0.22.2 trunk-0.22.2-aarch64-apple-darwin.tar.gz 2
-trunk-0.22.2 trunk-0.22.2-x86_64-pc-windows-msvc.tar.gz 6
 trunk-cli-0.0.0 1
-trust-dns-0.23.2 11
 trusted-signing-cli-0.5.0 184
 trusted-signing-cli-0.9.0 trusted-signing-cli-0.9.0-aarch64-apple-darwin.tar.gz 1
 trusted-signing-cli-0.9.0 trusted-signing-cli-0.9.0-x86_64-apple-darwin.tar.gz 1
@@ -13845,7 +12945,6 @@ trycmd-1.0.0 18
 trycmd-1.0.1 9
 trycmd-1.1.1 9
 trycmd-1.2.0 14
-trycmd-1.2.1 21
 tsdl-2.0.0 3
 tsman-0.5.5 4
 tsman-0.5.6 3
@@ -13876,14 +12975,6 @@ ttop-0.3.3 1
 ttop-0.3.4 3
 ttop-0.3.5 2
 ttop-2.0.0 4
-ttrpc-compiler-0.9.0 ttrpc-compiler-0.9.0-aarch64-apple-darwin.tar.gz 4
-ttrpc-compiler-0.9.0 ttrpc-compiler-0.9.0-aarch64-pc-windows-msvc.tar.gz 4
-ttrpc-compiler-0.9.0 ttrpc-compiler-0.9.0-aarch64-unknown-linux-gnu.tar.gz 5
-ttrpc-compiler-0.9.0 ttrpc-compiler-0.9.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-ttrpc-compiler-0.9.0 ttrpc-compiler-0.9.0-armv7-unknown-linux-musleabihf.tar.gz 3
-ttrpc-compiler-0.9.0 ttrpc-compiler-0.9.0-x86_64-pc-windows-msvc.tar.gz 6
-ttrpc-compiler-0.9.0 ttrpc-compiler-0.9.0-x86_64-unknown-linux-gnu.tar.gz 4
-ttrpc-compiler-0.9.0 ttrpc-compiler-0.9.0-x86_64-unknown-linux-musl.tar.gz 4
 tttui-0.1.0 18
 tu-0.4.0 4
 tuc-1.2.0 3
@@ -13895,14 +12986,6 @@ tudiff-0.1.8 6
 tuftool-0.14.0 52
 tuftool-0.15.0 28
 tuftool-0.16.0 21
-tuftool-0.17.0 tuftool-0.17.0-aarch64-apple-darwin.tar.gz 2
-tuftool-0.17.0 tuftool-0.17.0-aarch64-unknown-linux-gnu.tar.gz 11
-tuftool-0.17.0 tuftool-0.17.0-aarch64-unknown-linux-musl.tar.gz 2
-tuftool-0.17.0 tuftool-0.17.0-armv7-unknown-linux-gnueabihf.tar.gz 2
-tuftool-0.17.0 tuftool-0.17.0-armv7-unknown-linux-musleabihf.tar.gz 1
-tuftool-0.17.0 tuftool-0.17.0-x86_64-apple-darwin.tar.gz 2
-tuftool-0.17.0 tuftool-0.17.0-x86_64-unknown-linux-gnu.tar.gz 44
-tuftool-0.17.0 tuftool-0.17.0-x86_64-unknown-linux-musl.tar.gz 1
 tui-explorer-0.2.3 6
 tui-file-explorer-1.1.6 3
 tui-file-explorer-2.0.0 3
@@ -13969,13 +13052,6 @@ typeshare-cli-1.13.3 typeshare-cli-1.13.3-aarch64-unknown-linux-gnu.tar.gz 53
 typeshare-cli-1.13.3 typeshare-cli-1.13.3-aarch64-unknown-linux-musl.tar.gz 1
 typeshare-cli-1.13.3 typeshare-cli-1.13.3-x86_64-pc-windows-msvc.tar.gz 5
 typeshare-cli-1.13.3 typeshare-cli-1.13.3-x86_64-unknown-linux-musl.tar.gz 42
-typeshare-cli-1.13.4 typeshare-cli-1.13.4-aarch64-pc-windows-msvc.tar.gz 1
-typeshare-cli-1.13.4 typeshare-cli-1.13.4-aarch64-unknown-linux-musl.tar.gz 3
-typeshare-cli-1.13.4 typeshare-cli-1.13.4-armv7-unknown-linux-gnueabihf.tar.gz 1
-typeshare-cli-1.13.4 typeshare-cli-1.13.4-armv7-unknown-linux-musleabihf.tar.gz 1
-typeshare-cli-1.13.4 typeshare-cli-1.13.4-x86_64-apple-darwin.tar.gz 3
-typeshare-cli-1.13.4 typeshare-cli-1.13.4-x86_64-pc-windows-msvc.tar.gz 4
-typeshare-cli-1.13.4 typeshare-cli-1.13.4-x86_64-unknown-linux-musl.tar.gz 14
 typez-1.0.0 6
 typical-0.16.0 3
 typing-0.1.0 3
@@ -14184,7 +13260,6 @@ uniffi-bindgen-java-0.4.2 12
 uniffi-bindgen-java-0.5.0 17
 unifi-cli-0.4.4 4
 unifi-mcp-0.1.1 5
-unified-diff-0.2.1 12
 unifly-0.9.1 1
 unison-fsmonitor-0.3.8 5
 unison-fsmonitor-0.3.9 16
@@ -14209,7 +13284,6 @@ unpdf-cli-0.9.0 4
 unreferenced_files-2.2.0 2
 unrot-0.1.1 3
 unrpa_rs-0.4.1 30
-unsafe-libyaml-0.2.11 10
 untex-0.3.0 8
 unused-pub-0.1.3 3
 unwx-0.4.0 6
@@ -14259,7 +13333,6 @@ usvg-0.46.0 28
 usvg-0.47.0 846
 usvg-0.48.1 24
 usvg-0.49.0 2
-usvg-0.50.0 8
 uu_base32-0.8.0 2
 uu_cat-0.8.0 3
 uu_chgrp-0.8.0 2
@@ -14420,7 +13493,6 @@ vaultparser-0.3.5 2
 vaultparser-0.3.7 2
 vaultparser-0.3.9 4
 vaultwarden-0.0.1 vaultwarden-0.0.1-x86_64-unknown-linux-musl.tar.gz 1
-vcd-0.7.0 20
 vcpkg_cli-0.2.4 54
 vdev-0.1.0 vdev-0.1.0-aarch64-apple-darwin.tar.gz 12
 vdev-0.3.13 6
@@ -14477,7 +13549,6 @@ vimcord-0.7.4 4
 vimcord-0.8.0 3
 vimg-0.2.0 3
 vimv-3.1.0 8
-virtiofsd-1.15.0 6
 visqol-0.3.1 3
 viu-1.5.1 3
 viu-1.6.1 26
@@ -14528,15 +13599,12 @@ vuio-0.0.22 2
 vx-0.4.1 vx-0.4.1-x86_64-pc-windows-msvc.tar.gz 1
 vyder_cli-0.3.4 2
 wait-service-0.3.2 65
-wait-timeout-0.2.1 10
 waker-cli-1.0.1 3
 wallflow-0.4.0 2
 wallrs-0.2.1 2
 wallust-3.5.0 10
-wallust-3.5.1 55
 wally-package-types-1.6.2 2
 wana_kana-4.0.0 10
-wana_kana-5.0.0 20
 wapm-cli-0.5.9 3
 warcraft-rs-0.6.1 3
 wargo-0.5.0 2
@@ -14577,10 +13645,7 @@ wasm-bindgen-cli-0.2.126 65
 wasm-bindgen-cli-0.2.127 36
 wasm-bindgen-cli-0.2.128 245
 wasm-bindgen-cli-0.2.129 114
-wasm-bindgen-cli-0.2.130 wasm-bindgen-cli-0.2.130-aarch64-apple-darwin.tar.gz 2
-wasm-bindgen-cli-0.2.130 wasm-bindgen-cli-0.2.130-x86_64-pc-windows-msvc.tar.gz 10
 wasm-bindgen-cli-0.2.95 11
-wasm-bindgen-webidl-0.2.75 14
 wasm-component-ld-0.5.17 10
 wasm-component-ld-0.5.18 10
 wasm-component-ld-0.5.19 28
@@ -14589,13 +13654,6 @@ wasm-component-ld-0.5.21 18
 wasm-component-ld-0.5.22 30
 wasm-component-ld-0.5.25 33
 wasm-component-ld-0.5.28 21
-wasm-component-ld-0.5.31 wasm-component-ld-0.5.31-aarch64-apple-darwin.tar.gz 2
-wasm-component-ld-0.5.31 wasm-component-ld-0.5.31-aarch64-unknown-linux-gnu.tar.gz 1
-wasm-component-ld-0.5.31 wasm-component-ld-0.5.31-armv7-unknown-linux-gnueabihf.tar.gz 1
-wasm-component-ld-0.5.31 wasm-component-ld-0.5.31-armv7-unknown-linux-musleabihf.tar.gz 1
-wasm-component-ld-0.5.31 wasm-component-ld-0.5.31-x86_64-apple-darwin.tar.gz 2
-wasm-component-ld-0.5.31 wasm-component-ld-0.5.31-x86_64-pc-windows-msvc.tar.gz 1
-wasm-component-ld-0.5.31 wasm-component-ld-0.5.31-x86_64-unknown-linux-musl.tar.gz 1
 wasm-harness-0.2.1 3
 wasm-nm-0.2.1 3
 wasm-opt-0.116.0 837
@@ -14603,7 +13661,6 @@ wasm-opt-0.116.1 wasm-opt-0.116.1-aarch64-pc-windows-msvc.tar.gz 1
 wasm-opt-0.116.1 wasm-opt-0.116.1-armv7-unknown-linux-gnueabihf.tar.gz 1
 wasm-opt-0.116.1 wasm-opt-0.116.1-armv7-unknown-linux-musleabihf.tar.gz 1
 wasm-opt-0.116.1 wasm-opt-0.116.1-x86_64-apple-darwin.tar.gz 30
-wasm-opt-0.133.0 wasm-opt-0.133.0-x86_64-apple-darwin.tar.gz 3
 wasm-pack-0.10.3 452
 wasm-pack-0.12.0 3
 wasm-pack-0.12.1 30
@@ -14629,8 +13686,6 @@ wasm-pack-0.15.0 wasm-pack-0.15.0-armv7-unknown-linux-musleabihf.tar.gz 1
 wasm-pack-0.15.0 wasm-pack-0.15.0-x86_64-apple-darwin.tar.gz 1
 wasm-pack-0.15.0 wasm-pack-0.15.0-x86_64-pc-windows-msvc.tar.gz 7
 wasm-pack-0.15.0 wasm-pack-0.15.0-x86_64-unknown-linux-musl.tar.gz 27
-wasm-pack-0.15.1 wasm-pack-0.15.1-x86_64-apple-darwin.tar.gz 1
-wasm-pack-0.15.1 wasm-pack-0.15.1-x86_64-unknown-linux-musl.tar.gz 23
 wasm-pack-0.2.0 2
 wasm-rquickjs-cli-0.2.4 3
 wasm-server-runner-1.0.0 26
@@ -14752,8 +13807,6 @@ watchexec-cli-2.7.0 21
 watchexec-cli-2.7.1 4
 watchexec-cli-2.7.2 7
 watchexec-cli-2.7.3 7
-watchexec-cli-2.8.0 watchexec-cli-2.8.0-aarch64-apple-darwin.tar.gz 1
-watchexec-cli-2.8.0 watchexec-cli-2.8.0-x86_64-apple-darwin.tar.gz 4
 watchman-1.3.0 19
 watermark-cli-1.1.6 4
 waterui-cli-0.1.3 15
@@ -14801,7 +13854,6 @@ webspec-index-0.8.0 webspec-index-0.8.0-x86_64-pc-windows-msvc.tar.gz 65
 webtorrent-rs-1.0.2 1
 weezl-0.1.11 9
 weezl-0.1.12 33
-weezl-0.2.1 20
 weggli-0.2.4 15
 wen-0.1.3 3
 wesl-cli-0.3.1 8
@@ -14820,7 +13872,6 @@ whalespotter-1.0.0 2
 whats-changed-0.3.0 3
 when-cli-0.4.0 8
 whichdoc-0.1.4 9
-whichlang-0.1.1 10
 whisker-cli-0.12.0 10
 whitaker-installer-0.2.1 145
 whitaker-installer-0.2.11 47
@@ -14881,7 +13932,6 @@ wit-bindgen-cli-0.61.1 1
 wit-bindgen-cli-0.62.0 2
 wit-bindgen-cli-0.63.0 18
 wit-deps-cli-0.6.0 4
-wit-schema-version-0.1.0 10
 wiza-0.2.4 2
 wkg-0.13.0 5
 wkg-0.15.0 32
@@ -14898,7 +13948,6 @@ wmi-0.18.0 6
 wmi-0.18.1 2
 wmi-0.18.2 4
 wmi-0.18.3 3
-wmi-0.18.4 3
 wmproxy-0.2.7 2
 wordsmith-cli-0.1.0 3
 work-break-0.7.0 6
@@ -15119,7 +14168,6 @@ xcp-0.24.9 xcp-0.24.9-aarch64-apple-darwin.tar.gz 55
 xcp-0.24.9 xcp-0.24.9-x86_64-apple-darwin.tar.gz 9
 xdotter-0.0.13 5
 xdotter-0.1.0 3
-xdrgen-0.4.4 10
 xdvdfs-cli-0.8.3 3
 xee-0.1.6 7
 xet-core-structures-1.5.2 2
@@ -15165,9 +14213,7 @@ xinput_visualiser-0.1.0 1
 xlaude-0.7.0 4
 xleak-0.1.0 10
 xls2txt-1.2.1 4
-xmas-elf-0.10.0 10
 xml-pretty-0.2.5 17
-xml-rpc-0.1.0 10
 xml2abx-0.1.2 2
 xmloxide-0.5.0 4
 xnano-0.2.1 4
@@ -15206,15 +14252,6 @@ xremap-0.15.6 3
 xremap-0.15.8 8
 xremap-0.15.9 7
 xsil-0.2.9 2
-xsv-0.13.0 xsv-0.13.0-aarch64-apple-darwin.tar.gz 9
-xsv-0.13.0 xsv-0.13.0-aarch64-pc-windows-msvc.tar.gz 2
-xsv-0.13.0 xsv-0.13.0-aarch64-unknown-linux-musl.tar.gz 4
-xsv-0.13.0 xsv-0.13.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-xsv-0.13.0 xsv-0.13.0-armv7-unknown-linux-musleabihf.tar.gz 1
-xsv-0.13.0 xsv-0.13.0-x86_64-apple-darwin.tar.gz 2
-xsv-0.13.0 xsv-0.13.0-x86_64-pc-windows-msvc.tar.gz 3
-xsv-0.13.0 xsv-0.13.0-x86_64-unknown-linux-gnu.tar.gz 22
-xsv-0.13.0 xsv-0.13.0-x86_64-unknown-linux-musl.tar.gz 8
 xsvg-cli-0.2.1 3
 xt-0.19.5 2
 xt-0.20.0 5
@@ -15225,15 +14262,6 @@ xtr-0.1.11 xtr-0.1.11-aarch64-unknown-linux-musl.tar.gz 2
 xuniq-0.1.2 3
 xuniq-0.1.4 3
 xurl-0.1.0 2
-xwin-0.10.0 xwin-0.10.0-aarch64-pc-windows-msvc.tar.gz 1
-xwin-0.10.0 xwin-0.10.0-aarch64-unknown-linux-gnu.tar.gz 1
-xwin-0.10.0 xwin-0.10.0-aarch64-unknown-linux-musl.tar.gz 1
-xwin-0.10.0 xwin-0.10.0-armv7-unknown-linux-gnueabihf.tar.gz 1
-xwin-0.10.0 xwin-0.10.0-armv7-unknown-linux-musleabihf.tar.gz 1
-xwin-0.10.0 xwin-0.10.0-x86_64-apple-darwin.tar.gz 7
-xwin-0.10.0 xwin-0.10.0-x86_64-pc-windows-msvc.tar.gz 6
-xwin-0.10.0 xwin-0.10.0-x86_64-unknown-linux-gnu.tar.gz 12
-xwin-0.10.0 xwin-0.10.0-x86_64-unknown-linux-musl.tar.gz 4
 xwin-0.7.0 478
 xwin-0.8.0 432
 xwin-0.9.0 24
@@ -15247,7 +14275,6 @@ yadr-0.5.0 3
 yah-0.7.0 3
 yambar-hyprland-wses-0.1.0 4
 yambler-0.2.1 2
-yaml-include-0.8.1 13
 yaml-rust2-0.10.4 9
 yaml2json-0.1.3 3
 yamusic-0.0.1 4
@@ -15341,8 +14368,6 @@ zellij-0.44.3 55
 zellij-0.45.0 55
 zellij-0.45.1 63
 zellij-0.46.0 5
-zellij-0.46.1 zellij-0.46.1-aarch64-unknown-linux-musl.tar.gz 2
-zellij-0.46.1 zellij-0.46.1-armv7-unknown-linux-musleabihf.tar.gz 1
 zendriver-mcp-0.16.43 4
 zenith-0.0.2 zenith-0.0.2-aarch64-apple-darwin.tar.gz 14
 zenith-0.0.2 zenith-0.0.2-aarch64-unknown-linux-gnu.tar.gz 9
@@ -15366,7 +14391,6 @@ zenzop-0.4.2 1
 zepter-1.85.0 25
 zepter-1.88.0 22
 zepter-1.88.1 30
-zepter-1.88.2 67
 zero-claw-0.1.2 2
 zeroback-0.3.0 4
 zeroclaw-0.1.7 8
@@ -15420,7 +14444,6 @@ zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-x86_64-unknown-linux-gnu.t
 zkevm_opcode_defs-0.153.10 zkevm_opcode_defs-0.153.10-x86_64-unknown-linux-musl.tar.gz 1
 zkevm_opcode_defs-0.153.11 38
 zkevm_opcode_defs-0.153.12 19
-zkevm_opcode_defs-0.153.13 14
 zkevm_opcode_defs-0.153.2 4
 zkevm_opcode_defs-0.153.3 6
 zkevm_opcode_defs-0.153.4 30
@@ -15436,7 +14459,6 @@ zngur-cli-0.9.0 3
 zoa-0.1.0 2
 zonetimeline-tui-0.4.1 3
 zopfli-0.8.3 26
-zopfli-0.8.4 16
 zoxide-0.10.0 zoxide-0.10.0-aarch64-apple-darwin.tar.gz 45
 zoxide-0.10.0 zoxide-0.10.0-aarch64-pc-windows-msvc.tar.gz 1
 zoxide-0.10.0 zoxide-0.10.0-aarch64-unknown-linux-gnu.tar.gz 4
@@ -15455,9 +14477,4 @@ zshrs-0.11.5 1
 zshrs-0.13.45 3
 zshrs-0.13.55 4
 zspell-cli-0.5.5 6
-zuse-0.5.0 zuse-0.5.0-aarch64-apple-darwin.tar.gz 1
-zuse-0.5.0 zuse-0.5.0-aarch64-pc-windows-msvc.tar.gz 1
-zuse-0.5.0 zuse-0.5.0-x86_64-apple-darwin.tar.gz 1
-zuse-0.5.0 zuse-0.5.0-x86_64-pc-windows-msvc.tar.gz 1
-zuse-0.5.0 zuse-0.5.0-x86_64-unknown-linux-musl.tar.gz 2
 zxcvbn-cli-2.0.3 6
