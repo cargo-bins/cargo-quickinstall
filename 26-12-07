@@ -4,3 +4,4 @@ tree-sitter-cli
 xargo
 sea-streamer-stdio
 spl-token-cli
+process_viewer
