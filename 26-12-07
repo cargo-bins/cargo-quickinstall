@@ -11,3 +11,4 @@ gpgme
 gpgme
 tendermint-abci
 dicom-pixeldata
+alsa-sys
