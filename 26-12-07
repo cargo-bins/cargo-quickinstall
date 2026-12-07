@@ -12,3 +12,4 @@ anpa
 foundationdb-gen
 sha1collisiondetection
 borsh
+clap-stdin
