@@ -4,3 +4,4 @@ safe_network
 pwasm-utils
 human_bytes
 sea-streamer-stdio
+diesel_cli
