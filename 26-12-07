@@ -11,3 +11,4 @@ dbus-codegen
 libbpf-cargo
 sqlx-cli
 unic-langid-impl
+sqlx-cli
