@@ -291,6 +291,8 @@ def prune(listing):
     for rel in releases:
         by_tag.setdefault(rel["tag_name"], []).append(rel)
     deleted = 0
+    # Lines can name the same asset twice, through both releases of a tag.
+    done_ids = set()
     finished = True
     for line in read_list(listing):
         tag = line[0]
@@ -315,20 +317,27 @@ def prune(listing):
             print(f"deleted {tag}")
         else:
             name = line[1]
-            found = [a for rel in rels for a in rel["assets"] if a["name"] == name]
+            found = [
+                a for rel in rels for a in rel["assets"]
+                if a["name"] == name and a["id"] not in done_ids
+            ]
             if not found:
                 continue
             if any(used_since([a], line[2]) for a in found):
                 print(f"keep {name}: used since")
                 continue
             # With two releases for the tag, the signature may be in the other.
-            sigs = [a for rel in rels for a in rel["assets"] if a["name"] == name + ".sig"]
+            sigs = [
+                a for rel in rels for a in rel["assets"]
+                if a["name"] == name + ".sig" and a["id"] not in done_ids
+            ]
             if budget < len(found) + len(sigs) and not DRY_RUN:
                 finished = False
                 break
             # Signature first, see swap().
             for a in sigs + found:
                 delete(a["id"])
+                done_ids.add(a["id"])
             budget -= len(found) + len(sigs)
             deleted += 1
             print(f"deleted {name}")
