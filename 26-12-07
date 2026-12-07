@@ -8,3 +8,4 @@ gpgme
 gpgme
 bpf-linker
 dbus-codegen
+libbpf-cargo
