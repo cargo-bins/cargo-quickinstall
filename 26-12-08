@@ -8,3 +8,4 @@ tendermint-abci
 rmesg
 holochain_cli
 cargo
+orc-rust
