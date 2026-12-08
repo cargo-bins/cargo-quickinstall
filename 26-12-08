@@ -7,3 +7,4 @@ deno
 probe-rs-cli
 probe-rs-cli
 cef
+temporalio-sdk-core
