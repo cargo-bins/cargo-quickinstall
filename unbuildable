@@ -26,3 +26,4 @@ dotenv 0.15.0
 xargo 0.3.26
 bpf-linker 0.13.0
 foundationdb-gen 0.11.0
+cargo 0.101.0

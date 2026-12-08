@@ -7,3 +7,4 @@ qbsdiff
 tendermint-abci
 rmesg
 holochain_cli
+cargo
