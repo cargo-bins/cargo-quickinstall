@@ -8,3 +8,4 @@ deep_filter
 nkeys
 running-process
 cargo-risczero
+temporalio-sdk-core
