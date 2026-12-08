@@ -5,3 +5,4 @@ xargo 0.3.26
 nums 1.0.0
 fasttext 0.8.1
 wmi 0.18.4
+cargo 0.101.0
