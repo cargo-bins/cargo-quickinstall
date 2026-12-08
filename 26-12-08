@@ -4,3 +4,4 @@ holochain_cli
 text-diff
 mitts
 anpa
+sqlx-cli
