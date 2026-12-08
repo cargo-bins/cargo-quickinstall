@@ -6,3 +6,4 @@ qsv 16.1.0
 wmi 0.18.4
 xargo 0.3.26
 ra_ap_rust-analyzer 0.0.370
+cargo 0.101.0
