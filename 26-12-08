@@ -16,3 +16,4 @@ rmesg
 cargo-risczero
 nums
 miden-core-lib
+crc-fast
