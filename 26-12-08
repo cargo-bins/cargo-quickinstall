@@ -10,3 +10,4 @@ holochain_cli
 cargo
 orc-rust
 cosmwasm-check
+remove_dir_all
