@@ -12,3 +12,4 @@ orc-rust
 cosmwasm-check
 remove_dir_all
 deep_filter
+rmesg
