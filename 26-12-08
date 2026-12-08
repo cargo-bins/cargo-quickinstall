@@ -14,3 +14,4 @@ remove_dir_all
 deep_filter
 rmesg
 cargo-risczero
+nums
