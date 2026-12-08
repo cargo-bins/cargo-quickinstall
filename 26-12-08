@@ -10,3 +10,4 @@ running-process
 cargo-risczero
 temporalio-sdk-core
 librespot
+cargo-mutants
