@@ -10,3 +10,4 @@ solana-cli
 nextest-filtering
 zuse
 dicom-pixeldata
+nextest-runner
