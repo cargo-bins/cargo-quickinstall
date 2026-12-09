@@ -18,3 +18,4 @@ rls-rustc
 lingua
 liteparse
 datafusion
+io-pim-discovery
