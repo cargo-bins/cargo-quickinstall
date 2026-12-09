@@ -8,3 +8,4 @@ nextest-filtering
 fasttext
 tor-geoip
 fermium
+unic-langid-impl
