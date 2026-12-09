@@ -14,3 +14,4 @@ ra_ap_rust-analyzer
 circom-witnesscalc
 lance
 tokio-process
+fermium
