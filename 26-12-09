@@ -10,3 +10,4 @@ datafusion-cli
 az-snp-vtpm
 clap-stdin
 az-tdx-vtpm
+commonware-conformance-macros
