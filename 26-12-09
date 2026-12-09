@@ -16,3 +16,4 @@ lance
 tokio-process
 fermium
 maliput-sdk
+http-server
