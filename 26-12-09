@@ -30,3 +30,4 @@ rls-rustc
 rmesg
 cargo
 crypto-cli-tools
+rdst
