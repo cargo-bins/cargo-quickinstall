@@ -23,3 +23,4 @@ az-snp-vtpm
 http-server
 sn_node
 qbsdiff
+clap-stdin
