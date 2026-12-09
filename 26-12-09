@@ -13,3 +13,4 @@ commonware-conformance-macros
 cef
 cargo
 rdst
+datafusion
