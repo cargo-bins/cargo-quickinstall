@@ -13,3 +13,4 @@ unic-langid-impl
 nextest-runner
 wol-rs
 spider_worker
+sha1collisiondetection
