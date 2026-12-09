@@ -8,3 +8,4 @@ agave-xdp-ebpf
 cargo-risczero
 bp-core
 sn_faucet
+solana-cli
