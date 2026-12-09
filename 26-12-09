@@ -9,3 +9,4 @@ clap-stdin
 keepass
 xargo
 rls-rustc
+crypto-cli-tools
