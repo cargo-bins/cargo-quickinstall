@@ -15,3 +15,4 @@ circom-witnesscalc
 lance
 tokio-process
 fermium
+maliput-sdk
