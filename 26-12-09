@@ -4,3 +4,4 @@ crc-fast
 xargo
 remove_dir_all
 sn_node
+agave-xdp-ebpf
