@@ -11,3 +11,4 @@ sn_faucet
 solana-cli
 text-diff
 ra_ap_rust-analyzer
+circom-witnesscalc
