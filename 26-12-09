@@ -4,3 +4,4 @@ pyo3_bindgen_cli
 rdst
 liteparse
 fasttext
+tor-geoip
