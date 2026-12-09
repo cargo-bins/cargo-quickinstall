@@ -12,3 +12,4 @@ apollo-router
 unic-langid-impl
 nextest-runner
 wol-rs
+spider_worker
