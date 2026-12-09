@@ -7,3 +7,4 @@ sn_node
 agave-xdp-ebpf
 cargo-risczero
 bp-core
+sn_faucet
