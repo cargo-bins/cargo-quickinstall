@@ -21,3 +21,4 @@ fasttext 0.8.1
 container-device-interface 1.1.1
 bpf-linker 0.13.0
 foundationdb-gen 0.11.0
+xargo 0.3.26
