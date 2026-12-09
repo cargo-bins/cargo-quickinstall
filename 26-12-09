@@ -4,3 +4,4 @@ soroban-cli
 cargo-risczero
 rdst
 nextest-filtering
+fasttext
