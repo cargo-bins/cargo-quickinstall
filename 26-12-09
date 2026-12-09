@@ -20,3 +20,4 @@ lemmy_utils
 cosmwasm-check
 quick-junit
 cargo
+crc-fast
