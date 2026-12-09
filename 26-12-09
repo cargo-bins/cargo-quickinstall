@@ -8,3 +8,4 @@ lance
 dicom-pixeldata
 datafusion-cli
 az-snp-vtpm
+clap-stdin
