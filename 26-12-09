@@ -3,3 +3,4 @@ pgmq
 remove_dir_all
 az-tdx-vtpm
 zip-extensions
+soroban-cli
