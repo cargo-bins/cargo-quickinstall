@@ -11,3 +11,4 @@ agave-xdp-ebpf
 codewhale-cli
 commonware-conformance-macros
 cef
+cargo
