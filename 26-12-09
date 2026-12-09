@@ -11,3 +11,4 @@ az-snp-vtpm
 clap-stdin
 az-tdx-vtpm
 commonware-conformance-macros
+unleash-api-client
