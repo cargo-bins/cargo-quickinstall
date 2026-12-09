@@ -32,3 +32,4 @@ cargo
 crypto-cli-tools
 rdst
 sn_cli
+httpbis
