@@ -3,3 +3,4 @@ az-tdx-vtpm
 soroban-cli
 cargo-risczero
 rdst
+nextest-filtering
