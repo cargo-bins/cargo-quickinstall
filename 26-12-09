@@ -33,3 +33,4 @@ crypto-cli-tools
 rdst
 sn_cli
 httpbis
+remove_dir_all
