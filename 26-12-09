@@ -14,3 +14,4 @@ nextest-runner
 wol-rs
 spider_worker
 sha1collisiondetection
+qbsdiff
