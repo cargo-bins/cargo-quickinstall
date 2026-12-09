@@ -10,3 +10,4 @@ keepass
 xargo
 rls-rustc
 crypto-cli-tools
+crc-fast
