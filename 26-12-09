@@ -27,3 +27,4 @@ clap-stdin
 unleash-api-client
 quick-junit
 rls-rustc
+rmesg
