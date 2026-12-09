@@ -3,3 +3,4 @@ readcon-core
 remove_dir_all
 rdst
 zip-extensions
+cargo-risczero
