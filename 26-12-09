@@ -16,3 +16,4 @@ agave-xdp-ebpf
 sigstat-grpc
 wol-rs
 rga
+sha1collisiondetection
