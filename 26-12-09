@@ -15,3 +15,4 @@ wol-rs
 solana-validator
 commonware-conformance-macros
 tmtc-c2a
+sea-streamer-socket
