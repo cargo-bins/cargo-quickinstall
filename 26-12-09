@@ -8,3 +8,4 @@ lingua
 clap-stdin
 keepass
 xargo
+rls-rustc

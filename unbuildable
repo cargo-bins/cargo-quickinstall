@@ -7,3 +7,4 @@ qsv 16.1.0
 nums 1.0.0
 fasttext 0.8.1
 xargo 0.3.26
+rls-rustc 0.5.0
