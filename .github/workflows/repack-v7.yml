@@ -1,15 +1,18 @@
 name: Repack V7 tarballs
 
-# Packages built before #745 are V7 tarballs. This first deletes the releases
-# and tarballs in .github/repack-v7/prune.txt, which nobody downloads, then
-# rewrites the rest as ustar with the same members, re-signs them and swaps
-# them in, most downloaded first, see .github/scripts/repack-v7.py. It does a
-# batch an hour, as the GITHUB_TOKEN rate limit, shared with the builds,
-# allows.
+# Packages built before #745 are V7 tarballs, which only cargo-binstall's own
+# V7 decoder reads. Each run first deletes a batch of the releases and
+# tarballs in .github/repack-v7/prune.txt, which nobody downloads. Once they
+# are gone, it rewrites a batch of the rest as ustar with the same members,
+# most downloaded first, re-signs them and swaps them in, see
+# .github/scripts/repack-v7.py. Batches stay within the GITHUB_TOKEN rate
+# limits the builds share.
 #
 # The schedule only runs while the repository variable REPACK_V7 is `on`, so
-# dispatch a dry run first and read its log. Once a run finds no V7 tarball
-# left, delete this workflow and .github/repack-v7.
+# dispatch a dry run first and read its log. If Replace fails halfway, a
+# release can be left with NAME.repack and NAME.sig.repack, which later runs
+# report and skip: rename them over NAME and NAME.sig by hand. Once a run finds
+# no V7 tarball left, delete this workflow and .github/repack-v7.
 
 on:
   schedule:
@@ -49,14 +52,7 @@ jobs:
           sparse-checkout: |
             .github/scripts/repack-v7.py
             .github/repack-v7/prune.txt
-            minisign.pub
           sparse-checkout-cone-mode: false
-
-      # To check the pairs of a swap that stopped halfway.
-      - name: Install minisign
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends minisign
 
       - name: Delete
         id: prune
@@ -82,30 +78,24 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .github/scripts/repack-v7.py
-            .github/scripts/check-tarball.py
-            .github/repack-v7/prune.txt
             minisign.pub
           sparse-checkout-cone-mode: false
 
+      # To verify the old signatures.
       - name: Install minisign
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends minisign
 
-      - name: Pick tarballs
-        id: pick
+      - name: Repack
+        id: repack
         env:
           GH_TOKEN: ${{ github.token }}
           LIMIT: ${{ inputs.limit || '50' }}
-        run: python3 -I .github/scripts/repack-v7.py pick "$LIMIT" .github/repack-v7/prune.txt "$RUNNER_TEMP/picked.json"
-
-      - name: Repack
-        id: repack
-        if: steps.pick.outputs.count != '0'
-        run: python3 -I .github/scripts/repack-v7.py repack "$RUNNER_TEMP/picked.json" "$RUNNER_TEMP/repacked"
+        run: python3 -I .github/scripts/repack-v7.py repack "$LIMIT" "$RUNNER_TEMP/repacked"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.repack.outputs.count != '' && steps.repack.outputs.count != '0'
+        if: steps.repack.outputs.count != '0'
         with:
           name: repacked
           path: ${{ runner.temp }}/repacked
@@ -118,7 +108,7 @@ jobs:
   sign:
     name: Sign
     needs: repack
-    if: needs.repack.outputs.count != '' && needs.repack.outputs.count != '0'
+    if: needs.repack.outputs.count != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: signing
@@ -176,9 +166,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: |
-            .github/scripts/repack-v7.py
-            minisign.pub
+          sparse-checkout: .github/scripts/repack-v7.py
           sparse-checkout-cone-mode: false
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -190,11 +178,6 @@ jobs:
         with:
           name: signatures
           path: ${{ runner.temp }}/repacked
-
-      - name: Install minisign
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends minisign
 
       - name: Replace
         env:
