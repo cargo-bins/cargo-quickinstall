@@ -8,3 +8,4 @@ pwasm-utils
 mdbook-katex
 wol-rs
 holochain_cli
+uniffi
