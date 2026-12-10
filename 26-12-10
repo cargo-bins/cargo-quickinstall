@@ -4,3 +4,4 @@ soroban-cli
 iroh-gossip
 spl-token-cli
 z-base-32
+pwasm-utils
