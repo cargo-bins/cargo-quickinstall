@@ -11,3 +11,4 @@ cargo 0.101.0
 cargo-cache 0.8.1
 fasttext 0.8.1
 ra_ap_rust-analyzer 0.0.370
+nextest 0.1.1
