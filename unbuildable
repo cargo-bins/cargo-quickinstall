@@ -30,3 +30,4 @@ cargo 0.101.0
 nums 1.0.0
 ra_ap_rust-analyzer 0.0.370
 nu_plugin_port_extension 0.102.1
+nextest 0.1.1
