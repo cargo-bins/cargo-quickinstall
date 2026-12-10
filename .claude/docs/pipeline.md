@@ -11,10 +11,11 @@ Runs on main, one at a time (shared concurrency group). Jobs:
    parquet artifact.
 3. `build-popular-package` runs `make trigger-all`, i.e.
    `cronjob_scripts/trigger_package_build.py`. Per target in
-   `supported-targets` (via `TARGET_ARCH_TO_BUILD_OS`) it builds queues: `failed` (stats-server reports of
-   `built-from-source`/`not-found`), `requested` (requested in the last day),
-   `popular`. It walks the shuffled queues, skips versions already released,
-   excluded or `unbuildable`, and dispatches up to `MAX_TRIGGERS` builds.
+   `TARGET_ARCH_TO_BUILD_OS` (kept equal to `supported-targets`) it builds
+   queues: `failed` (stats-server reports of `built-from-source`/`not-found`),
+   `requested` (requested in the last day), `popular`. It walks the shuffled
+   queues, skips versions already released, excluded or `unbuildable`, and
+   dispatches up to `MAX_TRIGGERS` builds.
 
 ## The chain
 

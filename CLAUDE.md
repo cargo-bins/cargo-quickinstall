@@ -35,9 +35,10 @@ branches, signing): [.claude/docs/pipeline.md](.claude/docs/pipeline.md).
 ## Rules
 
 - Simplicity wins: small diffs, as few places as possible, no speculative knobs.
-- No new hardcoded target lists (only `supported-targets` and `architectures.py`), no per-crate or
-  per-target memory. Skipping a crate must be reason-based (e.g. the
-  `unbuildable` list), never count-based across targets.
+- No new hardcoded target lists (beyond `supported-targets`, `architectures.py`
+  and the `selfbuild.yml` matrix), no per-crate or per-target memory. Skipping
+  a crate must be reason-based (e.g. the `unbuildable` list), never count-based
+  across targets.
 - Build jobs run untrusted crate code: never give them secrets or a writable
   token, keep the network off during the build phase, and don't trust their
   outputs in later jobs (signing re-checks the tarball).
