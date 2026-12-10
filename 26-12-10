@@ -11,3 +11,4 @@ lemmy_utils
 nextest
 east-asian-width
 wl-screenrec
+cargo-script
