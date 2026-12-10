@@ -14,6 +14,7 @@ plus the minisign binary for `repack`.
 
 import gzip
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -72,8 +73,8 @@ def api(method, url, data=None, content_type="application/json"):
                 return None
             if e.code < 500 or method == "POST" or attempt == 2:
                 raise
-        except OSError:
-            # A dropped connection or a timeout.
+        except (OSError, http.client.HTTPException):
+            # A dropped connection, a timeout or a body cut off.
             if method == "POST" or attempt == 2:
                 raise
         time.sleep(30)
