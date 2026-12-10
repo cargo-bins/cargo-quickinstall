@@ -16,3 +16,4 @@ holochain_cli_sandbox
 crypto-cli-tools
 nextest
 forc
+clippy
