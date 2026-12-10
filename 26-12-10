@@ -21,3 +21,4 @@ wl-screenrec
 cargo-script
 solana-stake-accounts
 apollo-router
+nextest-runner
