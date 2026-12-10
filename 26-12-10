@@ -5,3 +5,4 @@ sha1collisiondetection
 nextest-filtering
 cargo-risczero
 uniffi
+gpg-tui
