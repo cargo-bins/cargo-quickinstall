@@ -117,7 +117,8 @@ def prune(listing):
             for rel in rels:
                 # Keeps a release rebuilt since, and the tag, which a rebuild
                 # of the version reuses.
-                if all(a["created_at"] < CUTOFF for a in rel["assets"]):
+                # An empty one may be a rebuild that has not uploaded yet.
+                if rel["assets"] and all(a["created_at"] < CUTOFF for a in rel["assets"]):
                     deletes[f"releases/{rel['id']}"] = tag
     batch = list(deletes.items())[: budget(1)]
     print(f"{len(deletes)} releases and tarballs to delete, deleting {len(batch)}")
@@ -178,17 +179,16 @@ def repack(limit, out_dir):
     for rel in releases()[0]:
         assets = {a["name"]: a for a in rel["assets"]}
         for name, a in assets.items():
-            if not name.endswith(".tar.gz") or a["created_at"] >= CUTOFF:
-                continue
-            if name + TEMP in assets:
+            if name.endswith(TEMP):
                 print(f"::error::{name}: a swap stopped halfway, see repack-v7.yml")
-            elif name + ".sig" not in assets:
-                print(f"::warning::{name} is not signed, add it to prune.txt")
-            else:
-                tars.append((a, assets[name + ".sig"], rel["id"]))
+            elif name.endswith(".tar.gz") and a["created_at"] < CUTOFF and name + TEMP not in assets:
+                if name + ".sig" not in assets:
+                    print(f"::warning::{name} is not signed, add it to prune.txt")
+                else:
+                    tars.append((a, assets[name + ".sig"], rel["id"]))
     tars.sort(key=lambda t: -t[0]["download_count"])
-    # Replace makes 6 writes and a read per tarball.
-    limit = min(limit, budget(7))
+    # Replace makes 6 writes per tarball.
+    limit = min(limit, budget(6))
     print(f"{len(tars)} V7 tarballs left, repacking {limit}")
     os.makedirs(out_dir, exist_ok=True)
     done = []
@@ -207,7 +207,7 @@ def repack(limit, out_dir):
             continue
         with open(os.path.join(out_dir, name), "wb") as f:
             f.write(new)
-        done.append({"release_id": release_id, "name": name})
+        done.append({"release_id": release_id, "name": name, "old": [sig["id"], a["id"]]})
         print(f"repacked {name}")
     with open(os.path.join(out_dir, "list.json"), "w") as f:
         json.dump(done, f)
@@ -234,15 +234,16 @@ def replace(out_dir):
         name, release_id = a["name"], a["release_id"]
         path = os.path.join(out_dir, name)
         if not os.path.exists(path + ".sig"):
-            print(f"::warning::skip {name}: check-tarball.py refused it")
+            print(f"::warning::skip {name}: check-tarball.py refused it, add it to prune.txt")
             continue
         new = upload(release_id, path, name + TEMP)
         new_sig = upload(release_id, path + ".sig", name + ".sig" + TEMP)
         if DRY_RUN:
             continue
-        old = {x["name"]: x["id"] for x in api("GET", f"releases/{release_id}")["assets"]}
-        api("DELETE", f"releases/assets/{old[name + '.sig']}")
-        api("DELETE", f"releases/assets/{old[name]}")
+        # Signature first. If the pair went away meanwhile, this 404s and
+        # stops before the tarball.
+        for old in a["old"]:
+            api("DELETE", f"releases/assets/{old}")
         for asset, to in ((new, name), (new_sig, name + ".sig")):
             api("PATCH", f"releases/assets/{asset['id']}", json.dumps({"name": to}).encode())
         print(f"replaced {name}")
