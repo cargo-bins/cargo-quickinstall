@@ -6,3 +6,4 @@ spl-token-cli
 z-base-32
 pwasm-utils
 gix-testtools
+crypto-cli-tools
