@@ -4,3 +4,4 @@ leaf-reader
 iroh-gossip
 datavzrd
 syd
+gix-testtools
