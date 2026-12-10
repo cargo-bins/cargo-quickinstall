@@ -72,6 +72,10 @@ def api(method, url, data=None, content_type="application/json"):
                 return None
             if e.code < 500 or method == "POST" or attempt == 2:
                 raise
+        except OSError:
+            # A dropped connection or a timeout.
+            if method == "POST" or attempt == 2:
+                raise
         time.sleep(30)
 
 
