@@ -14,3 +14,4 @@ wl-screenrec
 cargo-script
 wl-screenrec
 datavzrd
+nextest-runner
