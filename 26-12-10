@@ -6,3 +6,4 @@ nextest-filtering
 cargo-risczero
 uniffi
 gpg-tui
+proof-of-sql
