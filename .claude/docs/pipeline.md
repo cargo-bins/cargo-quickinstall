@@ -11,7 +11,7 @@ Runs on main, one at a time (shared concurrency group). Jobs:
    parquet artifact.
 3. `build-popular-package` runs `make trigger-all`, i.e.
    `cronjob_scripts/trigger_package_build.py`. Per target in
-   `supported-targets` it builds queues: `failed` (stats-server reports of
+   `supported-targets` (via `TARGET_ARCH_TO_BUILD_OS`) it builds queues: `failed` (stats-server reports of
    `built-from-source`/`not-found`), `requested` (requested in the last day),
    `popular`. It walks the shuffled queues, skips versions already released,
    excluded or `unbuildable`, and dispatches up to `MAX_TRIGGERS` builds.
@@ -31,7 +31,7 @@ Dispatched on the `builds` branch, which only holds a wrapper
 (`.github/builds-branch/build-package.yml`) that calls the real workflow on
 main. This keeps the Actions caches crate code can write scoped to `builds`.
 When the workflow's inputs change, the wrapper on `builds` must be updated by
-hand (instructions in that file; the lint job warns when it drifts).
+hand (instructions in that file; `test.yml`'s Linter job warns on PRs and fails on main when it drifts).
 
 Jobs:
 

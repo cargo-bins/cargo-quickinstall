@@ -13,8 +13,8 @@ Review (and write) changes for, in order:
 4. Maintainability and readability: comments explain why; nothing that needs
    updating by hand later (target lists, per-crate special cases).
 5. Consistency with the surrounding workflows and scripts.
-6. Cost: GitHub API requests (shared 1000/hour `GITHUB_TOKEN` limit), runner
-   minutes (shared across the org), build throughput. Measure from run
+6. Cost: GitHub API requests (shared 1000/hour `GITHUB_TOKEN` limit), runners
+   (concurrent jobs shared across the org, macOS especially), build throughput. Measure from run
    history when a claim matters.
 
 ## Tone
@@ -29,7 +29,7 @@ Short and in the maintainer's own style:
 
 ## On GitHub
 
-- Post a review as one review with inline comments, not many single comments.
+- Post a review as one `COMMENT` review with inline comments, not many single comments.
 - On PRs you opened, reply to review comments directly on GitHub.
 - Reviews of other people's PRs: show the draft to the maintainer before
   posting. Approving is the maintainer's call.
