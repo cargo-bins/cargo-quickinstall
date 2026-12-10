@@ -9,3 +9,4 @@ cosmwasm-check
 syd
 mdbook-katex
 sha1collisiondetection
+liteparse
