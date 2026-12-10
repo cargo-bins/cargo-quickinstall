@@ -7,3 +7,4 @@ qos_core
 pwasm-utils
 mdbook-katex
 wol-rs
+holochain_cli
