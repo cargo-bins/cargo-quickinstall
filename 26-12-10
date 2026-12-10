@@ -6,3 +6,4 @@ hf-xet
 qos_core
 pwasm-utils
 mdbook-katex
+wol-rs
