@@ -5,3 +5,4 @@ ducc-sys
 sp1-prover
 cargo-afl
 perfcnt
+tree-sitter-cli
