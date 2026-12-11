@@ -1,46 +1,183 @@
 # cargo-quickinstall security
 
-#### Security and Trust
+This is how `cargo-quickinstall` builds the packages it publishes, what you
+have to trust when you install one, and what a malicious crate can and cannot
+do to the build. It started out as the "Security and Trust" part of
+[a blog post](https://alsuren.github.io/2022/07/10/cargo-quickinstall.html)
+about how the project came to be.
 
-It's worth digging into the `cargo-quickinstall` trust model at this point. 
+## Reporting a vulnerability
 
-The trust model is currently:
+Please report security problems privately, through
+[GitHub's private vulnerability reporting](https://github.com/cargo-bins/cargo-quickinstall/security/advisories/new),
+rather than in a public issue. If you think a published package was tampered
+with, say which release and target.
+
+## Trust model
+
+The trust model is:
 
 1. You trust the author of the crate that you asked for, and its dependencies.
-2. You trust me to be acting in good faith, and to have configured GitHub actions and GitHub releases correctly, and my sandboxing to be adequate.
-3. You trust GitHub not to replace everyone's released binaries with cryptomalware.
+2. You trust the cargo-quickinstall maintainers to be acting in good faith,
+   and to have configured GitHub Actions and GitHub Releases correctly, and
+   our sandboxing to be adequate.
+3. You trust GitHub not to replace everyone's released binaries with
+   cryptomalware, and crates.io to serve the crates that their authors
+   published.
 
-This means that (assuming that you trust `cargo-quickinstall`, and that our sandboxing is solid) by running `cargo quickinstall $CRATE`, you're not forced to trust anyone that you're not already trusting by running `cargo install $CRATE`.
+This means that (assuming that you trust `cargo-quickinstall`, and that our
+sandboxing is solid) by running `cargo quickinstall $CRATE`, you're not forced
+to trust anyone that you're not already trusting by running
+`cargo install $CRATE`.
 
-`cargo-quickinstall` does not trust the author of **any** package on crates.io. As soon as we have run the crate's `build.rs` or any proc macros, we must treat the build box as compromised. There is some gymnastics involved in achieving this, so bear with me.
+`cargo-quickinstall` does not trust the author of **any** package on
+crates.io. As soon as we have run the crate's `build.rs` or any proc macros,
+we must treat the build box as compromised. There is some gymnastics involved
+in achieving this, so bear with me.
 
-#### GitHub Actions Gymnastics
+```mermaid
+flowchart LR
+    author["Crate author"] -->|publishes| cratesio["crates.io"]
+    cratesio -->|source| build["Build job<br/>(untrusted from here on)"]
+    build -->|tarball| sign["Sign job<br/>(holds the signing key)"]
+    sign -->|tarball + .sig| releases["GitHub Releases"]
+    releases --> binstall["cargo-binstall<br/>(checks the signature)"]
+    releases --> client["cargo-quickinstall client<br/>(curl | tar, no check)"]
+```
 
-The [cronjob](https://github.com/alsuren/cargo-quickinstall/blob/main/.github/workflows/cronjob.yml) works out which crate needs to be built next for each target architecture, and which runner OS we need to build it on.
+## GitHub Actions gymnastics
 
-The workflow that does the building is given `$CRATE` `$VERSION` `$BUILD_OS` and `$TARGET_ARCH`. We currently supply these variables by running `sed` over a [template](https://github.com/alsuren/cargo-quickinstall/blob/main/.github/workflows/build-package.yml.template), and committing the result to git. If I was writing it again today from scratch, I might revisit this decision, but this works well enough for now.
+The [cronjob](.github/workflows/cronjob.yml) works out which crates need to be
+built next for each target, and which runner OS each one needs to be built
+on. It starts the build workflow,
+[`build-package.yml`](.github/workflows/build-package.yml), once for each of
+them, with `$CRATE`, `$VERSION`, `$TARGET_ARCH` and `$BUILD_OS` as inputs.
+[.github/workflows/README.md](.github/workflows/README.md) describes how the
+cronjob and the builds keep each other going.
 
-We spin up a runner with `$BUILD_OS` and [`permissions: {}`](https://github.com/alsuren/cargo-quickinstall/pull/86) on it, and do the build. This essentially runs `cargo install $crate` and then tars up the resulting binaries and uses `actions/upload-artifact` to upload it with a known filename, so that it is available for other jobs in the same build pipeline. 
+Every build runs as one workflow run with several jobs, and only the build
+job runs crate code. Each of the other jobs gets only the permissions it
+needs, and none of them trusts what the build job made any more than it has
+to:
 
-**Security notice:** I'm assuming that all runners are able to use `actions/upload-artifact` without any extra creds. ~I've not really dug into it that much.~ If it turns out that the runner is being given some kind of god token, and that token is available to `$CRATE`'s untrusted `build.rs` for doing anything other than uploading build artifacts then we're in big trouble. If you believe this to be the case, please email me so that I can stop building new packages and do a proper audit/redesign.
+```mermaid
+sequenceDiagram
+    participant Cron as Cronjob (main)
+    participant Build as Build job<br/>permissions: {}
+    participant Sign as Sign job<br/>signing key
+    participant Upload as Upload job<br/>contents: write
+    participant Fail as Failure job<br/>contents: write
+    participant Next as next-build job<br/>actions: write
 
+    Cron->>Build: dispatch build-package.yml on the builds branch
+    Note over Build: fetch phase: download the crate and its<br/>dependencies, run no crate code
+    Note over Build: build phase: cargo install in a sandbox<br/>without network
+    Build->>Sign: tarball, as a run artifact
+    Note over Sign: check-tarball.py from main,<br/>then minisign
+    Sign->>Upload: signature, as a run artifact
+    Upload->>Upload: tag + GitHub release,<br/>upload tarball and .sig
+    Build--)Fail: on failure
+    Fail->>Fail: record it on the trigger/<target> branch
+    Next->>Cron: start the next batch
+```
 
-Once the builder is finished, we throw it in the bin, and spin up a new `ubuntu-20.04` runner. This downloads the tarball from `actions/upload-artifact`[^2] and uploads it to GitHub Releases (previously bintray).
+### The build job
 
-[^2]:
-    previously bintray
+The build job gets [`permissions: {}`](https://github.com/cargo-bins/cargo-quickinstall/pull/86),
+so its `GITHUB_TOKEN` can't do anything, and it checks out the repository
+without keeping any credentials. It runs [build-version.sh](build-version.sh),
+which essentially runs `cargo install $CRATE` and tars up the resulting
+binaries, and then uses `actions/upload-artifact` to upload the tarball with a
+known filename, so that it is available to the other jobs in the same run.
 
-By doing this whole dance, we ensure that a malicious crate author can only poison the tarball of their own crate, or any crates that depends on their crate. If you run `cargo install $CRATE` then you already trust every crate in `$CRATE`'s dependency tree, and you already trust GitHub for the crates.io index. Assuming that you trust `cargo-quickinstall` and that our sandboxing is solid, by using `cargo install $CRATE`, you're not forced to trust anyone that you're not already trusting by running `cargo install $CRATE`.
+That is not the end of it. The runner itself still holds a token that can
+write Actions caches and artifacts of the run, and the runner user can become
+root (or is an administrator, on Windows). So the crate is built in a
+sandbox, as a user that can't reach the runner's credentials:
 
-![Sequence diagram of GitHub Actions builders](/images/quickinstall/quickinstall-blog-post-ci-sequence-diagram.excalidraw.png)
+| Runner  | Sandbox                                                             | Docs                                                 |
+| ------- | ------------------------------------------------------------------- | ---------------------------------------------------- |
+| Linux   | a Docker container, as an unprivileged user with no capabilities     | [sandbox/](sandbox/README.md)                        |
+| macOS   | a new user for every build, under a `sandbox-exec` profile           | [macos-sandbox/](macos-sandbox/README.md)            |
+| Windows | a new local user, inside an AppContainer                             | [windows-sandbox/](windows-sandbox/README.md)        |
 
-There are probably massive holes in this logic. Even if it's all sound, `cargo-quickinstall` has never been audited. If you work at Microsoft/GitHub and/or would like to sponsor a security researcher to help me audit this, please leave a comment on [this issue](https://github.com/alsuren/cargo-quickinstall/issues/49) or contact me privately.
+Each sandbox runs [build-crate.sh](build-crate.sh) twice. The fetch phase
+downloads the crate and everything it can depend on, and runs no crate code.
+The build phase, which runs the crate's build scripts and proc macros, gets
+no network at all. Only the tarball comes back out of the sandbox, and only
+if it is a regular file, so that a symlink can't make the upload pick up
+anything else.
 
-> EDIT 2022-07-24: When pair-reviewing this post with [@alecmocatta](https://github.com/alecmocatta), he pointed me to a [github security article](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/) on the matter. It seems sensible to assume that the runner for the "build" is a VM that contains both the untrusted code and an orchestration process that has access to the GITHUB_TOKEN for the whole build.
->
-> He also advised me not to trust any isolation boundary that's less strong than full-on VM isolation.
->
-> This stalled me for a while. I came up with [an excessively complicated scheme](https://github.com/alsuren/cargo-quickinstall/issues/49), and we agreed that it would probably work, but was very unsatisfying. When I sat down to implement it on the weekend, I stumbled on [a mechanism](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idpermissions) to neuter the GITHUB_TOKEN that is sent to the runner. The fix ended up being [a single line](https://github.com/alsuren/cargo-quickinstall/pull/86/files).
->
-> I have not yet found a way for a malicious crate to extract the secret and use it to do anything. I also don't have any reason to believe that anyone else has done so. I will therefore be keeping all previously built packages published in the repo as-is. If you believe that this is unwise, and would like to help me implement a better security process, please comment on [this issue](https://github.com/alsuren/cargo-quickinstall/issues/49) and I will set up a call to pair on it.
+### The `builds` branch
 
+Any job can write Actions caches in the scope of the branch its run is on,
+and a later job that restores one of those caches runs whatever is in it. So
+the cronjob dispatches the builds on the `builds` branch, which only holds a
+[small wrapper](.github/builds-branch/build-package.yml) that calls the real
+workflow on main. If crate code ever got hold of the runner's token, the only
+caches it could write would be scoped to `builds`, and nothing restores
+those. On main, the jobs that hold write tokens or secrets restore no caches at all.
+
+### Signing
+
+Once the builder is finished, we throw it in the bin, and the Sign job picks
+up the tarball on a fresh `ubuntu-latest` runner. It is the only job that
+gets the minisign key, and the only code from the repository that it runs is
+[check-tarball.py](.github/scripts/check-tarball.py), taken from main, never
+from the branch being built. That script only lets through plain files with
+plain names that aren't one of rustup's proxies (`cargo`, `rustc`, ...),
+because clients untar the package straight into `~/.cargo/bin`. Then the job
+signs the tarball with `minisign -S`, which puts the file name in the signed
+trusted comment.
+
+The Upload job then creates the `$CRATE-$VERSION` tag and release, and uploads
+the tarball and its `.sig`. It runs no crate code, and it treats the tarball
+as an opaque file.
+
+[cargo-binstall](https://github.com/cargo-bins/cargo-binstall) checks the
+signature against the key in [minisign.pub](minisign.pub), and checks that
+the file name in the trusted comment is the one it asked for, so a signature
+for a different crate, version or target doesn't pass. Packages built before
+September 2023 have no signature, and by default cargo-binstall installs an
+unsigned package without checking it: pass `--only-signed` to refuse those.
+The `cargo-quickinstall` client itself does not check signatures.
+
+### What a malicious crate can do
+
+By doing this whole dance, we ensure that a malicious crate author can only
+poison the tarball of their own crate, or of any crates that depend on their
+crate. If you run `cargo install $CRATE` then you already trust every crate
+in `$CRATE`'s dependency tree, and you already trust GitHub for the crates.io
+index. So you're not forced to trust anyone that you're not already trusting
+by running `cargo install $CRATE`.
+
+A crate can also make its own build fail. The failure job records that on
+the `trigger/<target>` branch, which only ever names the crate that was being
+built. It also reads the build log, which is the crate's own output, so it
+only looks for a compile error in that crate's own source in there, and only
+ever marks that one version as unbuildable.
+
+There are probably holes in this logic. `cargo-quickinstall` has never had a
+formal audit. If you find one, please report it as described
+[above](#reporting-a-vulnerability).
+
+## History
+
+The first builders ran with the default `GITHUB_TOKEN`, which could write to
+the repository. When pair-reviewing the original blog post in July 2022,
+[@alecmocatta](https://github.com/alecmocatta) pointed alsuren to a
+[GitHub security article](https://securitylab.github.com/research/github-actions-preventing-pwn-requests/)
+on the matter: it is sensible to assume that the runner for the build is a
+VM that contains both the untrusted code and an orchestration process that
+has access to the `GITHUB_TOKEN` for the whole build, and not to trust any
+isolation boundary that's less strong than full-on VM isolation. That led to
+[an excessively complicated scheme](https://github.com/cargo-bins/cargo-quickinstall/issues/49),
+and then to
+[a single line](https://github.com/cargo-bins/cargo-quickinstall/pull/86/files)
+that took all permissions away from the build job's token. Nobody found a way
+for a malicious crate to extract the token and use it to do anything, so the
+packages built before that were kept.
+
+Since then, the signing key moved into a job of its own, the builds moved to
+the `builds` branch and into the sandboxes above, and the build phase lost its
+network.
