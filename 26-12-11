@@ -13,3 +13,4 @@ bp-core
 decmpfs
 iroh-gossip
 zed-scap
+cargo-binstall
