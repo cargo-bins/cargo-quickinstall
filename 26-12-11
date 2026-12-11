@@ -25,3 +25,4 @@ tensaku
 datafusion
 cargo-binstall
 orc-rust
+process_viewer
