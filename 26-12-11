@@ -21,3 +21,4 @@ benfred-read-process-memory
 sea-streamer-socket
 datafusion
 racer
+orc-rust
