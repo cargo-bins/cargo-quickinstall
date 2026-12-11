@@ -81,9 +81,9 @@ pub fn do_dry_run_download_and_install_binstall_from_upstream(
         Ok(format_curl_and_untar_cmd(&url, &cargo_bin_dir))
     } else {
         Ok(format!(
-            "temp=\"$(mktemp)\"\n{curl_cmd} >\"$temp\"\nunzip \"$temp\" -d {extdir}",
+            "temp=\"$(mktemp)\"\n{curl_cmd} >\"$temp\"\n{unzip_cmd}",
             curl_cmd = prepare_curl_bytes_cmd(&url).formattable(),
-            extdir = cargo_bin_dir.display(),
+            unzip_cmd = prepare_unzip_cmd(Path::new("$temp"), &cargo_bin_dir).formattable(),
         ))
     }
 }
@@ -91,13 +91,22 @@ pub fn do_dry_run_download_and_install_binstall_from_upstream(
 pub fn unzip(zip_file: &Path) -> Result<(), InstallError> {
     let bin_dir = get_cargo_bin_dir()?;
 
-    process::Command::new("unzip")
-        .arg(zip_file)
-        .arg("-d")
-        .arg(bin_dir)
-        .output_checked_status()?;
+    prepare_unzip_cmd(zip_file, &bin_dir).output_checked_status()?;
 
     Ok(())
+}
+
+fn prepare_unzip_cmd(zip_file: &Path, bin_dir: &Path) -> process::Command {
+    if cfg!(windows) {
+        // Windows has no `unzip`, but its built-in `tar.exe` (bsdtar) reads zip.
+        let mut cmd = process::Command::new("tar");
+        cmd.arg("-xf").arg(zip_file).arg("-C").arg(bin_dir);
+        cmd
+    } else {
+        let mut cmd = process::Command::new("unzip");
+        cmd.arg(zip_file).arg("-d").arg(bin_dir);
+        cmd
+    }
 }
 
 pub fn get_cargo_binstall_version() -> Option<String> {
