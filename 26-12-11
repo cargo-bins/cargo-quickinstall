@@ -4,3 +4,4 @@ tracing-durations-export
 tree-sitter-cli
 virtiofsd
 wol-rs
+otel-bootstrap
