@@ -6,3 +6,4 @@ tracing-durations-export
 monty-proto
 sea-streamer-file
 otel-bootstrap
+nkeys
