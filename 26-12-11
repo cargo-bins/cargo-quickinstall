@@ -3,3 +3,4 @@ datafusion
 tracing-durations-export
 winpty-rs
 near-vm-runner
+sequoia-sq
