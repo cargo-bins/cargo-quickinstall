@@ -13,3 +13,4 @@ rustfmt-nightly
 libcst
 z-base-32
 sequoia-policy-config
+az-snp-vtpm
