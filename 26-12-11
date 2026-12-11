@@ -11,3 +11,4 @@ az-snp-vtpm
 crc-fast
 rustfmt-nightly
 libcst
+z-base-32
