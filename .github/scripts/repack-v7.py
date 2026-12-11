@@ -142,11 +142,15 @@ def download(url, path):
     # Release downloads are public: never send the token to the CDN.
     with urllib.request.urlopen(url, timeout=300) as resp, open(path, "wb") as f:
         shutil.copyfileobj(resp, f)
+        # Unlike read(), copyfileobj() takes a body cut off for its end.
+        if resp.length:
+            raise http.client.IncompleteRead(b"", resp.length)
 
 
-def verified(path, sig, name):
-    """Whether sig is the key's signature of the file at path, made for a
-    file called name, as cargo-binstall checks."""
+def verified(path, name):
+    """Whether path.sig is the key's signature of the file at path, made for
+    a file called name, as cargo-binstall checks."""
+    sig = path + ".sig"
     cmd = ["minisign", "-V", "-q", "-p", PUBKEY, "-m", path, "-x", sig]
     if subprocess.run(cmd, stdout=subprocess.DEVNULL).returncode:
         return False
@@ -165,10 +169,13 @@ def members(path):
 
 
 def to_ustar(src, dst):
-    # filename="" leaves the name out of the gzip header, mtime=0 the time.
-    with tarfile.open(src, "r:gz") as tin, open(dst, "wb") as f, gzip.GzipFile(
-        "", "wb", 9, f, mtime=0
-    ) as gz, tarfile.open(fileobj=gz, mode="w", format=tarfile.USTAR_FORMAT) as tout:
+    with (
+        tarfile.open(src, "r:gz") as tin,
+        open(dst, "wb") as f,
+        # No file name or time in the gzip header.
+        gzip.GzipFile(filename="", mode="wb", fileobj=f, mtime=0) as gz,
+        tarfile.open(fileobj=gz, mode="w", format=tarfile.USTAR_FORMAT) as tout,
+    ):
         for m in tin:
             n = tarfile.TarInfo(m.name)
             n.size, n.mode, n.uid, n.gid, n.mtime = m.size, m.mode, m.uid, m.gid, m.mtime
@@ -203,7 +210,7 @@ def repack(limit, out_dir):
         download(a["browser_download_url"], old)
         download(sig["browser_download_url"], old + ".sig")
         # Only re-sign what the key already signed, for this file.
-        if not verified(old, old + ".sig", name):
+        if not verified(old, name):
             print(f"::warning::skip {name}: the signature does not verify")
             continue
         new = os.path.join(out_dir, name)
