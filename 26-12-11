@@ -7,3 +7,4 @@ cargo-afl
 perfcnt
 tree-sitter-cli
 cargo-wasi-src
+sea-streamer-file
