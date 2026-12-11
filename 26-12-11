@@ -8,3 +8,4 @@ otel-bootstrap
 apollo-router
 rust_iso3166
 z-base-32
+process_viewer
