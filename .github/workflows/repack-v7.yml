@@ -2,9 +2,10 @@ name: Repack V7 tarballs
 
 # Packages built before #745 are V7 tarballs, which only cargo-binstall's own
 # V7 decoder reads. Each run first deletes a batch of the releases and
-# tarballs in .github/repack-v7/prune.txt, which nobody downloads. Once they
-# are gone, it rewrites a batch of the rest as ustar with the same members,
-# most downloaded first, re-signs them and swaps them in, see
+# tarballs that nobody downloads, listed in prune.txt on the repack-v7-data
+# branch, which keeps this one-off data off main. Once they are gone, it
+# rewrites a batch of the rest as ustar with the same members, most
+# downloaded first, re-signs them and swaps them in, see
 # .github/scripts/repack-v7.py. Batches stay within the GITHUB_TOKEN rate
 # limits the builds share.
 #
@@ -12,7 +13,8 @@ name: Repack V7 tarballs
 # dispatch a dry run first and read its log. If Replace fails halfway, a
 # release can be left with NAME.repack and NAME.sig.repack, which later runs
 # report and skip: rename them over NAME and NAME.sig by hand. Once a run finds
-# no V7 tarball left, delete this workflow and .github/repack-v7.
+# no V7 tarball left, delete this workflow, its script and the repack-v7-data
+# branch.
 
 on:
   schedule:
@@ -49,17 +51,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: |
-            .github/scripts/repack-v7.py
-            .github/repack-v7/prune.txt
+          sparse-checkout: .github/scripts/repack-v7.py
           sparse-checkout-cone-mode: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: repack-v7-data
+          path: data
 
       - name: Delete
         id: prune
         env:
           GH_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
-        run: python3 -I .github/scripts/repack-v7.py prune .github/repack-v7/prune.txt
+        run: python3 -I .github/scripts/repack-v7.py prune data/prune.txt
 
   repack:
     name: Repack
