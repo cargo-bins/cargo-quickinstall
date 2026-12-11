@@ -4,3 +4,4 @@ rls-rustc
 datafusion
 tracing-durations-export
 tree-sitter-cli
+forc
