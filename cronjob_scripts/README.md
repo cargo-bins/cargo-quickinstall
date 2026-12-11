@@ -49,6 +49,7 @@ flowchart TB
     flight -->|no| go["gh workflow run build-package.yml"]
     go --> enough{"MAX_TRIGGERS reached?"}
     enough -->|yes| stop(["done"])
+    enough -->|no| crate
 ```
 
 Shuffling means that every target makes some progress even when something

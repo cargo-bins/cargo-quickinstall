@@ -1,11 +1,11 @@
 # macOS sandbox
 
 Packages for macOS targets are built on GitHub's macOS runners, as a separate
-user under a Seatbelt (`sandbox-exec`) profile. [build-version.sh](../build-version.sh) runs
-[build.sh](build.sh) when `SANDBOX` is set, as the build job does. There is
-no Docker on macOS runners, so this is the macOS take on the
-[Linux sandbox](../sandbox/README.md). Why the build needs a sandbox at all
-is in [SECURITY.md](../SECURITY.md).
+user under a Seatbelt (`sandbox-exec`) profile.
+[build-version.sh](../build-version.sh) runs [build.sh](build.sh) when
+`SANDBOX` is set, as the build job does. There is no Docker on macOS runners,
+so this is the macOS take on the [Linux sandbox](../sandbox/README.md). Why
+the build needs a sandbox at all is in [SECURITY.md](../SECURITY.md).
 
 ## What it keeps out
 

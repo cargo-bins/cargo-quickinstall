@@ -106,9 +106,9 @@ sandbox, as a user that can't reach the runner's credentials:
 Each sandbox runs [build-crate.sh](build-crate.sh) twice (on Windows, its
 counterpart `build-crate.ps1`). The fetch phase downloads the crate and
 everything it can depend on, and runs no crate code. The build phase, which
-runs the crate's build scripts and proc macros, gets no network at all. Only the tarball comes back out of the sandbox, and only
-if it is a regular file, so that a symlink can't make the upload pick up
-anything else.
+runs the crate's build scripts and proc macros, gets no network at all. Only
+the tarball comes back out of the sandbox, and only if it is a regular file,
+so that a symlink can't make the upload pick up anything else.
 
 ### The `builds` branch
 
@@ -120,10 +120,13 @@ workflow on main. If crate code ever got hold of the runner's token, the only
 caches it could write would be scoped to `builds`, and nothing restores
 those.
 
-A few known crates still build on main: on pushes to main,
-[selfbuild.yml](.github/workflows/selfbuild.yml) builds b3sum and ripgrep in
-the sandboxes, to test them. So on main, the jobs that can write to the
-repository, start workflows or sign restore no caches at all.
+Some crates still build on main, on every push there, in
+[selfbuild.yml](.github/workflows/selfbuild.yml): b3sum, ripgrep and
+cargo-quickinstall in the sandboxes, to test them, and cargo-quickinstall
+(or, failing that, sensei) installed with `cargo quickinstall` itself, which
+can fall back to building from source outside a sandbox. So on main, the
+jobs that can write to the repository, start workflows or sign restore no
+caches at all.
 
 ### Signing
 
@@ -131,11 +134,11 @@ Once the builder is finished, we throw it in the bin, and the Sign job picks
 up the tarball on a fresh `ubuntu-latest` runner. It is the only job of a
 build that gets the minisign key, and the only code from the repository that
 it runs is [check-tarball.py](.github/scripts/check-tarball.py), taken from
-main, never from the branch being built. That script only lets through plain files with
-plain names that aren't one of rustup's proxies (`cargo`, `rustc`, ...),
-because clients untar the package straight into `~/.cargo/bin`. Then the job
-signs the tarball with `minisign -S`, which puts the file name in the signed
-trusted comment.
+main, never from the branch being built. That script only lets through plain
+files with plain names that aren't one of rustup's proxies (`cargo`, `rustc`,
+...), because clients untar the package straight into `~/.cargo/bin`. Then the
+job signs the tarball with `minisign -S`, which puts the file name in the
+signed trusted comment.
 
 The one-off [repack-v7.yml](.github/workflows/repack-v7.yml), which rewrites
 old packages, has a Sign job of its own that works the same way.

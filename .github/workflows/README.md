@@ -144,9 +144,10 @@ flowchart LR
 ## Testing changes
 
 - `selfbuild.yml` builds a crate with C code through `build-version.sh` for
-  every target, in the sandboxes, and runs `check-tarball.py` on the result. It also
-  runs `build-package.yml` from the pull request for cargo-quickinstall on
-  x86_64 Linux, with the upload skipped, and signing skipped outside main.
+  every target, in the sandboxes, and runs `check-tarball.py` on the result.
+  It also runs `build-package.yml` from the pull request for
+  cargo-quickinstall on x86_64 Linux, with the upload skipped, and signing
+  skipped outside main.
 - A maintainer can run the cronjob on a branch with
   `gh workflow run cronjob.yml --ref <branch>`. It dispatches its builds on
   that branch, and doesn't count builds in flight.

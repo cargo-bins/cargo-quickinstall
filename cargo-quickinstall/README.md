@@ -35,11 +35,11 @@ flowchart TB
 
 In the cargo-binstall mode, cargo-binstall looks for the package in this
 repository's releases, checks its signature, and reports the install to the
-stats server itself (unless its telemetry is turned off). Unless `--try-upstream` is given, it skips the crate's
-own release binaries, and with `--no-fallback` it doesn't fall back to
-`cargo install`. The one exception is the first run, which installs
-cargo-binstall itself: that one always allows upstream releases, never falls
-back to `cargo install`, and passes `--force`.
+stats server itself (unless its telemetry is turned off). Unless
+`--try-upstream` is given, it skips the crate's own release binaries, and with
+`--no-fallback` it doesn't fall back to `cargo install`. The one exception is
+the first run, which installs cargo-binstall itself: that one always allows
+upstream releases, never falls back to `cargo install`, and passes `--force`.
 
 `--dry-run` prints the commands instead of running them, which is handy for
 pasting a `curl | tar` line into a CI pipeline. That line does no
