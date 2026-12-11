@@ -200,13 +200,14 @@ jobs:
         run: python3 -I .github/scripts/repack-v7.py replace "$RUNNER_TEMP/repacked"
 
   # One run an hour, as the schedule would, keeps the writes within the
-  # secondary rate limit. While this job waits, the run holds the concurrency
+  # secondary rate limit. A failed job stops the chain, so that a half swap
+  # is not retried every hour; the schedule restarts it. While this job waits, the run holds the concurrency
   # group, and the run it dispatches replaces a scheduled one queued behind.
   next:
     name: Start the next run
     needs: [prune, repack, replace]
     if: >-
-      !cancelled() && !inputs.dry_run && needs.prune.result == 'success'
+      !failure() && !cancelled() && !inputs.dry_run && needs.prune.result == 'success'
       && (needs.prune.outputs.done != 'true' || needs.repack.outputs.left != '0')
     runs-on: ubuntu-latest
     timeout-minutes: 70
@@ -219,7 +220,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          started="$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq '.run_started_at | fromdateiso8601')"
+          # The first job's start: a run queued behind another one in the
+          # concurrency group counts as started while it waits.
+          started="$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" --jq '[.jobs[].started_at | select(.) | fromdateiso8601] | min')"
           wait=$((started + 3600 - $(date +%s)))
           if ((wait > 0)); then
             sleep "$wait"
