@@ -20,3 +20,4 @@ iroh-gossip
 remove_dir_all
 unic-langid-impl
 nextest
+lingua
