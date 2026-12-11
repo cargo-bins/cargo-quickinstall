@@ -2,3 +2,4 @@ solana-validator
 cargo-spellcheck
 rls-rustc
 datafusion
+tracing-durations-export
