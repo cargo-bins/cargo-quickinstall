@@ -15,3 +15,4 @@ iroh-gossip
 zed-scap
 cargo-binstall
 rls-rustc
+rustfmt-nightly
