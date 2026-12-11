@@ -21,3 +21,4 @@ rust_iso3166
 iroh-gossip
 dotenv-flow
 sequoia-policy-config
+orc-rust
