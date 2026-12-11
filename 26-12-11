@@ -2,3 +2,4 @@ deploy
 rls-rustc
 sp1-prover
 forc
+db-keystore
