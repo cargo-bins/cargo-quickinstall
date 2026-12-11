@@ -15,3 +15,4 @@ pandora_box 0.24.0
 foundationdb-gen 0.11.0
 cargo 0.101.0
 elfa 0.1.2
+nextest 0.1.1
