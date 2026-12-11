@@ -4,3 +4,4 @@ sp1-prover
 forc
 db-keystore
 tree-sitter-cli
+near-vm-runner

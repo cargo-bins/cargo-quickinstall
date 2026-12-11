@@ -7,3 +7,4 @@ wmi 0.18.4
 ra_ap_rust-analyzer 0.0.370
 cargo 0.101.0
 rls-rustc 0.5.0
+near-vm-runner 0.39.1
