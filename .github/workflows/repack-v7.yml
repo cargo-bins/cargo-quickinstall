@@ -57,7 +57,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          ref: repack-v7-data
+          # Pinned: unlike main, the branch is not protected, and what it
+          # lists gets deleted. Bump this to change the list.
+          ref: 76f0145deb380355c3484bb210ec21f808f87c5b # repack-v7-data
           path: data
 
       - name: Delete

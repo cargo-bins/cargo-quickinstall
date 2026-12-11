@@ -193,7 +193,7 @@ def repack(limit, out_dir):
                 print(f"::error::{name}: a swap stopped halfway, see repack-v7.yml")
             elif name.endswith(".tar.gz") and a["created_at"] < CUTOFF and name + TEMP not in assets:
                 if name + ".sig" not in assets:
-                    print(f"::warning::{name} is not signed, add it to prune.txt")
+                    print(f"::warning::{name} is not signed, add it to prune.txt on repack-v7-data")
                 else:
                     tars.append((a, assets[name + ".sig"], rel["id"]))
     tars.sort(key=lambda t: -t[0]["download_count"])
@@ -245,7 +245,7 @@ def replace(out_dir):
         name, release_id = a["name"], a["release_id"]
         path = os.path.join(out_dir, name)
         if not os.path.exists(path + ".sig"):
-            print(f"::warning::skip {name}: check-tarball.py refused it, add it to prune.txt")
+            print(f"::warning::skip {name}: check-tarball.py refused it, add it to prune.txt on repack-v7-data")
             continue
         new = upload(release_id, path, name + TEMP)
         new_sig = upload(release_id, path + ".sig", name + ".sig" + TEMP)
