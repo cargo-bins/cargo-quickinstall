@@ -6,3 +6,4 @@ sp1-prover
 cargo-afl
 perfcnt
 tree-sitter-cli
+cargo-wasi-src
