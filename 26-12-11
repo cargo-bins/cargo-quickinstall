@@ -5,3 +5,4 @@ clippy
 monty-proto
 perfcnt
 virtiofsd
+sha1collisiondetection
