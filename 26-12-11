@@ -5,3 +5,4 @@ datafusion
 tracing-durations-export
 tree-sitter-cli
 forc
+db-keystore
