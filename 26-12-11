@@ -12,3 +12,4 @@ sequoia-policy-config
 crc-fast
 process_viewer
 sea-streamer-socket
+fuel-gql-client
