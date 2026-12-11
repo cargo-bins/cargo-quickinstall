@@ -20,3 +20,4 @@ rustfmt-nightly
 libcst
 sequoia-policy-config
 mise
+bp-core
