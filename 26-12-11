@@ -8,3 +8,4 @@ perfcnt
 tree-sitter-cli
 cargo-wasi-src
 sea-streamer-file
+sha1collisiondetection
