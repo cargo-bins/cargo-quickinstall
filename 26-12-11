@@ -23,3 +23,4 @@ datafusion
 az-snp-vtpm
 tensaku
 datafusion
+cargo-binstall
