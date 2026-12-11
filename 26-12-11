@@ -9,3 +9,4 @@ sha1collisiondetection
 nkeys
 east-asian-width
 sequoia-policy-config
+crc-fast
