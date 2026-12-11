@@ -4,7 +4,8 @@
     prune LIST               delete a batch of the releases and tarballs LIST
                              names; sets `done` once none is left
     repack LIMIT DIR         repack the LIMIT most downloaded V7 tarballs left
-                             into DIR, with the same members
+                             into DIR, with the same members; sets `left` to
+                             how many it did not get to
     replace DIR              swap them and their new signatures in
 
 `prune` and `replace` call the API with $GH_TOKEN for $GITHUB_REPOSITORY; with
@@ -203,9 +204,11 @@ def repack(limit, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     old = os.path.join(tempfile.mkdtemp(), "old.tar.gz")
     done = []
+    tried = 0
     for a, sig, release_id in tars:
         if len(done) == limit:
             break
+        tried += 1
         name = a["name"]
         download(a["browser_download_url"], old)
         download(sig["browser_download_url"], old + ".sig")
@@ -224,6 +227,8 @@ def repack(limit, out_dir):
     with open(os.path.join(out_dir, "list.json"), "w") as f:
         json.dump(done, f)
     set_output("count", len(done))
+    # The ones skipped above stay V7, and the next run would skip them again.
+    set_output("left", len(tars) - tried)
 
 
 def upload(release_id, path, name):
