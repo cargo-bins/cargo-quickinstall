@@ -25,3 +25,4 @@ defguard_boringtun
 ferrous-opencc
 modelexpress-client
 rdst
+dicom-pixeldata
