@@ -18,3 +18,4 @@ az-snp-vtpm
 qos_core
 anpa
 benfred-read-process-memory
+sea-streamer-socket
