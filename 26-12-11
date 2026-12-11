@@ -6,3 +6,4 @@ virtiofsd
 wol-rs
 otel-bootstrap
 apollo-router
+rust_iso3166
