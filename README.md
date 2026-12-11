@@ -66,9 +66,33 @@ There are a few pieces of infrastructure that are also part of this project:
 - [x] A server for distributing the pre-built binaries
   - We are using github releases for this.
 - [x] A server for report gathering
-  - This is done using a vercel server that saves counts to redis.
+  - This is the [stats server](stats-server/README.md) on fly.io, which saves counts to InfluxDB.
 - [x] A periodic task for building the most-requested packages for each OS/architecture
   - [ ] Get someone to audit my GitHub Actions sandboxing scheme.
+
+## How it works
+
+A [cronjob](.github/workflows/README.md) picks popular and recently requested
+crates, builds each one for every supported target in a sandbox on GitHub
+Actions, signs the result and uploads it to this repository's GitHub releases.
+[SECURITY.md](SECURITY.md) explains why you can trust those packages as much
+as `cargo install` itself. Each folder has a README with the details:
+
+| Folder                                                          | What it holds                                                    |
+| --------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [.github/workflows/](.github/workflows/README.md)               | the cronjob, the build workflow and the rest of CI               |
+| [cronjob_scripts/](cronjob_scripts/README.md)                   | how the cronjob decides what to build next                       |
+| [sandbox/](sandbox/README.md)                                   | the container that Linux targets build in                        |
+| [macos-sandbox/](macos-sandbox/README.md)                       | the `sandbox-exec` setup that macOS targets build in             |
+| [windows-sandbox/](windows-sandbox/README.md)                   | the AppContainer that Windows targets build in                   |
+| [cmake/](cmake/README.md)                                       | CMake toolchain files for C/C++ code in Linux builds             |
+| [cargo-quickinstall/](cargo-quickinstall/README.md)             | the client                                                       |
+| [stats-server/](stats-server/README.md)                         | the server that counts installs                                  |
+
+The scripts at the top level do the building itself:
+[build-version.sh](build-version.sh) picks the sandbox for the runner's OS,
+[build-crate.sh](build-crate.sh) runs `cargo install` and packages the
+binaries, and [add-exclude.sh](add-exclude.sh) records a failed build.
 
 ## Contributing
 
