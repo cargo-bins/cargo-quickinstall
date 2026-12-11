@@ -14,3 +14,4 @@ decmpfs
 iroh-gossip
 zed-scap
 cargo-binstall
+rls-rustc
