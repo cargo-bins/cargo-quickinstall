@@ -19,3 +19,4 @@ rustfmt-nightly
 orc-rust
 solana-stake-accounts
 tensaku
+datafusion
