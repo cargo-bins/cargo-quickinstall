@@ -18,6 +18,7 @@ import http.client
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -62,6 +63,9 @@ def api(method, url, data=None, content_type="application/json"):
     req.add_header("Accept", "application/vnd.github+json")
     req.add_header("Authorization", "Bearer " + os.environ["GH_TOKEN"])
     req.add_header("Content-Type", content_type)
+    if hasattr(data, "fileno"):
+        # An upload, streamed from the file.
+        req.add_header("Content-Length", str(os.fstat(data.fileno()).st_size))
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=300) as resp:
@@ -134,49 +138,43 @@ def prune(listing):
     set_output("done", str(complete and not deletes).lower())
 
 
-def download(url):
+def download(url, path):
     # Release downloads are public: never send the token to the CDN.
-    with urllib.request.urlopen(url, timeout=300) as resp:
-        return resp.read()
+    with urllib.request.urlopen(url, timeout=300) as resp, open(path, "wb") as f:
+        shutil.copyfileobj(resp, f)
 
 
-def verified(data, sig, name):
-    """Whether sig is the key's signature of data, made for a file called
-    name, as cargo-binstall checks."""
-    with tempfile.TemporaryDirectory() as d:
-        path = os.path.join(d, "f")
-        with open(path, "wb") as f:
-            f.write(data)
-        with open(path + ".sig", "wb") as f:
-            f.write(sig)
-        cmd = ["minisign", "-V", "-q", "-p", PUBKEY, "-m", path, "-x", path + ".sig"]
-        if subprocess.run(cmd, stdout=subprocess.DEVNULL).returncode:
-            return False
-    comment = sig.decode(errors="replace").splitlines()[2]
+def verified(path, sig, name):
+    """Whether sig is the key's signature of the file at path, made for a
+    file called name, as cargo-binstall checks."""
+    cmd = ["minisign", "-V", "-q", "-p", PUBKEY, "-m", path, "-x", sig]
+    if subprocess.run(cmd, stdout=subprocess.DEVNULL).returncode:
+        return False
+    with open(sig, errors="replace") as f:
+        comment = f.read().splitlines()[2]
     return f"file:{name}" in comment.removeprefix("trusted comment: ").split("\t")
 
 
-def members(data):
-    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
+def members(path):
+    with tarfile.open(path, "r:gz") as tar:
         return [
             (m.isreg(), m.name, m.size, m.mode, m.uid, m.gid, m.mtime,
-             m.isreg() and hashlib.sha256(tar.extractfile(m).read()).hexdigest())
+             m.isreg() and hashlib.file_digest(tar.extractfile(m), "sha256").hexdigest())
             for m in tar
         ]
 
 
-def to_ustar(data):
-    out = io.BytesIO()
-    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tin, tarfile.open(
-        fileobj=out, mode="w", format=tarfile.USTAR_FORMAT
-    ) as tout:
+def to_ustar(src, dst):
+    # filename="" leaves the name out of the gzip header, mtime=0 the time.
+    with tarfile.open(src, "r:gz") as tin, open(dst, "wb") as f, gzip.GzipFile(
+        "", "wb", 9, f, mtime=0
+    ) as gz, tarfile.open(fileobj=gz, mode="w", format=tarfile.USTAR_FORMAT) as tout:
         for m in tin:
             n = tarfile.TarInfo(m.name)
             n.size, n.mode, n.uid, n.gid, n.mtime = m.size, m.mode, m.uid, m.gid, m.mtime
             # A regular file, with no user or group name, like build-crate.sh
             # makes. members() tells if m was something else.
             tout.addfile(n, tin.extractfile(m) if m.isreg() else io.BytesIO(bytes(m.size)))
-    return gzip.compress(out.getvalue(), compresslevel=9, mtime=0)
 
 
 def repack(limit, out_dir):
@@ -196,22 +194,24 @@ def repack(limit, out_dir):
     limit = min(limit, budget(6))
     print(f"{len(tars)} V7 tarballs left, repacking {limit}")
     os.makedirs(out_dir, exist_ok=True)
+    old = os.path.join(tempfile.mkdtemp(), "old.tar.gz")
     done = []
     for a, sig, release_id in tars:
         if len(done) == limit:
             break
         name = a["name"]
-        data = download(a["browser_download_url"])
+        download(a["browser_download_url"], old)
+        download(sig["browser_download_url"], old + ".sig")
         # Only re-sign what the key already signed, for this file.
-        if not verified(data, download(sig["browser_download_url"]), name):
+        if not verified(old, old + ".sig", name):
             print(f"::warning::skip {name}: the signature does not verify")
             continue
-        new = to_ustar(data)
-        if members(new) != members(data):
+        new = os.path.join(out_dir, name)
+        to_ustar(old, new)
+        if members(new) != members(old):
             print(f"::warning::skip {name}: not only regular files")
+            os.remove(new)
             continue
-        with open(os.path.join(out_dir, name), "wb") as f:
-            f.write(new)
         done.append({"release_id": release_id, "name": name, "old": [sig["id"], a["id"]]})
         print(f"repacked {name}")
     with open(os.path.join(out_dir, "list.json"), "w") as f:
@@ -220,11 +220,10 @@ def repack(limit, out_dir):
 
 
 def upload(release_id, path, name):
-    with open(path, "rb") as f:
-        data = f.read()
     # `+`, as in cargo-c-0.10.18+cargo-0.92.0, would decode to a space.
     url = f"{UPLOADS}/repos/{REPO}/releases/{release_id}/assets?name="
-    return api("POST", url + urllib.parse.quote(name, safe=""), data, "application/octet-stream")
+    with open(path, "rb") as f:
+        return api("POST", url + urllib.parse.quote(name, safe=""), f, "application/octet-stream")
 
 
 def replace(out_dir):
