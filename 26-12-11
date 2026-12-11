@@ -17,3 +17,4 @@ datafusion
 qos_core
 rls-rustc
 rustfmt-nightly
+libcst
