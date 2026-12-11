@@ -21,3 +21,4 @@ remove_dir_all
 unic-langid-impl
 nextest
 lingua
+ra_ap_rust-analyzer
