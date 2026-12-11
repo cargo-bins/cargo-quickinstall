@@ -14,3 +14,4 @@ cargo-script
 rusteron-media-driver
 holochain
 datafusion
+qos_core
