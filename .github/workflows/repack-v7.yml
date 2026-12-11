@@ -9,12 +9,17 @@ name: Repack V7 tarballs
 # .github/scripts/repack-v7.py. Batches stay within the GITHUB_TOKEN rate
 # limits the builds share.
 #
-# The schedule only runs while the repository variable REPACK_V7 is `on`, so
-# dispatch a dry run first and read its log. If Replace fails halfway, a
-# release can be left with NAME.repack and NAME.sig.repack, which later runs
-# report and skip: rename them over NAME and NAME.sig by hand. Once a run finds
-# no V7 tarball left, delete this workflow, its script and the repack-v7-data
-# branch.
+# Only dry runs work while the repository variable REPACK_V7 is not `on`, so
+# dispatch a dry run first and read its log. Once it is on, each run that
+# leaves work behind dispatches the next one an hour after it started: GitHub
+# fires the schedule only a few times a day in this repository, and the
+# schedule only restarts the chain when it breaks. Set REPACK_V7 to anything
+# else to stop.
+#
+# If Replace fails halfway, a release can be left with NAME.repack and
+# NAME.sig.repack, which later runs report and skip: rename them over NAME and
+# NAME.sig by hand. Once a run finds no V7 tarball left, delete this workflow,
+# its script and the repack-v7-data branch.
 
 on:
   schedule:
@@ -40,7 +45,7 @@ jobs:
     name: Delete unused releases and tarballs
     if: >-
       github.ref == 'refs/heads/main'
-      && (github.event_name != 'schedule' || vars.REPACK_V7 == 'on')
+      && (inputs.dry_run || vars.REPACK_V7 == 'on')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -80,6 +85,7 @@ jobs:
       contents: read # list the releases
     outputs:
       count: ${{ steps.repack.outputs.count }}
+      left: ${{ steps.repack.outputs.left }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -192,3 +198,39 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
         run: python3 -I .github/scripts/repack-v7.py replace "$RUNNER_TEMP/repacked"
+
+  # One run an hour, as the schedule would, keeps the writes within the
+  # secondary rate limit. A failed job stops the chain, so that a half swap
+  # is not retried every hour; the schedule restarts it. While this job
+  # waits, the run holds the concurrency group, and the run it dispatches
+  # replaces a scheduled one queued behind.
+  next:
+    name: Start the next run
+    needs: [prune, repack, replace]
+    if: >-
+      !failure() && !cancelled() && !inputs.dry_run && needs.prune.result == 'success'
+      && (needs.prune.outputs.done != 'true' || needs.repack.outputs.left != '0')
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    permissions:
+      actions: write # dispatch repack-v7.yml
+    steps:
+      - name: Dispatch repack-v7.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          # The first job's start, as a run queued behind another one in the
+          # concurrency group counts as started while it waits; but the
+          # attempt's start for a re-run, which keeps the jobs that passed.
+          attempt="$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" \
+            --jq '.run_started_at | fromdateiso8601')"
+          first_job="$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/jobs" \
+            --jq '[.jobs[].started_at | select(.) | fromdateiso8601] | min')"
+          started=$((attempt > first_job ? attempt : first_job))
+          wait=$((started + 3600 - $(date +%s)))
+          if ((wait > 0)); then
+            sleep "$wait"
+          fi
+          gh workflow run repack-v7.yml --ref main -f dry_run=false
