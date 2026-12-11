@@ -1,3 +1,4 @@
 solana-validator
 datafusion
 tracing-durations-export
+winpty-rs
