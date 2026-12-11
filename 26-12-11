@@ -15,3 +15,4 @@ sp1-core-executor-runner-binary
 holochain
 datafusion
 az-snp-vtpm
+qos_core
