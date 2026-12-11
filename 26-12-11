@@ -7,3 +7,4 @@ cargo
 shunkakinoki
 clippy
 commonware-conformance-macros
+wol-rs
