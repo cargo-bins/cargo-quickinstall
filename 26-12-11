@@ -16,3 +16,4 @@ zed-scap
 cargo-binstall
 rls-rustc
 rustfmt-nightly
+orc-rust
