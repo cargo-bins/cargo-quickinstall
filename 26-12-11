@@ -5,3 +5,4 @@ tree-sitter-cli
 virtiofsd
 wol-rs
 otel-bootstrap
+apollo-router
