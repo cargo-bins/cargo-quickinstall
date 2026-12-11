@@ -12,3 +12,4 @@ crc-fast
 rustfmt-nightly
 libcst
 z-base-32
+sequoia-policy-config
