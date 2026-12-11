@@ -10,3 +10,4 @@ commonware-conformance-macros
 wol-rs
 sea-streamer-file
 sequoia-sq
+otel-bootstrap
