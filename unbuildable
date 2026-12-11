@@ -7,3 +7,4 @@ fasttext 0.8.1
 wmi 0.18.4
 cargo 0.101.0
 rls-rustc 0.5.0
+ra_ap_rust-analyzer 0.0.370

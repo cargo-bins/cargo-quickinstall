@@ -19,3 +19,4 @@ remove_dir_all
 soroban-cli
 virtiofsd
 re_viewer
+ra_ap_rust-analyzer
