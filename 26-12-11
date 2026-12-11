@@ -4,3 +4,4 @@ solana-validator
 ducc-sys
 sp1-prover
 cargo-afl
+perfcnt
