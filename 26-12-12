@@ -12,3 +12,4 @@ solana-cli
 sigstat-grpc
 hf-xet
 exa
+tokio-process
