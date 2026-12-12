@@ -13,3 +13,4 @@ lux-cli
 lance
 tracing-durations-export
 cargo-risczero
+gix-testtools
