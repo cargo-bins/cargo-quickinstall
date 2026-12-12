@@ -19,3 +19,4 @@ solana-validator
 proof-of-sql
 gix-testtools
 ratatui-image
+near-vm-runner
