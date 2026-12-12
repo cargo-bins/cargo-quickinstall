@@ -9,3 +9,4 @@ sp1-core-executor-runner-binary
 deploy
 socketcan
 solana-cli
+deno
