@@ -14,3 +14,4 @@ dotenv-flow
 solana-validator
 ratatui-image
 cargo-afl
+nextest-runner
