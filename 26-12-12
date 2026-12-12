@@ -22,3 +22,4 @@ ratatui-image
 holochain
 wasm-opt
 cargo-spellcheck
+tree-sitter-md
