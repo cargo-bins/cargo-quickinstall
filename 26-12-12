@@ -18,3 +18,4 @@ tracing-durations-export
 cargo-fission
 gix-filter
 wasm-bindgen-cli
+cargo-fission
