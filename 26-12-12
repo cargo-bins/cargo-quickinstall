@@ -8,3 +8,4 @@ gix-testtools
 liteparse
 tendermint-abci
 lemmy_utils
+quick-junit
