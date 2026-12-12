@@ -9,3 +9,4 @@ fasttext 0.8.1
 xargo 0.3.26
 rls-rustc 0.5.0
 cargo 0.101.0
+ra_ap_rust-analyzer 0.0.370
