@@ -18,3 +18,4 @@ libbpf-cargo
 solana-validator
 proof-of-sql
 gix-testtools
+ratatui-image
