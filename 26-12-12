@@ -23,3 +23,4 @@ cargo-spellcheck
 commonware-conformance-macros
 pgmq
 nextest-runner
+alacritty
