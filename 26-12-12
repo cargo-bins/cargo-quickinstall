@@ -21,3 +21,4 @@ libbpf-cargo
 xet-data
 cargo-spellcheck
 commonware-conformance-macros
+pgmq
