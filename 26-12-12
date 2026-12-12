@@ -3,3 +3,4 @@ project_init
 tendermint-abci
 gix-filter
 deno
+sea-streamer-kafka
