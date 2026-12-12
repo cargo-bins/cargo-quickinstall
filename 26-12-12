@@ -21,3 +21,4 @@ wasm-bindgen-cli
 cargo-fission
 safe_network
 nextest-runner
+cargo-gha
