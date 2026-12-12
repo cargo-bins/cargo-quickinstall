@@ -17,3 +17,4 @@ gix-filter
 sn_node_rpc_client
 weld-codegen
 cargo-afl
+tree-sitter-md
