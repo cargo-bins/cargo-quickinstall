@@ -16,3 +16,4 @@ borsh
 cargo-binstall
 pwasm-utils
 solana-cli
+lance
