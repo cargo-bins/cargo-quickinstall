@@ -10,3 +10,4 @@ tree_magic
 apollo-router
 sea-streamer-kafka
 ra_ap_rust-analyzer
+socketcan
