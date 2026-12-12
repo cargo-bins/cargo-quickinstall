@@ -22,3 +22,4 @@ holochain_cli_sandbox
 holochain_cli_bundle
 zip-extensions
 ec2_instance_metadata
+borsh
