@@ -20,3 +20,4 @@ lair_keystore_api
 pgmq
 ai-memory
 borsh
+dotenv-flow
