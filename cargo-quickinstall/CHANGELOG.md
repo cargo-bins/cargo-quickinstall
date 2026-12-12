@@ -58,6 +58,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - extract cargo-binstall zip with tar.exe on Windows ([#766](https://github.com/cargo-bins/cargo-quickinstall/pull/766))
 
+### Other
+
+- release v0.3.57 ([#747](https://github.com/cargo-bins/cargo-quickinstall/pull/747))
+
+## [0.3.57](https://github.com/cargo-bins/cargo-quickinstall/compare/v0.3.56...v0.3.57) - 2026-12-12
+
+### Fixed
+
+- extract cargo-binstall zip with tar.exe on Windows ([#766](https://github.com/cargo-bins/cargo-quickinstall/pull/766))
+
 ## [0.3.56](https://github.com/cargo-bins/cargo-quickinstall/compare/v0.3.55...v0.3.56) - 2026-11-21
 
 ### Other
