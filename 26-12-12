@@ -3,3 +3,4 @@ commonware-conformance-macros
 sequoia-sq
 tor-geoip
 ducc-sys
+liteparse
