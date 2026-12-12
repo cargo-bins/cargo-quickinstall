@@ -15,3 +15,4 @@ cef
 borsh
 dbus-codegen
 datafusion-cli
+spider_cli
