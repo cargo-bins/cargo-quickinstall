@@ -14,3 +14,4 @@ spider_worker
 solana-validator
 datafusion-cli
 proof-of-sql
+near-vm-runner
