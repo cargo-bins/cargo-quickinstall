@@ -11,3 +11,4 @@ socketcan
 solana-cli
 deno
 spider_worker
+solana-validator
