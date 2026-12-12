@@ -19,3 +19,4 @@ weld-codegen
 cargo-afl
 tree-sitter-md
 holochain_cli_sandbox
+holochain_cli_bundle
