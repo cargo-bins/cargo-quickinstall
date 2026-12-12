@@ -14,3 +14,4 @@ wasm-bindgen-cli
 scx_bpfland
 scx_bpfland
 lance
+tracing-durations-export
