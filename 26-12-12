@@ -15,3 +15,4 @@ project_init
 socketcan
 cef
 shunkakinoki
+pwasm-utils
