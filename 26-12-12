@@ -13,3 +13,4 @@ spider_worker
 quick-junit
 cef
 borsh
+dbus-codegen
