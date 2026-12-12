@@ -20,3 +20,4 @@ proof-of-sql
 gix-testtools
 ratatui-image
 holochain
+wasm-opt
