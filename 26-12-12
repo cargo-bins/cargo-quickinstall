@@ -17,3 +17,4 @@ proof-of-sql
 near-vm-runner
 tree_magic
 liteparse
+spider_cli
