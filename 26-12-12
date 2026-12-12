@@ -16,3 +16,4 @@ borsh
 dbus-codegen
 datafusion-cli
 spider_cli
+proof-of-sql
