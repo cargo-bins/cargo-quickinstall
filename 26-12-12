@@ -12,3 +12,4 @@ project_init
 spider_worker
 quick-junit
 cef
+borsh
