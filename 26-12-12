@@ -21,3 +21,4 @@ gix-testtools
 ratatui-image
 holochain
 wasm-opt
+cargo-spellcheck
