@@ -18,3 +18,4 @@ nextest-runner
 holochain_cli_bundle
 lair_keystore_api
 pgmq
+ai-memory

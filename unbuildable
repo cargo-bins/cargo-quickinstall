@@ -33,3 +33,4 @@ nu_plugin_port_extension 0.102.1
 nextest 0.1.1
 cargo-script 0.2.8
 rls-rustc 0.5.0
+ai-memory 1.0.0
