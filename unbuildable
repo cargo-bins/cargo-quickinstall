@@ -15,3 +15,4 @@ cargo 0.101.0
 fasttext 0.8.1
 elfa 0.1.2
 nextest 0.1.1
+pandora_box 0.24.0
