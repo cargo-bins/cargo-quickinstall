@@ -2,3 +2,4 @@ sn_cli
 sequoia-sq
 ratatui-image
 sn_faucet
+sqlx-cli
