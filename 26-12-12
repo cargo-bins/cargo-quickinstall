@@ -4,3 +4,4 @@ project_init
 nextest-runner
 pwasm-utils
 lemmy_utils
+sea-streamer-kafka
