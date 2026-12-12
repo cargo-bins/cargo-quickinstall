@@ -19,3 +19,4 @@ cargo-fission
 gix-filter
 wasm-bindgen-cli
 cargo-fission
+safe_network
