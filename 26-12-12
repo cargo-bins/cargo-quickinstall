@@ -9,3 +9,4 @@ deploy
 bp-core
 stak
 solana-cli
+sigstat-grpc
