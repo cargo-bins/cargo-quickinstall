@@ -17,3 +17,4 @@ cef
 shunkakinoki
 pwasm-utils
 dotenv-flow
+libbpf-cargo
