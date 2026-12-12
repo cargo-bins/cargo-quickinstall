@@ -24,3 +24,4 @@ nextest-runner
 cargo-gha
 cargo-gha
 cargo-insta
+east-asian-width
