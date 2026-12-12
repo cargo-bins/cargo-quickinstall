@@ -17,3 +17,4 @@ lux-cli
 libbpf-cargo
 solana-validator
 proof-of-sql
+gix-testtools
