@@ -11,3 +11,4 @@ lemmy_utils
 lux-cli
 lux-cli
 lance
+tracing-durations-export
