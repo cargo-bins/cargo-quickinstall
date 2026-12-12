@@ -13,3 +13,4 @@ sigstat-grpc
 hf-xet
 exa
 tokio-process
+gix-filter
