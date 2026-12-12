@@ -10,3 +10,4 @@ deploy
 socketcan
 solana-cli
 deno
+spider_worker
