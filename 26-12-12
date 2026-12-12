@@ -16,3 +16,4 @@ datafusion-cli
 proof-of-sql
 near-vm-runner
 tree_magic
+liteparse
