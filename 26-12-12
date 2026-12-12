@@ -15,3 +15,4 @@ solana-validator
 ratatui-image
 cargo-afl
 nextest-runner
+holochain_cli_bundle
