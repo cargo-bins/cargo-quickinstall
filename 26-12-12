@@ -14,3 +14,4 @@ quick-junit
 wasm-bindgen-cli
 borsh
 cargo-binstall
+pwasm-utils
