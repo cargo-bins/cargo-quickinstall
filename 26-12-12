@@ -17,3 +17,4 @@ cargo-binstall
 pwasm-utils
 solana-cli
 lance
+cargo-fission
