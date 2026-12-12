@@ -12,3 +12,4 @@ nextest-runner
 orc-rust
 sp1-core-executor-runner-binary
 project_init
+socketcan
