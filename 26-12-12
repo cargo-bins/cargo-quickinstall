@@ -18,3 +18,4 @@ datafusion-cli
 spider_cli
 proof-of-sql
 gix-testtools
+ratatui-image
