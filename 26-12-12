@@ -10,3 +10,4 @@ quick-junit
 project_init
 shunkakinoki
 lemmy_utils
+wasm-bindgen-cli
