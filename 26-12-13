@@ -26,3 +26,4 @@ apollo-router
 mise
 winpty-rs
 cargo-afl
+dotenvy
