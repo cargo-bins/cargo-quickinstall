@@ -24,3 +24,4 @@ roblox_install
 temporalio-sdk-core
 github-copilot-sdk
 clap-stdin
+spl-token-cli
