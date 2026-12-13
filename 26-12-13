@@ -18,3 +18,4 @@ dbus-codegen
 process_viewer
 stellar-xdr
 sea-streamer-socket
+sha1collisiondetection
