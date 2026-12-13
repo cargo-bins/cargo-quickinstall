@@ -3,3 +3,4 @@ maliput
 tor-geoip
 uniffi
 dbus-codegen
+mdbook-katex
