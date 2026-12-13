@@ -18,3 +18,4 @@ readcon-core
 sha1collisiondetection
 alsa-sys
 dbus-codegen
+zed-scap
