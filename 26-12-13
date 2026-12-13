@@ -3,3 +3,4 @@ libcst
 burn-tch
 agave-xdp-ebpf
 dbus-codegen
+gix-filter
