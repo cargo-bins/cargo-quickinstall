@@ -28,3 +28,4 @@ winpty-rs
 cargo-afl
 dotenvy
 sp1-prover
+east-asian-width
