@@ -10,3 +10,4 @@ temporalio-sdk-core
 libcst
 clap-stdin
 github-copilot-sdk
+commit_verify
