@@ -22,3 +22,4 @@ solana-genesis
 apollo-router
 rusteron-media-driver
 libbpf-cargo
+opencv-binding-generator
