@@ -32,3 +32,4 @@ tree-sitter-cli
 github-copilot-sdk
 uniffi
 sha1collisiondetection
+hax-driver
