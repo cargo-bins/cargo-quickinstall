@@ -33,3 +33,4 @@ rdst
 sea-streamer-socket
 temporalio-sdk-core
 pgmq
+nvim-rs
