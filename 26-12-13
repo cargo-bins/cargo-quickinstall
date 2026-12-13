@@ -35,3 +35,4 @@ temporalio-sdk-core
 pgmq
 nvim-rs
 decmpfs
+io-pim-discovery
