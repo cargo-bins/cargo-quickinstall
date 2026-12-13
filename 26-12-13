@@ -21,3 +21,4 @@ circom-witnesscalc
 solana-genesis
 apollo-router
 rusteron-media-driver
+libbpf-cargo
