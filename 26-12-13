@@ -19,3 +19,4 @@ temporalio-sdk-core
 solana-genesis
 holochain_keystore
 solana-cli
+c2rust
