@@ -34,3 +34,4 @@ tree-sitter-cli
 tree-sitter-cli
 hf-xet
 rink
+cargo-spellcheck
