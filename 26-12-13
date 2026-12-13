@@ -16,3 +16,4 @@ orc-rust
 sea-streamer-kafka
 dbus-codegen
 process_viewer
+stellar-xdr
