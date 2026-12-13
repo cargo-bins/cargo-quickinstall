@@ -11,3 +11,4 @@ az-snp-vtpm
 papyrus_storage
 rusteron-media-driver
 q
+rustfmt-nightly
