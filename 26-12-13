@@ -23,3 +23,4 @@ opencv-binding-generator
 github-copilot-sdk
 sha1collisiondetection
 racer
+temporalio-sdk-core
