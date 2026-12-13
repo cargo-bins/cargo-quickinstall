@@ -29,3 +29,4 @@ zed-scap
 ratatui-image
 sp1-prover
 opencv-binding-generator
+alloc-no-stdlib
