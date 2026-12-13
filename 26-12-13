@@ -7,3 +7,4 @@ tor-geoip
 lemmy_utils
 statime-linux
 temporalio-sdk-core
+ratatui-image
