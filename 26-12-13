@@ -17,3 +17,4 @@ spl-token-cli
 readcon-core
 solana-stake-accounts
 otel-bootstrap
+sha1collisiondetection
