@@ -1,3 +1,4 @@
 av-scenechange
 maliput
 agave-xdp-ebpf
+cargo-wasi-src
