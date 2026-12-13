@@ -38,3 +38,4 @@ cargo-spellcheck
 rink
 agave-xdp-ebpf
 tor-geoip
+east-asian-width
