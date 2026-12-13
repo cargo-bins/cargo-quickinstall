@@ -20,3 +20,4 @@ alsa-sys
 dbus-codegen
 zed-scap
 ratatui-image
+sea-streamer-socket
