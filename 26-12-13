@@ -16,3 +16,4 @@ sequoia-sq
 spl-token-cli
 readcon-core
 solana-stake-accounts
+otel-bootstrap
