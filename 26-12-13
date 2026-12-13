@@ -14,3 +14,4 @@ commit_verify
 cradle
 rusteron-media-driver
 liteparse
+temporalio-sdk-core
