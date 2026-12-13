@@ -24,3 +24,4 @@ agave-xdp-ebpf
 deploy
 winpty-rs
 wasm-opt
+zed-scap
