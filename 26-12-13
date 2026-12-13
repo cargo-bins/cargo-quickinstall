@@ -19,3 +19,4 @@ readcon-core
 process_viewer
 temporalio-sdk-core
 tor-geoip
+opencv-binding-generator
