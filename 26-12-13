@@ -15,3 +15,4 @@ commit_verify
 orc-rust
 sea-streamer-kafka
 dbus-codegen
+process_viewer
