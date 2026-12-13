@@ -10,3 +10,4 @@ temporalio-sdk-core
 ratatui-image
 iai-callgrind-runner
 deep_filter
+rustfmt-nightly
