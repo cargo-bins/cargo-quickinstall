@@ -25,3 +25,4 @@ papyrus_storage
 apollo-router
 mise
 winpty-rs
+cargo-afl
