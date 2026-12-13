@@ -16,3 +16,4 @@ temporalio-sdk-core
 monty-proto
 roblox_install
 bpf-linker
+libcst
