@@ -26,3 +26,4 @@ github-copilot-sdk
 clap-stdin
 spl-token-cli
 az-snp-vtpm
+commit_verify
