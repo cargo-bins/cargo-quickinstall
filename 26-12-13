@@ -25,3 +25,4 @@ deploy
 winpty-rs
 wasm-opt
 zed-scap
+ratatui-image
