@@ -22,3 +22,4 @@ tor-geoip
 opencv-binding-generator
 github-copilot-sdk
 sha1collisiondetection
+racer
