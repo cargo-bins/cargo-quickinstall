@@ -8,3 +8,4 @@ iroh-gossip
 perfcnt
 temporalio-sdk-core
 libcst
+clap-stdin
