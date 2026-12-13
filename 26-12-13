@@ -30,3 +30,4 @@ commit_verify
 otel-bootstrap
 cradle
 fasttext
+tree-sitter-cli
