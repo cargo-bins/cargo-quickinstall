@@ -29,3 +29,4 @@ az-snp-vtpm
 commit_verify
 otel-bootstrap
 cradle
+fasttext
