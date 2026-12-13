@@ -28,3 +28,4 @@ alloc-no-stdlib
 unic-langid-impl
 orp
 deploy
+uniffi
