@@ -4,3 +4,4 @@ burn-tch
 agave-xdp-ebpf
 dbus-codegen
 gix-filter
+rust-bert
