@@ -5,3 +5,4 @@ agave-xdp-ebpf
 dbus-codegen
 gix-filter
 rust-bert
+temporalio-sdk-core
