@@ -20,3 +20,4 @@ stellar-xdr
 sea-streamer-socket
 sha1collisiondetection
 tree-sitter-md
+temporalio-sdk-core
