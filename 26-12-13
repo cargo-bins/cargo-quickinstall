@@ -16,3 +16,4 @@ clap-stdin
 spl-token-cli
 readcon-core
 sha1collisiondetection
+alsa-sys
