@@ -27,3 +27,4 @@ wasm-opt
 zed-scap
 ratatui-image
 orp
+pgmq
