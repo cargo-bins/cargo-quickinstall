@@ -24,3 +24,4 @@ rusteron-media-driver
 libbpf-cargo
 opencv-binding-generator
 east-asian-width
+alloc-no-stdlib
