@@ -25,3 +25,4 @@ temporalio-sdk-core
 github-copilot-sdk
 clap-stdin
 spl-token-cli
+az-snp-vtpm
