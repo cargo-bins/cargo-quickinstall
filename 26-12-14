@@ -12,3 +12,4 @@ cpp_demangle
 unic-langid-impl
 commit_verify
 rustfmt-nightly
+fermium
