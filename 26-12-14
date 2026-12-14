@@ -10,3 +10,4 @@ rustfmt
 leetcode-cli
 leetcode-cli
 fermium
+winpty-rs
