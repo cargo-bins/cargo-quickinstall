@@ -15,3 +15,4 @@ tracing-durations-export
 uniffi
 nextest-runner
 xet-client
+laminar
