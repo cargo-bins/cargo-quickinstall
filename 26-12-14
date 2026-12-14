@@ -2,3 +2,4 @@ dicom-pixeldata
 agave-xdp-ebpf
 tree-sitter-cli
 defguard_boringtun
+winpty-rs
