@@ -4,3 +4,4 @@ hax-driver
 sequoia-policy-config
 rustfmt
 winpty-rs
+nextest-runner
