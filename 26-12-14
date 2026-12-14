@@ -9,3 +9,4 @@ z-base-32
 nextest-runner
 tendermint-abci
 cpp_demangle
+jless
