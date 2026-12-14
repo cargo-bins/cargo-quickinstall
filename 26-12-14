@@ -16,3 +16,4 @@ sea-streamer-socket
 bevy_brp_mcp
 kble-serialport
 tlmcmddb-cli
+dioxus-cli
