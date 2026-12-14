@@ -5,3 +5,4 @@ sequoia-policy-config
 rustfmt
 winpty-rs
 nextest-runner
+ai-jail
