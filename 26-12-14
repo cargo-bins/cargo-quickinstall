@@ -21,3 +21,4 @@ dioxus-cli
 sass-rs
 orp
 supertonic3-tts
+cpp_demangle
