@@ -11,3 +11,4 @@ statime-linux
 sass-rs
 sn_node_rpc_client
 cpp_demangle
+opencv-binding-generator
