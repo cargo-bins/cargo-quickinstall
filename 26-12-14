@@ -25,3 +25,4 @@ gpgme
 alsa-sys
 re_query
 solana-genesis
+sea-streamer-redis
