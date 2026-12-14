@@ -10,3 +10,4 @@ rust-bert
 borsh
 cpp_demangle
 unic-langid-impl
+commit_verify
