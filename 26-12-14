@@ -24,3 +24,4 @@ sass-rs
 gpgme
 alsa-sys
 re_query
+solana-genesis
