@@ -8,3 +8,4 @@ human_bytes
 clippy
 tendermint-abci
 opencv-binding-generator
+tor-geoip
