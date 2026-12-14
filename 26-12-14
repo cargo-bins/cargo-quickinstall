@@ -6,3 +6,4 @@ rustfmt
 winpty-rs
 nextest-runner
 ai-jail
+tendermint-abci
