@@ -3,3 +3,4 @@ diesel_cli
 nvim-rs
 diesel_cli
 agave-xdp-ebpf
+process_viewer
