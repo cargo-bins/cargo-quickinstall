@@ -2,3 +2,4 @@ modelexpress-client
 ec2_instance_metadata
 process_viewer
 io-pim-discovery
+crc-fast
