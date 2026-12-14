@@ -9,3 +9,4 @@ clippy
 tendermint-abci
 opencv-binding-generator
 tor-geoip
+unic-langid-impl
