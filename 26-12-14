@@ -6,3 +6,4 @@ sqlx-cli
 miden-core-lib
 sqlx-cli
 rust_iso3166
+rustfmt
