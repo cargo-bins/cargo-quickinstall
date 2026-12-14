@@ -8,3 +8,4 @@ fermium
 z-base-32
 rust-bert
 borsh
+cpp_demangle
