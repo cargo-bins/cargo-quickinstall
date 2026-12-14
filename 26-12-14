@@ -19,3 +19,4 @@ sea-streamer-socket
 libcst
 io-pim-discovery
 tree-sitter-md
+liteparse
