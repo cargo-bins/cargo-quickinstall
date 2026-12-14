@@ -12,3 +12,4 @@ tor-geoip
 unic-langid-impl
 apollo-federation
 rustfmt-nightly
+re_query
