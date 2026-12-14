@@ -13,3 +13,4 @@ unic-langid-impl
 apollo-federation
 rustfmt-nightly
 re_query
+sp1-core-executor-runner-binary
