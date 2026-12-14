@@ -3,3 +3,4 @@ keepass
 hax-driver
 sequoia-policy-config
 rustfmt
+winpty-rs
