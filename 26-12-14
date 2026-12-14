@@ -12,3 +12,4 @@ leetcode-cli
 fermium
 winpty-rs
 tracing-durations-export
+uniffi
