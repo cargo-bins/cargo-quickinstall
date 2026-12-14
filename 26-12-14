@@ -13,3 +13,4 @@ fermium
 winpty-rs
 tracing-durations-export
 uniffi
+nextest-runner
