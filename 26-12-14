@@ -13,3 +13,4 @@ unic-langid-impl
 commit_verify
 rustfmt-nightly
 fermium
+sass-rs
