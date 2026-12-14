@@ -5,3 +5,4 @@ defguard_boringtun
 winpty-rs
 clippy
 sass-rs
+tlmcmddb-cli
