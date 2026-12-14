@@ -2,3 +2,4 @@ diesel_cli
 dicom-pixeldata
 diesel_cli
 io-pim-discovery
+tracing-durations-export
