@@ -18,3 +18,4 @@ orp
 process_viewer
 supertonic3-tts
 dioxus-cli
+cpp_demangle
