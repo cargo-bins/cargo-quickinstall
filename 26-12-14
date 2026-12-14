@@ -4,3 +4,4 @@ tree-sitter-cli
 defguard_boringtun
 winpty-rs
 clippy
+sass-rs
