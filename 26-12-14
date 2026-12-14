@@ -20,3 +20,4 @@ libcst
 io-pim-discovery
 tree-sitter-md
 liteparse
+sass-rs
