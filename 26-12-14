@@ -7,3 +7,4 @@ cradle
 human_bytes
 clippy
 tendermint-abci
+opencv-binding-generator
