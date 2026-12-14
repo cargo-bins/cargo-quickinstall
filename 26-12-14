@@ -12,3 +12,4 @@ opencv-binding-generator
 kble-serialport
 commit_verify
 bevy_brp_mcp
+sea-streamer-socket
