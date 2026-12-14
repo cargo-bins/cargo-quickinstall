@@ -10,3 +10,4 @@ solana-genesis
 rust-bert
 opencv-binding-generator
 kble-serialport
+commit_verify
