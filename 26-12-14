@@ -11,3 +11,4 @@ monty-proto
 laminar
 rustfmt-nightly
 sp1-prover
+liteparse
