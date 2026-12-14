@@ -11,3 +11,4 @@ opencv-binding-generator
 tor-geoip
 unic-langid-impl
 apollo-federation
+rustfmt-nightly
