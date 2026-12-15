@@ -3,3 +3,4 @@ libcst
 sequoia-sq
 wasm-opt
 nvim-rs
+human_bytes
