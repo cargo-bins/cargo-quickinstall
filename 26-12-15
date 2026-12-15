@@ -4,3 +4,4 @@ running-process
 weld-codegen
 rssn
 cradle
+alloc-no-stdlib
