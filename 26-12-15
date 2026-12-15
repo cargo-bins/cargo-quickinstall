@@ -8,3 +8,4 @@ lair_keystore_api
 rmesg
 sp1-prover
 commit_verify
+liteparse
