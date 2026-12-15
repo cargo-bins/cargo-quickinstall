@@ -9,3 +9,4 @@ otel-bootstrap
 holochain_cli_bundle
 lair_keystore_api
 lemmy_utils
+crc-fast
