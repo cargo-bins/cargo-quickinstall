@@ -11,3 +11,4 @@ lair_keystore_api
 lemmy_utils
 crc-fast
 statime-linux
+orc-rust
