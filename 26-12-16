@@ -10,3 +10,4 @@ xet-client
 raw-cpuid
 commonware-conformance-macros
 sqlx-cli
+alloc-no-stdlib
