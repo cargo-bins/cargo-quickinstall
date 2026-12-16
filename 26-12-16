@@ -3,3 +3,4 @@ gpgme
 dbus-codegen
 sequoia-sq
 foundationdb-gen
+bpf-linker
