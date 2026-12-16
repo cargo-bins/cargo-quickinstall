@@ -9,3 +9,4 @@ lair_keystore
 maliput-sdk
 lingua
 tracing-durations-export
+circom-witnesscalc
