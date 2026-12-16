@@ -2,3 +2,4 @@ defguard_boringtun
 git-disjoint
 cpp_demangle
 dbus-codegen
+nkeys
