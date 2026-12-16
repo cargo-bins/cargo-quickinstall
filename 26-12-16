@@ -22,3 +22,4 @@ re_query
 yazi-fm
 sea-streamer-stdio
 libbpf-cargo
+rust_iso3166
