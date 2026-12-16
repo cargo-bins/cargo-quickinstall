@@ -7,3 +7,4 @@ commit_verify
 circom-witnesscalc
 cargo-risczero
 xet-client
+raw-cpuid
