@@ -14,3 +14,4 @@ dbus-codegen
 sequoia-policy-config
 wol-rs
 ducc-sys
+temporalio-sdk-core
