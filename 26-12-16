@@ -7,3 +7,4 @@ sequoia-policy-config
 image_hasher
 syd
 blazediff
+temporalio-sdk-core
