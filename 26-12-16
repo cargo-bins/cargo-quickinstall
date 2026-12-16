@@ -8,3 +8,4 @@ re_viewer
 cargo-eval
 cargo-script
 alloc-no-stdlib
+cargo-eval
