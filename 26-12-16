@@ -3,3 +3,4 @@ git-disjoint
 cpp_demangle
 dbus-codegen
 nkeys
+cargo-mutants
