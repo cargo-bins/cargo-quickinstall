@@ -11,3 +11,4 @@ alloc-no-stdlib
 cargo-eval
 alloc-no-stdlib
 zip-extensions
+zip-extensions
