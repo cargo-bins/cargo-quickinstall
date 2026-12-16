@@ -16,3 +16,4 @@ wol-rs
 ducc-sys
 temporalio-sdk-core
 cpp_demangle
+libbpf-cargo
