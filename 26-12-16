@@ -12,3 +12,4 @@ tracing-durations-export
 circom-witnesscalc
 keepass
 commonware-conformance-macros
+alloc-no-stdlib
