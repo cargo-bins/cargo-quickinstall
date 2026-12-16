@@ -16,3 +16,4 @@ alloc-no-stdlib
 sequoia-policy-config
 wol-rs
 alloc-no-stdlib
+solana-validator
