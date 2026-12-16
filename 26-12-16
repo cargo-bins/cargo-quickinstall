@@ -12,3 +12,4 @@ nextest-filtering
 image_hasher
 librespot
 ducc-sys
+opencv-binding-generator
