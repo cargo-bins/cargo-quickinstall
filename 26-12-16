@@ -2,3 +2,4 @@ holochain_keystore
 deploy
 cpp_demangle
 dbus-codegen
+human_bytes
