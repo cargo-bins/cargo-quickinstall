@@ -9,3 +9,4 @@ cargo-eval
 cargo-script
 alloc-no-stdlib
 cargo-eval
+alloc-no-stdlib
