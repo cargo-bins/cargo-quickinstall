@@ -3,3 +3,4 @@ gpgme
 cargo-about
 sccache
 monty-proto
+bpf-linker
