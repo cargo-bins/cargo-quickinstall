@@ -5,3 +5,4 @@ codewhale-cli
 tracing-durations-export
 rdst
 keepass
+raw-cpuid
