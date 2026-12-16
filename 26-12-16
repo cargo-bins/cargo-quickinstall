@@ -13,3 +13,4 @@ dbus-codegen
 librespot
 opencv-binding-generator
 alloc-no-stdlib
+yazi-cli
