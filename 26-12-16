@@ -2,3 +2,4 @@ solana-stake-accounts
 gpgme
 dbus-codegen
 sequoia-sq
+foundationdb-gen
