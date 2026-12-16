@@ -13,3 +13,4 @@ bp-core
 dbus-codegen
 sequoia-policy-config
 wol-rs
+ducc-sys
