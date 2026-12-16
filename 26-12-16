@@ -6,3 +6,4 @@ commit_verify
 foundationdb-gen
 re_viewer
 cargo-eval
+cargo-script
