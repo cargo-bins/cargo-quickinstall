@@ -20,3 +20,4 @@ libbpf-cargo
 shunkakinoki
 sea-streamer-stdio
 rust_iso3166
+wasm_split_cli_support
