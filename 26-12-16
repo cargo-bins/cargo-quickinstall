@@ -18,3 +18,4 @@ temporalio-sdk-core
 cpp_demangle
 libbpf-cargo
 shunkakinoki
+sea-streamer-stdio
