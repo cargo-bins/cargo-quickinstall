@@ -16,3 +16,4 @@ tree_magic
 a
 yazi-cli
 temporalio-sdk-core
+alloc-no-stdlib
