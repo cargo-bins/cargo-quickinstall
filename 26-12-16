@@ -17,3 +17,4 @@ sequoia-policy-config
 wol-rs
 alloc-no-stdlib
 solana-validator
+zip-extensions
