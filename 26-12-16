@@ -6,3 +6,4 @@ monty-proto
 bpf-linker
 defguard_boringtun
 tracing-durations-export
+raw-cpuid
