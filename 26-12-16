@@ -4,3 +4,4 @@ cpp_demangle
 dbus-codegen
 human_bytes
 gix-filter
+miden-core-lib
