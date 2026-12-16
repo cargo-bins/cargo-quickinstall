@@ -17,3 +17,4 @@ zip-extensions
 h3o
 tree_magic
 az-tdx-vtpm
+alloc-no-stdlib
