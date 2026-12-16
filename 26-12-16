@@ -11,3 +11,4 @@ temporalio-sdk-core
 sea-streamer-file
 tree_magic
 rg
+wasm_split_cli_support
