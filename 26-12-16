@@ -3,3 +3,4 @@ parquet
 monty-proto
 re_query
 commit_verify
+foundationdb-gen
