@@ -8,3 +8,4 @@ circom-witnesscalc
 cargo-risczero
 xet-client
 raw-cpuid
+commonware-conformance-macros
