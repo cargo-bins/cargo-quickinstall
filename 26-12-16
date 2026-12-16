@@ -14,3 +14,4 @@ alloc-no-stdlib
 nextest-filtering
 image_hasher
 blazediff
+sn_cli
