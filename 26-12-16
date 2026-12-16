@@ -9,3 +9,4 @@ tracing-durations-export
 raw-cpuid
 dbus-codegen
 sccache
+nextest-filtering
