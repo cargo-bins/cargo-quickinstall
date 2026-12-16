@@ -12,3 +12,4 @@ re_viewer
 dbus-codegen
 librespot
 opencv-binding-generator
+alloc-no-stdlib
