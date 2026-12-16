@@ -21,3 +21,4 @@ maliput-sdk
 sn_node
 zip-extensions
 mitts
+temporalio-sdk-core
