@@ -18,3 +18,4 @@ wol-rs
 alloc-no-stdlib
 solana-validator
 zip-extensions
+libcst
