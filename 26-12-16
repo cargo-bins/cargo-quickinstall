@@ -14,3 +14,4 @@ keepass
 commonware-conformance-macros
 alloc-no-stdlib
 sequoia-policy-config
+wol-rs
