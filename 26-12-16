@@ -19,3 +19,4 @@ alloc-no-stdlib
 solana-validator
 zip-extensions
 libcst
+sea-streamer-file
