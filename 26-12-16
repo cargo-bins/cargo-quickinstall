@@ -20,3 +20,4 @@ roblox_install
 h3o
 libbpf-cargo
 laminar
+wasm_split_cli_support
