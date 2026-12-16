@@ -6,3 +6,4 @@ tracing-durations-export
 rdst
 keepass
 raw-cpuid
+cargo-script
