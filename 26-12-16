@@ -6,3 +6,4 @@ foundationdb-gen
 bpf-linker
 rustrict
 xet-client
+dbus-codegen
