@@ -2,3 +2,4 @@ github-copilot-sdk
 gpgme
 cargo-about
 sccache
+monty-proto
