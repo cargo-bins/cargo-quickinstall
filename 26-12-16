@@ -11,3 +11,4 @@ dbus-codegen
 sccache
 nextest-filtering
 a
+solana-validator
