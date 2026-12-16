@@ -12,3 +12,4 @@ commonware-conformance-macros
 sqlx-cli
 alloc-no-stdlib
 nextest-filtering
+image_hasher
