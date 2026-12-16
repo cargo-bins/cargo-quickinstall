@@ -4,3 +4,4 @@ miden-core-lib
 lair_keystore
 maliput-sdk
 commit_verify
+circom-witnesscalc
