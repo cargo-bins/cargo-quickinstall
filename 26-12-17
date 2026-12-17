@@ -9,3 +9,4 @@ opencv-binding-generator
 sequoia-policy-config
 rust_iso3166
 proof-of-sql
+sea-streamer-kafka
