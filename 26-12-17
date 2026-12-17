@@ -7,3 +7,4 @@ otel-bootstrap
 remove_dir_all
 decmpfs
 cef
+spider_worker
