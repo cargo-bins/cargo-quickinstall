@@ -14,3 +14,4 @@ holochain_keystore
 sn_faucet
 rustfmt
 pgmq
+z-base-32
