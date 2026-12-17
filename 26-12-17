@@ -6,3 +6,4 @@ pgmq
 nextest-filtering
 minicbor
 opencv-binding-generator
+sequoia-policy-config
