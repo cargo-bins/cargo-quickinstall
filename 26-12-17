@@ -11,3 +11,4 @@ minicbor
 crypto-cli-tools
 opencv-binding-generator
 gpgme
+cpp_demangle
