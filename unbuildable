@@ -38,3 +38,4 @@ iai-callgrind-runner 0.16.2
 syd 3.60.0
 dotenvy 0.15.7
 rustfmt 0.10.0
+rzup 0.6.1
