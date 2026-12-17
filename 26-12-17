@@ -38,3 +38,4 @@ deno
 fuel-gql-client
 rustfmt-nightly
 wasm_split_cli_support
+wasm_split_cli_support
