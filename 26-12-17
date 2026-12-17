@@ -22,3 +22,4 @@ clippy
 xet-client
 rtx-cli
 rustfmt-nightly
+wasm_split_cli_support
