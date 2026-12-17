@@ -22,3 +22,4 @@ monzo-cli 0.1.0
 foundationdb-gen 0.12.0
 re_viewer 0.46.1
 cargo-script 0.2.8
+rustfmt 0.10.0
