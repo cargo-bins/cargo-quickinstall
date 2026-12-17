@@ -9,3 +9,4 @@ zuse
 otel-bootstrap
 remove_dir_all
 opencv-binding-generator
+wol-rs
