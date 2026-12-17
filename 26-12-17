@@ -40,3 +40,4 @@ wasm_split_cli_support
 alsa-sys
 gix-filter
 librespot
+image_hasher
