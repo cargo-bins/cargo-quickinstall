@@ -25,3 +25,4 @@ proof-of-sql
 rusteron-media-driver
 diesel_cli
 otel-bootstrap
+cargo-risczero
