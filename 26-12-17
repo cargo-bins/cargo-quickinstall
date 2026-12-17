@@ -36,3 +36,4 @@ laminar
 http-server
 deno
 fuel-gql-client
+rustfmt-nightly
