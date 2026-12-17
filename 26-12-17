@@ -11,3 +11,4 @@ remove_dir_all
 opencv-binding-generator
 wol-rs
 minicbor
+micromegas-perfetto
