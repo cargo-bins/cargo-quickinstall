@@ -5,3 +5,4 @@ datafusion-cli
 pgmq
 nextest-filtering
 minicbor
+opencv-binding-generator
