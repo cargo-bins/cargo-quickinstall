@@ -4,3 +4,4 @@ tree_magic
 sigstat-grpc
 lair_keystore
 tendermint-abci
+project_init
