@@ -21,3 +21,4 @@ autumn-web
 clippy
 xet-client
 rtx-cli
+rustfmt-nightly
