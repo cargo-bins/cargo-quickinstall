@@ -15,3 +15,4 @@ nextest 0.1.1
 cargo-script 0.2.8
 rls-rustc 0.5.0
 readcon-core 0.26.1
+sccache 0.10.0
