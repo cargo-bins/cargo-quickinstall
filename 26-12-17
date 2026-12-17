@@ -12,3 +12,4 @@ opencv-binding-generator
 wol-rs
 minicbor
 micromegas-perfetto
+diesel_cli
