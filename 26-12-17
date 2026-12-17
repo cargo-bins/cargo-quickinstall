@@ -19,3 +19,4 @@ orc-rust
 libublk
 spl-token-cli
 papyrus_storage
+alsa-sys
