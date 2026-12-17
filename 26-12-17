@@ -19,3 +19,4 @@ cpp_demangle
 decmpfs
 sccache
 cyme
+sea-streamer-kafka
