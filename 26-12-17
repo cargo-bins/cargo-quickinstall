@@ -8,3 +8,4 @@ project_init
 av-scenechange
 gpgme
 minicbor
+crypto-cli-tools
