@@ -13,3 +13,4 @@ opencv-binding-generator
 gpgme
 cpp_demangle
 micromegas-perfetto
+rusteron-media-driver
