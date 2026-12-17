@@ -18,3 +18,4 @@ zip-extensions
 cpp_demangle
 decmpfs
 sccache
+cyme
