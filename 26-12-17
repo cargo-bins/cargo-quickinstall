@@ -13,3 +13,4 @@ re_query
 tendermint-abci
 solana-genesis
 gix-testtools
+solana-stake-accounts
