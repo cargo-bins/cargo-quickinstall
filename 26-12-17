@@ -15,3 +15,4 @@ cpp_demangle
 micromegas-perfetto
 rusteron-media-driver
 otel-bootstrap
+diesel_cli
