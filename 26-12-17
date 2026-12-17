@@ -4,3 +4,4 @@ sequoia-policy-config
 ros2-client
 holochain_keystore
 sp1-core-executor-runner-binary
+tree_magic
