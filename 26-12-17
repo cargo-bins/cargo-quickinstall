@@ -4,3 +4,4 @@ deploy
 alacritty
 lance
 otel-bootstrap
+remove_dir_all
