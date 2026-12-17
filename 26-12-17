@@ -16,3 +16,4 @@ diesel_cli
 nitro-tpm-attest
 fuel-gql-client
 xet-client
+sass-rs
