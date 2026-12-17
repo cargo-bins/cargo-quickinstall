@@ -13,3 +13,4 @@ av-scenechange
 holochain_keystore
 sn_faucet
 rustfmt
+pgmq
