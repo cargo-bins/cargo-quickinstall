@@ -20,3 +20,4 @@ crypto-cli-tools
 sn_node
 maliput
 sequoia-policy-config
+quick-junit
