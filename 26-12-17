@@ -11,3 +11,4 @@ gpgme
 maliput
 minicbor
 decmpfs
+rust_iso3166
