@@ -16,3 +16,4 @@ rustfmt
 pgmq
 z-base-32
 lance
+crypto-cli-tools
