@@ -3,3 +3,4 @@ apollo-federation
 deploy
 datafusion-cli
 pgmq
+nextest-filtering
