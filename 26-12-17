@@ -6,3 +6,4 @@ holochain_keystore
 sp1-core-executor-runner-binary
 tree_magic
 modelexpress-client
+lair_keystore
