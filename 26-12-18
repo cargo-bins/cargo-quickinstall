@@ -9,3 +9,4 @@ datafusion
 gpgme
 nextest-runner
 aluvm
+parquet
