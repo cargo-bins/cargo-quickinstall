@@ -11,3 +11,4 @@ anpa
 aluvm
 parquet
 laminar
+tracing-durations-export
