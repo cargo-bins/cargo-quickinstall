@@ -7,3 +7,4 @@ alacritty
 cargo-binstall
 ra_ap_rust-analyzer
 datavzrd
+tracing-durations-export
