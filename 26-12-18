@@ -5,3 +5,4 @@ pgmq
 datavzrd
 weld-codegen
 tracing-durations-export
+tree-sitter-cli
