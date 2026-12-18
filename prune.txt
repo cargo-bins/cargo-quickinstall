@@ -14444,3 +14444,8 @@ zshrs-0.13.45
 zshrs-0.13.55
 zspell-cli-0.5.5
 zxcvbn-cli-2.0.3
+gitignore-1.0.8 gitignore-1.0.8-x86_64-apple-darwin.tar.gz
+cachedir-0.3.1 cachedir-0.3.1-aarch64-pc-windows-msvc.tar.gz
+xdrgen-0.4.4 xdrgen-0.4.4-x86_64-pc-windows-msvc.tar.gz
+mini-redis-0.4.1 mini-redis-0.4.1-aarch64-apple-darwin.tar.gz
+cw20-base-2.0.0 cw20-base-2.0.0-x86_64-unknown-linux-gnu.tar.gz
