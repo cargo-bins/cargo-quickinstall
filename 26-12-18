@@ -9,3 +9,4 @@ circom-witnesscalc
 website_crawler
 cargo-clean
 fermium
+cargo-clean
