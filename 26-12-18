@@ -25,3 +25,4 @@ racer
 rmesg
 lance
 cosmwasm-check
+raw-cpuid
