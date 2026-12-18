@@ -16,3 +16,4 @@ datafusion
 httpbis
 sea-streamer-stdio
 libublk
+clap-stdin
