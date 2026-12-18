@@ -10,3 +10,4 @@ website_crawler
 cargo-clean
 fermium
 cargo-clean
+sequoia-sq
