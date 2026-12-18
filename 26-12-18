@@ -12,3 +12,4 @@ weld-codegen
 foundationdb-gen
 orp
 exa
+datafusion
