@@ -8,3 +8,4 @@ git-disjoint
 datafusion
 gpgme
 nextest-runner
+aluvm
