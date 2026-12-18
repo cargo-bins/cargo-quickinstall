@@ -9,3 +9,4 @@ foundationdb-gen
 zond-cli
 zond-cli
 cargo-binstall
+env
