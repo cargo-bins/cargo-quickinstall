@@ -1,3 +1,4 @@
 nextest-runner
 bpf-linker
 ra_ap_rust-analyzer
+datafusion
