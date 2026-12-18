@@ -7,3 +7,4 @@ running-process
 git-disjoint
 datafusion
 gpgme
+nextest-runner
