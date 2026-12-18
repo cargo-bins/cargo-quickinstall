@@ -2,3 +2,4 @@ mdbook-katex
 liteparse
 liteparse
 exa
+clap-stdin
