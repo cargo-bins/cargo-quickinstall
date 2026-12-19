@@ -30,3 +30,4 @@ safe_network
 tor-geoip
 sqlx-cli
 diesel_cli
+rzup
