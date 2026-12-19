@@ -8,3 +8,4 @@ holochain_cli_bundle
 human_bytes
 sequoia-sq
 solana-validator
+z-base-32
