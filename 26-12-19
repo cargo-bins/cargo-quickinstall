@@ -22,3 +22,4 @@ spider_worker
 wasm-opt
 libcst
 tree_magic
+racer
