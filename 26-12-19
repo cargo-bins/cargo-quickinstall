@@ -12,3 +12,4 @@ librespot
 ratatui-image
 spider_worker
 monty-proto
+wasm-opt
