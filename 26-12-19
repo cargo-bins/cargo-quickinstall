@@ -5,3 +5,4 @@ av1an
 remove_dir_all
 av1an
 alacritty
+cargo-binstall
