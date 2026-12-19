@@ -12,3 +12,4 @@ alloc-no-stdlib
 gpgme
 nitro-tpm-attest
 shunkakinoki
+racer
