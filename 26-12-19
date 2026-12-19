@@ -16,3 +16,4 @@ dotenv-flow
 qbsdiff
 sea-streamer-redis
 minicbor
+fast-mvt
