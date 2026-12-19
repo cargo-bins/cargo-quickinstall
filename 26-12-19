@@ -4,3 +4,4 @@ ferrous-opencc
 sea-streamer-kafka
 fuel-gql-client
 industrial-io
+dotenv-flow
