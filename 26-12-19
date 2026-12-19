@@ -24,3 +24,4 @@ ros2-client
 sn_cli
 holochain_cli_sandbox
 shunkakinoki
+sn_faucet
