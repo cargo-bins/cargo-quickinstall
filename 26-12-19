@@ -12,3 +12,4 @@ z-base-32
 holochain_cli_bundle
 laminar
 ratatui-image
+dotenv-flow
