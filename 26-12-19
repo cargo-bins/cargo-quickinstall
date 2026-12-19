@@ -16,3 +16,4 @@ zip-extensions
 fuel-gql-client
 rustrict
 schemafy
+dotenv-flow
