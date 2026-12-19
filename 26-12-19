@@ -2,3 +2,4 @@ clap-stdin
 image_hasher
 laminar
 av1an
+remove_dir_all
