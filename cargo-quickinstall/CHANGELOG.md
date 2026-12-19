@@ -52,6 +52,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.58](https://github.com/cargo-bins/cargo-quickinstall/compare/v0.3.57...v0.3.58) - 2026-12-19
+
+### Other
+
+- update Cargo.lock dependencies
+
 ## [0.3.57](https://github.com/cargo-bins/cargo-quickinstall/compare/v0.3.56...v0.3.57) - 2026-12-12
 
 ### Fixed
