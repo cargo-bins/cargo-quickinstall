@@ -2,3 +2,4 @@ remove_dir_all
 solana-stake-accounts
 re_viewer
 cargo-mutants
+z-base-32
