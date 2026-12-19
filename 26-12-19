@@ -12,3 +12,4 @@ libbpf-cargo
 aluvm
 i3status-rs
 sea-streamer-kafka
+zip-extensions
