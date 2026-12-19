@@ -24,3 +24,4 @@ libcst
 diesel_cli
 libbpf-cargo
 racer
+holochain_cli
