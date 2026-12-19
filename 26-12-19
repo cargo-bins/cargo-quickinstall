@@ -22,3 +22,4 @@ forc
 safe_network
 libcst
 diesel_cli
+libbpf-cargo
