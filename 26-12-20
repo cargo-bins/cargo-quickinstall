@@ -12,3 +12,4 @@ solana-genesis
 solana-keygen
 solana-ledger-tool
 rustfmt
+defguard_boringtun
