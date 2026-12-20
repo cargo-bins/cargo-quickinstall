@@ -20,3 +20,4 @@ gluesql
 io-pim-discovery
 h3o
 rust-bert
+datafusion-cli
