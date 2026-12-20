@@ -9,3 +9,4 @@ nitro-tpm-attest
 borsh
 sp1-prover
 av-scenechange
+cargo-afl
