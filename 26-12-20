@@ -22,3 +22,4 @@ sn_node_rpc_client
 mdbook-katex
 monty-proto
 libbpf-cargo
+agave-xdp-ebpf
