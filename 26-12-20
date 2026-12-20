@@ -16,3 +16,4 @@ defguard_boringtun
 deep_filter
 aluvm
 liteparse
+parquet
