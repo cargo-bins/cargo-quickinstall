@@ -25,3 +25,4 @@ libbpf-cargo
 agave-xdp-ebpf
 text-diff
 sea-streamer-file
+safe_network
