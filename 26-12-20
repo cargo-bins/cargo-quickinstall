@@ -9,3 +9,4 @@ cargo-wasi-src
 apollo-federation
 libublk
 ra_ap_rust-analyzer
+cef
