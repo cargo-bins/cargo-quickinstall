@@ -23,3 +23,4 @@ ra_ap_rust-analyzer
 datafusion-cli
 safe_network
 otel-bootstrap
+dicom-pixeldata
