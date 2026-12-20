@@ -21,3 +21,4 @@ sea-streamer-file
 bp-core
 ra_ap_rust-analyzer
 datafusion-cli
+safe_network
