@@ -11,3 +11,4 @@ fast-mvt
 solana-genesis
 solana-keygen
 solana-ledger-tool
+rustfmt
