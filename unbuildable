@@ -11,3 +11,4 @@ ra_ap_rust-analyzer 0.0.370
 rg 0.2.2
 foundationdb-gen 0.12.0
 blondie 0.7.0
+rustfmt 0.10.0
