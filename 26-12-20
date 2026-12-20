@@ -4,3 +4,4 @@ cef
 dotenv-flow
 bp-core
 tree-sitter-md
+nextest-runner
