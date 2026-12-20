@@ -12,3 +12,4 @@ airshipper
 monty-proto
 rustfmt
 solana-cli
+nvim-rs
