@@ -17,3 +17,4 @@ av-scenechange
 sequoia-sq
 clippy
 ec2_instance_metadata
+cargo-afl
