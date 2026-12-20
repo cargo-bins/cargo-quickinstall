@@ -25,3 +25,4 @@ tree-sitter-md
 faktory
 orc-rust
 safe_network
+nu_plugin_polars
