@@ -16,3 +16,4 @@ rustfmt
 unleash-api-client
 libbpf-cargo
 agave-xdp-ebpf
+aluvm
