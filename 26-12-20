@@ -18,3 +18,4 @@ sequoia-sq
 clippy
 ec2_instance_metadata
 cargo-afl
+sn_node_rpc_client
