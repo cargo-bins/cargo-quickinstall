@@ -13,3 +13,4 @@ cargo-afl
 website_crawler
 solana-genesis
 datafusion
+solana-ledger-tool
