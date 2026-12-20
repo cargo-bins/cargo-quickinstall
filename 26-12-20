@@ -14,3 +14,4 @@ solana-ledger-tool
 rustfmt
 defguard_boringtun
 deep_filter
+aluvm
