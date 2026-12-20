@@ -25,3 +25,4 @@ safe_network
 otel-bootstrap
 dicom-pixeldata
 nitro-tpm-attest
+safe_network
