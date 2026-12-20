@@ -18,3 +18,4 @@ aluvm
 liteparse
 parquet
 sea-streamer-file
+bp-core
