@@ -24,3 +24,4 @@ datafusion-cli
 safe_network
 otel-bootstrap
 dicom-pixeldata
+nitro-tpm-attest
