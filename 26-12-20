@@ -24,3 +24,4 @@ datafusion-cli
 tree-sitter-md
 faktory
 orc-rust
+safe_network
