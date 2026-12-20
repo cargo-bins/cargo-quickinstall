@@ -18,3 +18,4 @@ libbpf-cargo
 agave-xdp-ebpf
 aluvm
 rust-bert
+micromegas-perfetto
