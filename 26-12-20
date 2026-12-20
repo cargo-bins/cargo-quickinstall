@@ -10,3 +10,4 @@ lance
 image_hasher
 decmpfs
 quick-junit
+borsh
