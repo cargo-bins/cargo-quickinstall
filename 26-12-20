@@ -27,3 +27,4 @@ orc-rust
 safe_network
 nu_plugin_polars
 ferrous-opencc
+nu_plugin_polars
