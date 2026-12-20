@@ -12,3 +12,4 @@ av-scenechange
 cargo-afl
 website_crawler
 solana-genesis
+datafusion
