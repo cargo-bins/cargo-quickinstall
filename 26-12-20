@@ -24,3 +24,4 @@ monty-proto
 libbpf-cargo
 agave-xdp-ebpf
 text-diff
+sea-streamer-file
