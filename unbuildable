@@ -19,3 +19,4 @@ sccache 0.10.0
 ra_ap_rust-analyzer 0.0.372
 near-vm-runner 0.39.1
 readcon-core 0.27.2
+airshipper 0.17.0
