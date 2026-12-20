@@ -19,3 +19,4 @@ agave-xdp-ebpf
 aluvm
 rust-bert
 micromegas-perfetto
+ra_ap_rust-analyzer
