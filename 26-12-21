@@ -17,3 +17,4 @@ bp-core
 gix-testtools
 otel-bootstrap
 pgmq
+gix-filter
