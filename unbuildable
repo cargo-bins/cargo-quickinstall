@@ -11,3 +11,4 @@ fasttext 0.8.1
 rls-rustc 0.5.0
 near-vm-runner 0.39.1
 rustfmt 0.10.0
+near-vm-runner 0.39.3
