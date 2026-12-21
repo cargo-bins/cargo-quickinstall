@@ -11,3 +11,4 @@ pgmq
 dotenv-flow
 keepass
 rtx-cli
+remove_dir_all
