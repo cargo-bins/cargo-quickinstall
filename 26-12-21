@@ -20,3 +20,4 @@ sqlx-cli
 decmpfs
 z3tracer
 miden-core-lib
+quick-junit
