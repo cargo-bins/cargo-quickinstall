@@ -5,3 +5,4 @@ iroh-gossip
 rdst
 keepass
 gpgme
+bpf-linker
