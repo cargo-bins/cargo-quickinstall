@@ -19,3 +19,4 @@ lemmy_utils
 keepass
 zram-generator
 tlmcmddb-cli
+gpgme
