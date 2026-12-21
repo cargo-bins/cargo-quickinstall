@@ -13,3 +13,4 @@ tor-geoip
 sea-streamer-stdio
 helius-laserstream
 pgmq
+gix-testtools
