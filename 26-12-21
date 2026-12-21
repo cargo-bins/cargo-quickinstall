@@ -4,3 +4,4 @@ image_hasher
 io-pim-discovery
 pgmq
 dotenv-flow
+rustfmt
