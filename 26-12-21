@@ -9,3 +9,4 @@ borsh
 bpf-linker
 raw-cpuid
 nvim-rs
+image_hasher
