@@ -16,3 +16,4 @@ pgmq
 gix-testtools
 solana-ledger-tool
 cargo-afl
+sqlx-cli
