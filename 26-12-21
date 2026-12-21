@@ -10,3 +10,4 @@ wasm-opt
 cargo-spellcheck
 solana-cli
 libublk
+rust-bert
