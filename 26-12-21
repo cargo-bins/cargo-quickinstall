@@ -5,3 +5,4 @@ borsh
 ec2_instance_metadata
 sp1-prover
 proof-of-sql
+rtx-cli
