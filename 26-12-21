@@ -8,3 +8,4 @@ borsh
 tree-sitter-cli
 dotenv-flow
 hax-driver
+sp1-prover
