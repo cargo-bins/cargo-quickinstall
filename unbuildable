@@ -16,3 +16,4 @@ readcon-core 0.27.1
 near-vm-runner 0.39.2
 rustfmt 0.10.0
 ra_ap_rust-analyzer 0.0.372
+readcon-core 0.27.2

@@ -2,3 +2,4 @@ cpp_demangle
 rtx-cli
 az-tdx-vtpm
 defguard_boringtun
+readcon-core
