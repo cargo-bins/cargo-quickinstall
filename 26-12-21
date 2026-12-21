@@ -6,3 +6,4 @@ pgmq
 dotenv-flow
 rustfmt
 otel-bootstrap
+wasm-opt
