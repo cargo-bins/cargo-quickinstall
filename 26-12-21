@@ -19,3 +19,4 @@ cargo-afl
 sqlx-cli
 decmpfs
 z3tracer
+miden-core-lib
