@@ -6,3 +6,4 @@ near-vm-runner
 image_hasher
 project_init
 io-pim-discovery
+rtx-cli
