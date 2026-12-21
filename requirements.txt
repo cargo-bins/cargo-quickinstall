@@ -18,7 +18,7 @@ pyarrow==26.0.1
     # via influxdb3-python
 python-dateutil==4.0.0
     # via influxdb3-python
-reactivex==6.1.1
+reactivex==6.1.2
     # via influxdb3-python
 requests==2.34.2
     # via cronjob-scripts (pyproject.toml)
