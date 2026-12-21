@@ -13,3 +13,4 @@ libublk
 rust-bert
 gluesql
 unic-langid-impl
+sea-streamer-stdio
