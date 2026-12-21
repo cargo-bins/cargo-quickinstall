@@ -9,3 +9,4 @@ bpf-linker
 mise
 image_hasher
 sea-streamer-stdio
+ratatui-image
