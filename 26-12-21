@@ -3,3 +3,4 @@ borsh
 z-base-32
 cargo-risczero
 near-vm-runner
+image_hasher
