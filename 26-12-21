@@ -8,3 +8,4 @@ lemmy_utils
 borsh
 bpf-linker
 raw-cpuid
+nvim-rs
