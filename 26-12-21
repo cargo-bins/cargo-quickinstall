@@ -11,3 +11,4 @@ cargo-spellcheck
 solana-cli
 libublk
 rust-bert
+gluesql
