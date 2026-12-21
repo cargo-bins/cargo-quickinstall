@@ -18,3 +18,4 @@ ratatui-image
 cargo-spellcheck
 nextest-filtering
 blazediff
+raw-cpuid
