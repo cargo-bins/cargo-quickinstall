@@ -15,3 +15,4 @@ gix-testtools
 solana-ledger-tool
 socketcan
 alsa-sys
+aluvm
