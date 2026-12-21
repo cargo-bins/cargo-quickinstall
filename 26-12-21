@@ -3,3 +3,4 @@ fermium
 project_init
 borsh
 ec2_instance_metadata
+sp1-prover
