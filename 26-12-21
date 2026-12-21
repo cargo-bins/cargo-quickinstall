@@ -15,3 +15,4 @@ helius-laserstream
 pgmq
 gix-testtools
 solana-ledger-tool
+cargo-afl
