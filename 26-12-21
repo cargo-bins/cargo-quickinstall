@@ -10,3 +10,4 @@ bpf-linker
 raw-cpuid
 nvim-rs
 image_hasher
+unic-langid-impl
