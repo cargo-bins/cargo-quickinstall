@@ -5,3 +5,4 @@ io-pim-discovery
 pgmq
 dotenv-flow
 rustfmt
+otel-bootstrap
