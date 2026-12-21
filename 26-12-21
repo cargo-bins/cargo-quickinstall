@@ -9,3 +9,4 @@ otel-bootstrap
 wasm-opt
 cargo-spellcheck
 solana-cli
+libublk
