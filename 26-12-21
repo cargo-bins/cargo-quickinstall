@@ -14,3 +14,4 @@ gpgme
 borsh
 cargo-spellcheck
 solana-cli
+gluesql
