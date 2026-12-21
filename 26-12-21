@@ -7,3 +7,4 @@ arrow-flight
 borsh
 parquet
 tree-sitter-cli
+raw-cpuid
