@@ -21,3 +21,4 @@ near-vm-runner 0.39.1
 readcon-core 0.27.2
 airshipper 0.17.0
 rustfmt 0.10.0
+zram-generator 1.2.1
