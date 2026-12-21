@@ -4,3 +4,4 @@ liteparse
 fermium
 io-pim-discovery
 sha1collisiondetection
+rustfmt
