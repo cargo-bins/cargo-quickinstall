@@ -9,3 +9,4 @@ parquet
 tree-sitter-cli
 raw-cpuid
 nvim-rs
+ratatui-image
