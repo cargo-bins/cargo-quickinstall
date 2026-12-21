@@ -21,3 +21,4 @@ decmpfs
 z3tracer
 miden-core-lib
 quick-junit
+sea-streamer-stdio
