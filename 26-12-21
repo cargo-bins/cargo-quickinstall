@@ -16,3 +16,4 @@ helius-laserstream
 bp-core
 gix-testtools
 otel-bootstrap
+pgmq
