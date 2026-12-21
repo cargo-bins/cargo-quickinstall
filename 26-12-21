@@ -14,3 +14,4 @@ apollo-federation
 bp-core
 pgmq
 quick-junit
+sea-streamer-stdio
