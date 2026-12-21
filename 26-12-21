@@ -4,3 +4,4 @@ rtx-cli
 pgmq
 iroh-gossip
 arrow-flight
+borsh
