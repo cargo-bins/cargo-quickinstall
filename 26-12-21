@@ -16,3 +16,4 @@ unic-langid-impl
 sea-streamer-stdio
 ratatui-image
 cargo-spellcheck
+nextest-filtering
