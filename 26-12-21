@@ -7,3 +7,4 @@ iroh-gossip
 lemmy_utils
 borsh
 bpf-linker
+raw-cpuid
