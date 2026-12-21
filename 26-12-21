@@ -5,3 +5,4 @@ defguard_boringtun
 readcon-core
 iroh-gossip
 lemmy_utils
+borsh
