@@ -5,3 +5,4 @@ minicbor
 dbus-codegen
 cargo-afl
 dotenv-flow
+io-pim-discovery
