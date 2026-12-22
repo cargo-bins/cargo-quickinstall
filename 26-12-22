@@ -4,3 +4,4 @@ cpp_demangle
 perfcnt
 lance
 sp1-core-executor-runner-binary
+sp1-prover
