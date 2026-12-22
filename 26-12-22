@@ -19,3 +19,4 @@ xet-client
 nextest-runner
 burn-tch
 foundationdb-gen
+holochain_keystore
