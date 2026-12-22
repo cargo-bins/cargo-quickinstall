@@ -21,3 +21,4 @@ burn-tch
 foundationdb-gen
 holochain_keystore
 xet-data
+wasm_split_cli_support
