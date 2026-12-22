@@ -4,3 +4,4 @@ ducc-sys
 minicbor
 dbus-codegen
 cargo-afl
+dotenv-flow
