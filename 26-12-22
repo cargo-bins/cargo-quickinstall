@@ -24,3 +24,4 @@ xet-data
 wasm_split_cli_support
 image_hasher
 agave-xdp-ebpf
+sp1-core-executor-runner-binary
