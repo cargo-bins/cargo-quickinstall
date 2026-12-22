@@ -22,3 +22,4 @@ readcon-core 0.27.2
 airshipper 0.17.0
 rustfmt 0.10.0
 zram-generator 1.2.1
+foundationdb-gen 0.12.0
