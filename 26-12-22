@@ -13,3 +13,4 @@ foundationdb-gen
 temporalio-sdk-core
 r3bl_tuify
 schemafy
+tree-sitter-cli
