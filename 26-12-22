@@ -16,3 +16,4 @@ crypto-cli-tools
 statime-linux
 micromegas-perfetto
 xet-client
+nextest-runner
