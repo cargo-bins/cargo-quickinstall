@@ -22,3 +22,4 @@ ducc-sys
 spl-token-cli
 dotenv-flow
 sequoia-policy-config
+rust_iso3166
