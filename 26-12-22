@@ -5,3 +5,4 @@ micromegas-perfetto
 xet-client
 libublk
 clap-stdin
+wasm_split_cli_support
