@@ -10,3 +10,4 @@ nkeys
 rustrict
 xet-client
 foundationdb-gen
+temporalio-sdk-core
