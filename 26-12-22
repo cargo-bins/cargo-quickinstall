@@ -3,3 +3,4 @@ rav1e
 ducc-sys
 minicbor
 dbus-codegen
+cargo-afl
