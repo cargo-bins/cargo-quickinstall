@@ -5,3 +5,4 @@ lance
 dbus-codegen
 nextest-runner
 nkeys
+datafusion
