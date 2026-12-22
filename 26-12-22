@@ -2,3 +2,4 @@ dbus-codegen
 nextest-runner
 nkeys
 micromegas-perfetto
+xet-client
