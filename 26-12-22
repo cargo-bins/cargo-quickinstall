@@ -6,3 +6,4 @@ dbus-codegen
 cargo-afl
 dotenv-flow
 io-pim-discovery
+z3tracer
