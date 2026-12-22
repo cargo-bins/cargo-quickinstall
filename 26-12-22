@@ -26,3 +26,4 @@ image_hasher
 agave-xdp-ebpf
 sp1-core-executor-runner-binary
 bp-core
+sha1collisiondetection
