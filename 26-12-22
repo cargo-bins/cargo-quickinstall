@@ -12,3 +12,4 @@ micromegas-perfetto
 gluesql
 spider_cli
 gix-filter
+temporalio-sdk-core
