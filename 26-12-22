@@ -10,3 +10,4 @@ crypto-cli-tools
 trunk
 gix-filter
 foundationdb-gen
+spl-token-cli
