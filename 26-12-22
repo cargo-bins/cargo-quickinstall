@@ -6,3 +6,4 @@ dbus-codegen
 nextest-runner
 nkeys
 datafusion
+stellar-xdr
