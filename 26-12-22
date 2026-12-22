@@ -4,3 +4,4 @@ nkeys
 micromegas-perfetto
 xet-client
 libublk
+clap-stdin
