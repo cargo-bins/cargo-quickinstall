@@ -25,3 +25,4 @@ sequoia-policy-config
 rust_iso3166
 sp1-core-executor-runner-binary
 topcoat-font
+tor-geoip
