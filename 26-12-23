@@ -10,3 +10,4 @@ clap-stdin
 nextest-runner
 nkeys
 dotenv-flow
+sudo-rs
