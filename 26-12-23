@@ -7,3 +7,4 @@ winpty-rs
 readcon-core
 clap-stdin
 autumn-web
+sequoia-sq
