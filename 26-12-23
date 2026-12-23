@@ -15,3 +15,4 @@ jsonata-rs
 tectonic
 cargo-risczero
 sigstat-grpc
+opencv-binding-generator
