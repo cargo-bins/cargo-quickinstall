@@ -10,3 +10,4 @@ cargo-risczero
 sea-streamer-kafka
 rdst
 opencv-binding-generator
+project_init
