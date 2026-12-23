@@ -16,3 +16,4 @@ tectonic
 cargo-risczero
 sigstat-grpc
 opencv-binding-generator
+lair_keystore_api
