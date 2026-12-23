@@ -4,3 +4,4 @@ nextest-runner
 nkeys
 dotenv-flow
 bp-core
+io-pim-discovery
