@@ -26,3 +26,4 @@ keepass
 sigstat-grpc
 datafusion
 opencv-binding-generator
+lair_keystore_api
