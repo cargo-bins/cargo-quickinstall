@@ -8,11 +8,11 @@ does not change, and nothing quickinstall can change about the environment
 is a compile_error!() pointing at the real crate, crates that only build on
 unix built for Windows, crates that no longer compile on the current Rust, and
 crates that build but install nothing, because their binaries need features
-that build-crate.sh does not turn on. When that changes, remove the crates it
-fixes from `unbuildable` on the trigger/* branches. Errors in dependencies,
-build scripts and the linker don't count: those may be fixed by a new release
-of a dependency, or by a change to the build environment, like the static
-OpenSSL in the Linux sandbox.
+that build-crate.sh does not turn on. When that changes, remove the versions it
+fixes from `unbuildable` and the date files on the trigger/* branches. Errors
+in dependencies, build scripts and the linker don't count: those may be fixed
+by a new release of a dependency, or by a change to the build environment, like
+the static OpenSSL in the Linux sandbox.
 
 Only the last `cargo install` attempt in the log counts, since build-crate.sh
 retries without `--locked`, and that may fail differently.
