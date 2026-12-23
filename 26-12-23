@@ -9,3 +9,4 @@ lair_keystore
 solana-cli
 maliput-sdk
 raw-cpuid
+east-asian-width
