@@ -29,9 +29,13 @@ MAX_CHECKS_PER_QUEUE = 1000
 # MAX_TRIGGERS is set: cronjob.yml sets it to the number of free build slots.
 MAX_TRIGGERS_PER_TARGET = 4
 # The builds run offline in a fixed sandbox, so building a version that failed
-# again fails the same way. Give up on a crate, whatever the version, after
-# this many failures on a target in the last 7 days.
+# again fails the same way. Give up on a crate after this many failures on a
+# target, whatever the version, in the last CRATE_FAILURE_DAYS days, and on a
+# version in the last VERSION_FAILURE_DAYS days. A new release of a dependency
+# or a change to the sandbox can fix a version, so don't give up on it for good.
 MAX_FAILURES = 2
+CRATE_FAILURE_DAYS = 7
+VERSION_FAILURE_DAYS = 30
 
 
 @dataclass
@@ -39,7 +43,7 @@ class QueueInfo:
     type: str
     target: str
     queue: list[CrateAndMaybeVersion]
-    # (crate, version) pairs that can never build for this target.
+    # (crate, version) pairs not to build for this target, see get_unbuildable().
     unbuildable: frozenset[tuple[str, str]] = frozenset()
 
 
@@ -63,10 +67,10 @@ def main():
     * shuffle the list of lists, put the "failed" lists first (see ordered_queues()),
       and then round-robin between each list:
         * take the head of the list
-        * if we already tried to build this package MAX_FAILURES times in the last 7 days, skip it
-          (TODO: also record the version in the failure log?)
-        * if this version of the package failed on a compile error in its own source, or the
-          Sign job rejected its tarball, skip it for good, see get_unbuildable()
+        * if we already tried to build this package MAX_FAILURES times in the last 7 days, or this
+          version of it in the last 30 days, skip it
+        * if this version of the package failed on a compile error in its own source, has no
+          binaries, or the Sign job rejected its tarball, skip it for good, see get_unbuildable()
         * check its latest version + if we have a package built for it. If we don't have a package
           built for it, and this run did not already trigger this version for this target, trigger
           a build
@@ -112,9 +116,7 @@ def main():
             continue
 
         tracking_worktree_path = checkout_worktree_for_target(target)
-        excluded = get_excluded(
-            tracking_worktree_path, days=7, max_failures=MAX_FAILURES
-        )
+        excluded = get_excluded(tracking_worktree_path)
         unbuildable = get_unbuildable(tracking_worktree_path)
 
         # This should be a small list of crates, so we should get around to checking everything here
@@ -343,42 +345,60 @@ def without_excluded(
     return [c for c in queue if c["crate"] not in excluded]  # type: ignore - sneaky downcast
 
 
+def get_failures(tracking_worktree_path: str, days: int) -> list[list[str]]:
+    """
+    The builds that failed on the last `days` days that had any, as [crate, version], from the
+    files that add-exclude.sh writes, one per day.
+    """
+    files = sorted(Path(tracking_worktree_path).glob("*-*-*"), reverse=True)
+    return [
+        fields
+        for file in files[:days]
+        for line in file.read_text().splitlines()
+        if (fields := line.split())
+    ]
+
+
 @lru_cache
-def get_excluded(tracking_worktree_path: str, days: int, max_failures: int) -> set[str]:
+def get_excluded(tracking_worktree_path: str) -> set[str]:
     """
-    if a crate has reached `max_failures` failures in the last `days` days then we exclude it
+    The crates that failed MAX_FAILURES times, whatever the version, in the last
+    CRATE_FAILURE_DAYS days.
     """
-    failures: Counter[str] = Counter()
-
-    failure_filenames = list(Path(tracking_worktree_path).glob("*-*-*"))
-    failure_filenames.sort(reverse=True)
-
-    for failure_filename in failure_filenames[:days]:
-        with open(failure_filename, "r") as file:
-            failures.update(
-                Counter(stripped for line in file if (stripped := line.strip()))
-            )
-
-    return {crate for crate, count in failures.items() if count >= max_failures}
+    failures = Counter(
+        fields[0] for fields in get_failures(tracking_worktree_path, CRATE_FAILURE_DAYS)
+    )
+    return {crate for crate, count in failures.items() if count >= MAX_FAILURES}
 
 
 @lru_cache
 def get_unbuildable(tracking_worktree_path: str) -> frozenset[tuple[str, str]]:
     """
-    The (crate, version) pairs in the `unbuildable` file, one "crate version" per line, which
-    add-exclude.sh appends to when a build failed on a compile error in the crate's own source
-    (see root_crate_error.py), or the Sign job rejected its tarball (see check-tarball.py).
-    Building that version again would fail the same way, but a new version gets built as usual.
+    The (crate, version) pairs that failed MAX_FAILURES times in the last VERSION_FAILURE_DAYS
+    days, and the ones in the `unbuildable` file, one "crate version" per line, which
+    add-exclude.sh appends to when a build failed on a compile error in the crate's own source or
+    for lack of binaries (see root_crate_error.py), or the Sign job rejected its tarball (see
+    check-tarball.py). Building that version again would fail the same way, but a new version gets
+    built as usual.
     """
+    # Files from before add-exclude.sh recorded versions have only the crate on each line.
+    failures = Counter(
+        (fields[0], fields[1])
+        for fields in get_failures(tracking_worktree_path, VERSION_FAILURE_DAYS)
+        if len(fields) == 2
+    )
+    unbuildable = {pair for pair, count in failures.items() if count >= MAX_FAILURES}
+
     try:
         with open(Path(tracking_worktree_path) / "unbuildable", "r") as file:
-            return frozenset(
+            unbuildable.update(
                 (fields[0], fields[1])
                 for line in file
                 if len(fields := line.split()) == 2
             )
     except FileNotFoundError:
-        return frozenset()
+        pass
+    return frozenset(unbuildable)
 
 
 @lru_cache

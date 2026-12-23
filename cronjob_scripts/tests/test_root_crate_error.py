@@ -41,6 +41,24 @@ error: linking with `cc` failed: exit status: 1
 error: could not compile `foo` (bin "foo") due to 1 previous error
 """
 
+NO_BINARIES = r"""
+  Installing iroh-gossip v0.103.0
+warning: none of the package's binaries are available for install using the selected features
++ echo '`cargo-install` does not install any binaries!'
+`cargo-install` does not install any binaries!
+"""
+
+NO_BINARIES_WINDOWS = (
+    "  Installing ducc-sys v0.1.2\r\n"
+    "\x1b[31;1m\x1b[0m\x1b[36;1m 250 | \x1b[0m . $binaries) { \x1b[36;1mthrow '`cargo-install` does not install any binaries!'\x1b[0m }\x1b[0m\r\n"
+    "\x1b[31;1m\x1b[0m\x1b[36;1m     | \x1b[31;1m`cargo-install` does not install any binaries!\x1b[0m\r\n"
+)
+
+LIBRARY = r"""
+error: there is nothing to install in `y v0.1.0`, because it has no binaries
+`cargo install` is only for installing programs, and can't be used with libraries.
+"""
+
 
 class TestRootCrateError(unittest.TestCase):
     def test_stub(self):
@@ -60,6 +78,19 @@ class TestRootCrateError(unittest.TestCase):
 
     def test_warning_in_the_crate_then_linker_error(self):
         self.assertIsNone(root_crate_error("foo", "1.0.0", log(LINKER)))
+
+    def test_no_binaries(self):
+        message = "`cargo-install` does not install any binaries!"
+        self.assertEqual(
+            root_crate_error("iroh-gossip", "0.103.0", log(NO_BINARIES)), message
+        )
+        self.assertEqual(
+            root_crate_error("ducc-sys", "0.1.2", log(NO_BINARIES_WINDOWS)),
+            f"     | {message}",
+        )
+
+    def test_library(self):
+        self.assertIsNotNone(root_crate_error("y", "0.1.0", log(LIBRARY)))
 
     def test_other_version(self):
         self.assertIsNone(root_crate_error("rg", "0.2.3", log(STUB)))
