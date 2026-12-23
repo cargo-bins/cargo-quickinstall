@@ -7,3 +7,4 @@ bp-core
 b
 q
 clap-stdin
+nextest-runner
