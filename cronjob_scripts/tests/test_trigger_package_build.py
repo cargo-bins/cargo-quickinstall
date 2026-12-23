@@ -57,6 +57,13 @@ class TestFailures(unittest.TestCase):
         path = self.worktree({"26-12-01": "a\nb 1.0.0\n", "26-12-02": "a 1.0.1\n"})
         self.assertEqual(get_excluded(path), {"a"})
 
+    def test_crate_excluded_for_7_days(self):
+        files = {f"26-12-0{day}": "" for day in range(2, 8)}
+        path = self.worktree({"26-12-01": "a 1.0.0\na 1.0.0\n"} | files)
+        self.assertEqual(get_excluded(path), {"a"})
+        path = self.worktree({"26-11-30": "a 1.0.0\na 1.0.0\n", "26-12-01": ""} | files)
+        self.assertEqual(get_excluded(path), set())
+
     def test_version_stays_unbuildable_after_the_crate_is_not_excluded(self):
         path = self.worktree(
             self.with_quiet_days(

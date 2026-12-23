@@ -33,6 +33,8 @@ MAX_TRIGGERS_PER_TARGET = 4
 # target, whatever the version, in the last CRATE_FAILURE_DAYS days, and on a
 # version in the last VERSION_FAILURE_DAYS days. A new release of a dependency
 # or a change to the sandbox can fix a version, so don't give up on it for good.
+# After such a change, delete the lines of the versions it fixes from the files
+# on the trigger/* branches to build them sooner.
 MAX_FAILURES = 2
 CRATE_FAILURE_DAYS = 7
 VERSION_FAILURE_DAYS = 30
@@ -437,7 +439,7 @@ def get_current_version_if_unbuilt(
         return None
 
     if (crate, version["vers"]) in unbuildable:
-        print(f"{crate} {version['vers']} is unbuildable for {target}")
+        print(f"{crate} {version['vers']} is unbuildable or keeps failing for {target}")
         return None
 
     tag = f"{crate}-{version['vers']}"

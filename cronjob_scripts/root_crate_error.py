@@ -4,14 +4,15 @@ source, or because the crate has no binary to install, from the build job's log.
 
 Such a failure won't go away by building the same version again: the source
 does not change, and nothing quickinstall can change about the environment
-(libraries, tools, features) gets rid of it. That covers stub crates, whose
-whole source is a compile_error!() pointing at the real crate, crates that only
-build on unix built for Windows, crates that no longer compile on the current
-Rust, and crates that build but install nothing, because their binaries need
-features that build-crate.sh does not turn on. Errors in dependencies, build
-scripts and the linker don't count: those may be fixed by a new release of a
-dependency, or by a change to the build environment, like the static OpenSSL
-in the Linux sandbox.
+(libraries, tools) gets rid of it. That covers stub crates, whose whole source
+is a compile_error!() pointing at the real crate, crates that only build on
+unix built for Windows, crates that no longer compile on the current Rust, and
+crates that build but install nothing, because their binaries need features
+that build-crate.sh does not turn on. When that changes, remove the crates it
+fixes from `unbuildable` on the trigger/* branches. Errors in dependencies,
+build scripts and the linker don't count: those may be fixed by a new release
+of a dependency, or by a change to the build environment, like the static
+OpenSSL in the Linux sandbox.
 
 Only the last `cargo install` attempt in the log counts, since build-crate.sh
 retries without `--locked`, and that may fail differently.
