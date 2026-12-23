@@ -7,3 +7,4 @@ remove_dir_all
 nextest-runner
 laminar
 sudo-rs
+github-copilot-sdk
