@@ -14,3 +14,4 @@ rust-bert
 jsonata-rs
 tectonic
 cargo-risczero
+sigstat-grpc
