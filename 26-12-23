@@ -24,3 +24,4 @@ libbpf-cargo
 az-snp-vtpm
 keepass
 sigstat-grpc
+datafusion
