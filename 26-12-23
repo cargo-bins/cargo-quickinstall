@@ -21,3 +21,4 @@ bp-core
 pgmq
 kani-verifier
 libbpf-cargo
+az-snp-vtpm
