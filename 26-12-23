@@ -12,3 +12,4 @@ crypto-cli-tools
 rustfmt-nightly
 git-disjoint
 cargo-risczero
+rssn
