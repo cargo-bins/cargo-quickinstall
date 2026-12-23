@@ -6,3 +6,4 @@ nextest-filtering
 nkeys
 bp-core
 io-pim-discovery
+jsonata-rs
