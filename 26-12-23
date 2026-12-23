@@ -20,3 +20,4 @@ jsonata-rs
 bp-core
 pgmq
 kani-verifier
+libbpf-cargo
