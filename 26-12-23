@@ -9,3 +9,4 @@ git-disjoint
 cargo-risczero
 sea-streamer-kafka
 rdst
+opencv-binding-generator
