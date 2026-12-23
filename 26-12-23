@@ -25,3 +25,4 @@ az-snp-vtpm
 keepass
 sigstat-grpc
 datafusion
+opencv-binding-generator
