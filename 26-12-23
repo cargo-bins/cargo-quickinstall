@@ -8,3 +8,4 @@ rust-bert
 git-disjoint
 cargo-risczero
 sea-streamer-kafka
+rdst
