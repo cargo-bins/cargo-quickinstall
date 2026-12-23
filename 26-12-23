@@ -4,3 +4,4 @@ liteparse
 ra_ap_rust-analyzer
 sark0y_tam_rst
 remove_dir_all
+nextest-runner
