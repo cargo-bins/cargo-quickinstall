@@ -7,3 +7,4 @@ defguard_boringtun
 racer
 lair_keystore
 solana-cli
+maliput-sdk
