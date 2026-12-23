@@ -10,3 +10,4 @@ solana-cli
 maliput-sdk
 raw-cpuid
 east-asian-width
+rust-bert
