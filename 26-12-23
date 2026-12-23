@@ -3,3 +3,4 @@ az-tdx-vtpm
 defguard_boringtun
 ra_ap_rust-analyzer
 sark0y_tam_rst
+winpty-rs
