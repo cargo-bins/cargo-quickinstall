@@ -9,3 +9,4 @@ io-pim-discovery
 jsonata-rs
 libbpf-cargo
 librespot
+sccache
