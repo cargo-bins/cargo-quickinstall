@@ -2,3 +2,4 @@ jujutsu
 commonware-conformance-macros
 stellar-xdr 30.0.0
 syd 3.60.0
+rdst 0.20.14
