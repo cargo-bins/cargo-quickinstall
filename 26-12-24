@@ -7,3 +7,4 @@ ra_ap_rust-analyzer
 sea-streamer-socket
 defguard_boringtun
 borsh
+jsonata-rs 0.16.0
