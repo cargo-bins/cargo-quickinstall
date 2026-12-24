@@ -7,3 +7,4 @@ project_init
 arrow-flight
 sea-streamer-socket
 sequoia-policy-config 0.8.2
+cargo-gha 1.0.2
