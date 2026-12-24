@@ -8,3 +8,4 @@ sn_node
 sn_faucet
 sp1-core-executor-runner-binary
 defguard_boringtun
+holochain_keystore
