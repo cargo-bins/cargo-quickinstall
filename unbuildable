@@ -15,3 +15,4 @@ foundationdb-gen 0.12.0
 ra_ap_rust-analyzer 0.0.373
 lemmy_utils 0.19.22
 ducc-sys 0.1.2
+cargo 0.102.0
