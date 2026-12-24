@@ -25,3 +25,4 @@ cargo-script 0.2.8
 rustfmt 0.10.0
 blondie 0.7.0
 re_viewer 0.47.0
+jujutsu 0.7.2
