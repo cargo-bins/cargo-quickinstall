@@ -5,3 +5,4 @@ libcst 1.9.0
 jsonata-rs 0.16.0
 keepass 0.18.9
 rust_iso3166 0.2.0
+solana-validator 1.18.26
