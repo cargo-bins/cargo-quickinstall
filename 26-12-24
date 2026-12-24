@@ -10,3 +10,4 @@ sp1-core-executor-runner-binary
 defguard_boringtun
 holochain_keystore
 sequoia-policy-config 0.8.2
+sea-streamer-kafka 0.5.0
