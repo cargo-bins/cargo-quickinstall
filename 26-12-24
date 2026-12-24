@@ -24,3 +24,4 @@ bpf-linker 0.13.0
 kanidm 0.1.1
 kanidm 0.1.1
 cargo 0.102.0
+sha1collisiondetection 0.4.0
