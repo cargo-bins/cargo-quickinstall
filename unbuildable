@@ -16,3 +16,4 @@ foundationdb-gen 0.12.0
 ra_ap_rust-analyzer 0.0.373
 aluvm 0.12.0
 cradle 0.2.2
+rust_iso3166 0.2.0
