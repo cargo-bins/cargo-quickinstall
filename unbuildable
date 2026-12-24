@@ -17,3 +17,4 @@ io-pim-discovery 0.15.0
 jsonata-rs 0.16.0
 keepass 0.18.9
 rust_iso3166 0.2.0
+lemmy_utils 0.19.22
