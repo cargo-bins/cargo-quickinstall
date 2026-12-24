@@ -1,3 +1,4 @@
 sp1-core-executor-runner-binary
 uniffi
 io-pim-discovery 0.15.0
+libcst 1.9.0
