@@ -140,7 +140,9 @@ jobs:
       version: 0.2.9
       target_arch: x86_64-unknown-linux-gnu
       build_os: ubuntu-latest
-      branch: ${{ github.head_ref }}
+      # Not github.head_ref: the branch of a pull request from a fork is not in
+      # this repository, but the merge commit that this runs on is.
+      branch: ${{ github.sha }}
       always_build: 1
       skip_upload: true
       # The signing environment only allows main.
