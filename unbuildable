@@ -30,3 +30,4 @@ rdst 0.20.14
 pgmq 0.33.7
 cargo 0.102.0
 re_query 0.47.0
+otel-bootstrap 2.21.2
