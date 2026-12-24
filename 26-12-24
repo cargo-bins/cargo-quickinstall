@@ -22,3 +22,4 @@ pgmq 0.33.7
 tree_magic 0.2.3
 cargo-risczero 3.2.0
 xet-data 1.8.2
+http-server 0.8.9
