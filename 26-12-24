@@ -5,3 +5,4 @@ crypto-cli-tools
 commonware-conformance-macros
 image_hasher
 sn_node
+sn_faucet
