@@ -45,8 +45,8 @@ RUN --mount=type=bind,source=supported-targets,target=/tmp/supported-targets \
     apt-get update \
     && apt-get install -y --no-install-recommends \
         autoconf automake build-essential ca-certificates clang cmake curl file \
-        git gperf jq libtool lld llvm nasm ninja-build perl pkg-config \
-        protobuf-compiler python3 python3-venv unzip xz-utils \
+        git gperf jq libdeflate-tools libtool lld llvm nasm ninja-build perl \
+        pkg-config protobuf-compiler python3 python3-venv unzip xz-utils \
     && rm -rf /var/lib/apt/lists/* \
     && targets="$(tr -s ' ' '\n' < /tmp/supported-targets | grep -- '-linux-')" \
     && url="https://static.rust-lang.org/rustup/dist/$(uname -m)-unknown-linux-gnu/rustup-init" \
