@@ -2,3 +2,4 @@ image_hasher
 diesel_cli
 sp1-core-executor-runner-binary
 borsh
+soroban-cli 30.1.0
