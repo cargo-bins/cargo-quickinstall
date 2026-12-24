@@ -5,3 +5,4 @@ nextest-filtering
 image_hasher
 diesel_cli
 ra_ap_rust-analyzer
+aluvm 0.12.0
