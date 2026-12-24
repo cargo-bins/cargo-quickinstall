@@ -31,3 +31,4 @@ tree_magic 0.2.3
 xet-data 1.8.2
 re_query 0.47.0
 otel-bootstrap 2.21.2
+cargo 0.102.0
