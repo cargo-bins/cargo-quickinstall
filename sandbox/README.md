@@ -82,9 +82,9 @@ new Rust release, or a change to this folder, `supported-targets` or
 `zigbuild-requirements.txt`, makes a new tag.
 [sandbox-image.yml](../.github/workflows/sandbox-image.yml) is the only
 workflow that pushes the image, and it runs no crate code. If the tag isn't
-published yet (a pull request that changes the image, or a Rust release in
-the last hour), `build-version.sh` builds the image itself, before any crate
-code runs.
+published yet (a pull request that changes the image, or a Rust release that
+the schedule hasn't picked up yet), `build-version.sh` builds the image
+itself, before any crate code runs.
 
 The image is never kept in the Actions cache: crate code on other runners
 could write to that cache, and poison it.

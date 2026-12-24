@@ -65,7 +65,7 @@ sequenceDiagram
     participant Cron as Cronjob (main)
     participant Build as Build job<br/>permissions: {}
     participant Sign as Sign job<br/>signing key
-    participant Upload as Upload job<br/>contents: write
+    participant Upload as Upload job<br/>contents: write, actions: write
     participant Fail as Failure job<br/>contents: write
     participant Next as next-build job<br/>actions: write
 
@@ -131,30 +131,27 @@ caches at all.
 ### Signing
 
 Once the builder is finished, we throw it in the bin, and the Sign job picks
-up the tarball on a fresh `ubuntu-latest` runner. It is the only job of a
-build that gets the minisign key, and the only code from the repository that
-it runs is [check-tarball.py](.github/scripts/check-tarball.py), taken from
-main, never from the branch being built. That script only lets through plain
-files with plain names that aren't one of rustup's proxies (`cargo`, `rustc`,
-...), because clients untar the package straight into `~/.cargo/bin`. Then the
-job signs the tarball with `minisign -S`, which puts the file name in the
-signed trusted comment.
-
-The one-off [repack-v7.yml](.github/workflows/repack-v7.yml), which rewrites
-old packages, has a Sign job of its own that works the same way.
+up the tarball on a fresh `ubuntu-latest` runner. It is the only job that gets
+the minisign key, and the only code from the repository that it runs is
+[check-tarball.py](.github/scripts/check-tarball.py), taken from main, never
+from the branch being built. That script only lets through plain files with
+plain names that aren't one of rustup's proxies (`cargo`, `rustc`, ...),
+because clients untar the package straight into `~/.cargo/bin`. Then the job
+signs the tarball with `minisign -S`, which puts the file name in the signed
+trusted comment.
 
 The Upload job then creates the `$CRATE-$VERSION` tag and release, and uploads
 the tarball and its `.sig`. It runs no crate code, and it treats the tarball
 as an opaque file.
 
 [cargo-binstall](https://github.com/cargo-bins/cargo-binstall) checks the
-signature against its built-in copy of the key in [minisign.pub](minisign.pub).
-Since 1.28.0 it also checks that the file name in the trusted comment is the
-one it asked for, so a signature for a different crate, version or target
-doesn't pass. Packages built before
-September 2023 have no signature, and by default cargo-binstall installs an
-unsigned package without checking it: pass `--only-signed` to refuse those.
-The `cargo-quickinstall` client itself does not check signatures.
+signature against its built-in copy of the key in
+[minisign.pub](minisign.pub). Since 1.28.0 it also checks that the file name
+in the trusted comment is the one it asked for, so a signature for a different
+crate, version or target doesn't pass. Every package has a signature, but by
+default cargo-binstall installs a package whose signature it can't download
+without checking it: pass `--only-signed` to refuse those. The
+`cargo-quickinstall` client itself does not check signatures.
 
 ### What a malicious crate can do
 
@@ -168,8 +165,9 @@ by running `cargo install $CRATE`.
 A crate can also make its own build fail. The failure job records that on
 the `trigger/<target>` branch, which only ever names the crate that was being
 built. It also reads the build log, which is the crate's own output, so it
-only looks for a compile error in that crate's own source in there, and only
-ever marks that one version as unbuildable.
+only uses it to tell whether that version itself can build (a compile error
+in its own source, or no binaries to install), and only ever marks that one
+version as unbuildable. Failures are recorded only for builds on `builds`.
 
 There are probably holes in this logic. `cargo-quickinstall` has never had a
 formal audit. If you find one, please report it as described

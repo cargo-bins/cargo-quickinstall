@@ -40,7 +40,7 @@ flowchart TB
     crate["next crate"] --> valid{"valid crate name?"}
     valid -->|no| skip(["skip"])
     valid -->|yes| latest["latest stable version from the crates.io index<br/>(or the version someone asked for)"]
-    latest --> unb{"in the unbuildable list?"}
+    latest --> unb{"unbuildable, or failed twice<br/>in the last 30 day files?"}
     unb -->|yes| skip
     unb -->|no| built{"tarball already in the release?"}
     built -->|yes| skip
@@ -65,17 +65,17 @@ crates get special features, see `trigger_for_target()`.
 
 ## Files
 
-| File                                                       | What it does                                                                              |
-| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [trigger_package_build.py](trigger_package_build.py)       | the entry point (`trigger-package-build`): queues, checks, dispatches                     |
-| [architectures.py](architectures.py)                       | which runner OS builds each target; `TARGET_ARCH=all` means every target                  |
-| [stats.py](stats.py)                                       | queries the install reports that the stats server stores in InfluxDB                      |
-| [crates_io_popular_crates.py](crates_io_popular_crates.py) | the popular binary crates, from the crates.io database dump                               |
-| [get_latest_version.py](get_latest_version.py)             | the latest non-yanked stable version and its features, from the crates.io index           |
-| [checkout_worktree.py](checkout_worktree.py)               | checks out `trigger/<target>` in a worktree, to read the exclude files                    |
-| [root_crate_error.py](root_crate_error.py)                 | used by the failure job: did the build fail on a compile error in the crate's own source? |
-| [find-common-failures.py](find-common-failures.py)         | a tool for maintainers: groups the errors of recent failed builds                         |
-| [tests/](tests/)                                           | unit tests                                                                                |
+| File                                                       | What it does                                                                                                   |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [trigger_package_build.py](trigger_package_build.py)       | the entry point (`trigger-package-build`): queues, checks, dispatches                                          |
+| [architectures.py](architectures.py)                       | which runner OS builds each target; `TARGET_ARCH=all` means every target                                       |
+| [stats.py](stats.py)                                       | queries the install reports that the stats server stores in InfluxDB                                           |
+| [crates_io_popular_crates.py](crates_io_popular_crates.py) | the popular binary crates, from the crates.io database dump                                                    |
+| [get_latest_version.py](get_latest_version.py)             | the latest non-yanked stable version and its features, from the crates.io index                                |
+| [checkout_worktree.py](checkout_worktree.py)               | checks out `trigger/<target>` in a worktree, to read the exclude files                                         |
+| [root_crate_error.py](root_crate_error.py)                 | used by the failure job: did the build fail on a compile error in the crate's own source, or find no binaries? |
+| [find-common-failures.py](find-common-failures.py)         | a tool for maintainers: groups the errors of recent failed builds                                              |
+| [tests/](tests/)                                           | unit tests                                                                                                     |
 
 `architectures.py` repeats the target list in
 [supported-targets](../supported-targets), and a test keeps the two in sync.

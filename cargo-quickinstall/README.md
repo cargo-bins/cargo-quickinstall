@@ -52,8 +52,8 @@ https://github.com/cargo-bins/cargo-quickinstall/releases/download/CRATE-VERSION
 ```
 
 Each tarball holds the crate's binaries, with no directories, ready to be
-untarred into `~/.cargo/bin`. The client also tries an older layout, with
-one release per target, which only very old packages use.
+untarred into `~/.cargo/bin`. The client still tries an older layout, with
+one release per target, but no release uses it any more.
 
 ## The stats report
 
