@@ -24,3 +24,4 @@ rustfmt 0.10.0
 zram-generator 1.2.1
 foundationdb-gen 0.12.0
 ra_ap_rust-analyzer 0.0.373
+anpa 0.13.0
