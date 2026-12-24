@@ -7,3 +7,4 @@ soroban-cli 30.1.0
 tree-sitter-cli 0.27.3
 re_viewer 0.47.0
 db-keystore 0.6.0
+lemmy_utils 0.19.22
