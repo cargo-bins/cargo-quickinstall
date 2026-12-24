@@ -6,3 +6,4 @@ diesel_cli
 ra_ap_rust-analyzer
 sea-streamer-socket
 defguard_boringtun
+borsh
