@@ -6,3 +6,4 @@ defguard_boringtun
 uniffi
 io-pim-discovery 0.15.0
 re_viewer 0.47.0
+rdst 0.20.14
