@@ -23,3 +23,4 @@ zram-generator 1.2.1
 ra_ap_rust-analyzer 0.0.373
 jujutsu 0.7.2
 raw-cpuid 11.6.0
+anpa 0.13.0

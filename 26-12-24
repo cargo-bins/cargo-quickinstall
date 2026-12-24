@@ -10,3 +10,4 @@ help
 cargo-gha 1.0.2
 cargo-gha 1.0.2
 raw-cpuid 11.6.0
+anpa 0.13.0
