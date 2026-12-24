@@ -360,8 +360,10 @@ done
 # (#87). ustar has no extension headers, so holes are written out as zeros.
 # --numeric-owner leaves out the build user's name, as V7 tarballs did.
 #
+# libdeflate compresses better than gzip and zlib, into the same format.
+#
 # BINARIES is a space-separated list of files, so it can't be quoted
 # shellcheck disable=SC2086
-tar --format=ustar --numeric-owner -c $BINARIES | gzip -9 -c >"${OUT_DIR}/${CRATE}-${VERSION}-${TARGET_ARCH}.tar.gz"
+tar --format=ustar --numeric-owner -c $BINARIES | libdeflate-gzip -12 -c >"${OUT_DIR}/${CRATE}-${VERSION}-${TARGET_ARCH}.tar.gz"
 
 echo "${OUT_DIR}/${CRATE}-${VERSION}-${TARGET_ARCH}.tar.gz"
