@@ -3,3 +3,4 @@ orc-rust
 nkeys
 nextest-filtering
 image_hasher
+diesel_cli
