@@ -4,3 +4,4 @@ nkeys
 nextest-filtering
 image_hasher
 diesel_cli
+ra_ap_rust-analyzer
