@@ -13,3 +13,4 @@ cargo-gha 1.0.2
 anpa 0.13.0
 safe_network 0.58.13
 paru 1.11.0
+sequoia-sq 1.5.1
