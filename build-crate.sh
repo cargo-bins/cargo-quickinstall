@@ -202,7 +202,8 @@ export CARGO_PROFILE_RELEASE_LTO="fat"
 # Some crates turn on debug info in their release profile, such as ripgrep's
 # `debug = 1`, and the package then ships it: ripgrep's x86_64 Linux tarball
 # is 6 MB instead of 1.8 MB. Turn it off, and strip the symbol table as well:
-# zig's linker already leaves it out, but Apple's keeps it.
+# zig's linker already leaves it out, but Apple's keeps it. This overrides a
+# `strip` the crate sets itself.
 export CARGO_PROFILE_RELEASE_DEBUG=false
 export CARGO_PROFILE_RELEASE_STRIP=symbols
 export OPENSSL_STATIC=1
