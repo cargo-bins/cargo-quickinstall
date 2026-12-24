@@ -18,3 +18,4 @@ rustfmt 0.10.0
 modelexpress-client 0.9.0
 tokio-process 0.2.5
 az-snp-vtpm 0.8.2
+pgmq 0.33.7
