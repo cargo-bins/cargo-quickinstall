@@ -6,3 +6,4 @@ commonware-conformance-macros
 image_hasher
 sn_node
 sn_faucet
+sp1-core-executor-runner-binary
