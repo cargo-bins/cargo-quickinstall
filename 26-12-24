@@ -17,3 +17,4 @@ tree-sitter-cli 0.27.3
 db-keystore 0.6.0
 syd 3.60.0
 re_viewer 0.47.0
+spider_worker 2.54.10
