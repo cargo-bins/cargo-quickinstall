@@ -9,3 +9,4 @@ defguard_boringtun
 borsh
 jsonata-rs 0.16.0
 modelexpress-client 0.9.0
+solana-validator 1.18.26
