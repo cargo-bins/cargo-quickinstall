@@ -201,9 +201,11 @@ export CARGO_PROFILE_RELEASE_CODEGEN_UNITS="1"
 export CARGO_PROFILE_RELEASE_LTO="fat"
 # Some crates turn on debug info in their release profile, such as ripgrep's
 # `debug = 1`, and the package then ships it: ripgrep's x86_64 Linux tarball
-# is 6 MB instead of 1.8 MB. Turn it off. With no debug info, cargo also strips
-# it from the binary, and a `strip` the crate sets itself still applies.
+# is 6 MB instead of 1.8 MB. Turn it off, and strip the symbol table as well:
+# zig's linker already leaves it out, but Apple's keeps it. This overrides a
+# `strip` the crate sets itself.
 export CARGO_PROFILE_RELEASE_DEBUG=false
+export CARGO_PROFILE_RELEASE_STRIP=symbols
 export OPENSSL_STATIC=1
 # The sandbox image has a static OpenSSL 3 and 4 for each Linux target, see
 # sandbox/Dockerfile. build_and_install points openssl-sys at one of them
@@ -360,8 +362,10 @@ done
 # (#87). ustar has no extension headers, so holes are written out as zeros.
 # --numeric-owner leaves out the build user's name, as V7 tarballs did.
 #
+# libdeflate compresses better than gzip and zlib, into the same format.
+#
 # BINARIES is a space-separated list of files, so it can't be quoted
 # shellcheck disable=SC2086
-tar --format=ustar --numeric-owner -c $BINARIES | gzip -9 -c >"${OUT_DIR}/${CRATE}-${VERSION}-${TARGET_ARCH}.tar.gz"
+tar --format=ustar --numeric-owner -c $BINARIES | libdeflate-gzip -12 -c >"${OUT_DIR}/${CRATE}-${VERSION}-${TARGET_ARCH}.tar.gz"
 
 echo "${OUT_DIR}/${CRATE}-${VERSION}-${TARGET_ARCH}.tar.gz"

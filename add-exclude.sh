@@ -9,11 +9,11 @@ fi
 cd "$1"
 
 exclude="$(date +'%y-%m-%d')"
-echo "${CRATE}" >>"$exclude"
+echo "${CRATE} ${VERSION}" >>"$exclude"
 git add "$exclude"
 
-# This version failed on a compile error in its own source, see
-# cronjob_scripts/root_crate_error.py, or the Sign job rejected its tarball,
+# This version failed on a compile error in its own source or has no binaries,
+# see cronjob_scripts/root_crate_error.py, or the Sign job rejected its tarball,
 # see .github/scripts/check-tarball.py. Either way it never builds, so never
 # build it again.
 if [ "${UNBUILDABLE:-}" = true ]; then

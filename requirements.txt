@@ -6,7 +6,7 @@ certifi==2026.11.20
     #   requests
 charset-normalizer==3.5.3
     # via requests
-idna==3.20
+idna==3.22
     # via requests
 influxdb3-python==0.21.0
     # via cronjob-scripts (pyproject.toml)
@@ -18,11 +18,11 @@ pyarrow==26.0.1
     # via influxdb3-python
 python-dateutil==4.0.0
     # via influxdb3-python
-reactivex==6.1.1
+reactivex==6.1.2
     # via influxdb3-python
 requests==2.34.2
     # via cronjob-scripts (pyproject.toml)
-semver==3.2.0
+semver==3.2.2
     # via cronjob-scripts (pyproject.toml)
 setuptools==84.2.1
     # via influxdb3-python
@@ -30,7 +30,7 @@ six==1.17.0
     # via python-dateutil
 typing-extensions==4.16.0
     # via reactivex
-urllib3==2.8.0
+urllib3==2.8.1
     # via
     #   influxdb3-python
     #   requests
