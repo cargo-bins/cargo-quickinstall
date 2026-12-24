@@ -12,3 +12,4 @@ tree_magic 0.2.3
 bpf-linker 0.13.0
 dotenv-flow 0.16.2
 otel-bootstrap 2.21.2
+project_init 3.1.23
