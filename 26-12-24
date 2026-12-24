@@ -8,3 +8,4 @@ ra_ap_rust-analyzer
 aluvm 0.12.0
 sequoia-policy-config 0.8.2
 cargo-mutants 27.1.0
+soroban-cli 30.1.0
