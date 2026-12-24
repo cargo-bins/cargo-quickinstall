@@ -16,3 +16,4 @@ rust_iso3166 0.2.0
 human_bytes 0.4.3
 paru 1.11.0
 sequoia-sq 1.5.1
+gpgme 0.11.0
