@@ -9,3 +9,4 @@ sea-streamer-socket
 sequoia-policy-config 0.8.2
 cargo-gha 1.0.2
 sea-streamer-kafka 0.5.0
+cargo-gha 1.0.2
