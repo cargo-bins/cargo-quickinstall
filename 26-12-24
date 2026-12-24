@@ -5,3 +5,4 @@ ra_ap_rust-analyzer
 defguard_boringtun
 uniffi
 io-pim-discovery 0.15.0
+re_viewer 0.47.0
