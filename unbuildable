@@ -25,3 +25,4 @@ human_bytes 0.4.3
 rdst 0.20.14
 pgmq 0.33.7
 crc-fast 1.10.0
+cargo 0.102.0
