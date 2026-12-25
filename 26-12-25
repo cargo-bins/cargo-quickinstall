@@ -9,3 +9,4 @@ borsh 1.9.0
 clippy 0.0.302
 solana-validator 1.18.26
 raw-cpuid 11.6.0
+winpty-rs 1.0.8
