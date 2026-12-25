@@ -11,3 +11,4 @@ solana-validator 1.18.26
 raw-cpuid 11.6.0
 winpty-rs 1.0.8
 near-vm-runner 0.39.3
+bpf-linker 0.13.0
