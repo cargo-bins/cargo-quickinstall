@@ -3,3 +3,4 @@ monty-proto 1.7.0
 ferrous-opencc 0.4.0
 burn-tch 0.22.1
 nvim-rs 0.10.0
+temporalio-sdk-core 0.13.0
