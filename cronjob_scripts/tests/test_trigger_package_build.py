@@ -12,6 +12,7 @@ from cronjob_scripts.trigger_package_build import (
     get_excluded,
     get_unbuildable,
     is_valid_crate_name,
+    is_vendored_feature,
     ordered_queues,
     trigger_builds,
     trigger_for_target,
@@ -38,6 +39,22 @@ class TestIsValidCrateName(unittest.TestCase):
             "café",
         ]:
             self.assertFalse(is_valid_crate_name(name), repr(name))
+
+
+class TestIsVendoredFeature(unittest.TestCase):
+    def test_vendored(self):
+        for name in [
+            "vendored",
+            "vendored-openssl",
+            "sqlite-bundled",
+            "bundled_sqlite",
+            "bundled-sqlcipher-vendored-openssl",
+        ]:
+            self.assertTrue(is_vendored_feature(name), name)
+
+    def test_not_vendored(self):
+        for name in ["default", "sqlite-unbundled", "__vendored_zlib_ng"]:
+            self.assertFalse(is_vendored_feature(name), name)
 
 
 class TestFailures(unittest.TestCase):
