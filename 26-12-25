@@ -16,3 +16,4 @@ gg-cli 0.48.0
 gg-cli 0.48.0
 cosmwasm-check 3.0.12
 opencv-binding-generator 0.108.0
+z-base-32 0.1.5
