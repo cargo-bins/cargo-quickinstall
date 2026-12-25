@@ -21,3 +21,4 @@ lemmy_utils 0.19.22
 tree_magic 0.2.3
 dotenv-flow 0.16.2
 otel-bootstrap 2.21.2
+agave-xdp-ebpf 4.5.2
