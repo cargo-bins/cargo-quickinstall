@@ -13,3 +13,4 @@ winpty-rs 1.0.8
 near-vm-runner 0.39.3
 bpf-linker 0.13.0
 z-base-32 0.1.5
+zip-extensions 0.14.1
