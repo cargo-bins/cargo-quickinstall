@@ -26,3 +26,4 @@ unleash-api-client 0.18.0
 lingua 1.8.0
 borsh 1.9.0
 raw-cpuid 11.6.0
+rdst 0.20.14
