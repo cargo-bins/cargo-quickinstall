@@ -4,3 +4,4 @@ monty-proto 1.7.0
 sea-streamer-kafka 0.5.0
 re_query 0.47.0
 laminar 0.5.0
+http-server 0.8.9
