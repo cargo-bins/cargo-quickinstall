@@ -11,6 +11,7 @@ from cronjob_scripts.trigger_package_build import (
     get_builds_in_flight,
     get_excluded,
     get_unbuildable,
+    get_unbuildable_everywhere,
     is_valid_crate_name,
     ordered_queues,
     trigger_builds,
@@ -83,6 +84,17 @@ class TestFailures(unittest.TestCase):
     def test_unbuildable_file(self):
         path = self.worktree({"unbuildable": "a 1.0.0\n", "26-12-01": "a\na\n"})
         self.assertEqual(get_unbuildable(path), {("a", "1.0.0")})
+
+    def test_unbuildable_everywhere(self):
+        linux = self.worktree({"unbuildable": "a 1.0.0\nb 1.0.0 no-binaries\n"})
+        windows = self.worktree(
+            {"unbuildable": "c 1.0.0 compile-error\nd 1.0.0 rejected\n"}
+        )
+        paths = [linux, windows, self.worktree({})]
+        self.assertEqual(
+            get_unbuildable_everywhere(paths), {("b", "1.0.0"), ("d", "1.0.0")}
+        )
+        self.assertEqual(get_unbuildable(windows), {("c", "1.0.0"), ("d", "1.0.0")})
 
 
 class TestTriggerForTarget(unittest.TestCase):

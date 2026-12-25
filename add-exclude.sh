@@ -15,9 +15,10 @@ git add "$exclude"
 # This version failed on a compile error in its own source or has no binaries,
 # see cronjob_scripts/root_crate_error.py, or the Sign job rejected its tarball,
 # see .github/scripts/check-tarball.py. Either way it never builds, so never
-# build it again.
-if [ "${UNBUILDABLE:-}" = true ]; then
-    echo "${CRATE} ${VERSION}" >>unbuildable
+# build it again. The reason tells the cronjob whether that goes for the other
+# targets too.
+if [ -n "${UNBUILDABLE:-}" ]; then
+    echo "${CRATE} ${VERSION} ${UNBUILDABLE}" >>unbuildable
     git add unbuildable
 fi
 

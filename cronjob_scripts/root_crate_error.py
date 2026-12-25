@@ -79,7 +79,10 @@ def main():
     error = root_crate_error(sys.argv[1], sys.argv[2], sys.stdin)
     if error is None:
         sys.exit(1)
-    print(error)
+    # The error is the crate's own output, so only the reason goes to stdout,
+    # which build-package.yml passes on to add-exclude.sh.
+    print(error, file=sys.stderr)
+    print("no-binaries" if NO_BINARIES_RE.match(error) else "compile-error")
 
 
 if __name__ == "__main__":

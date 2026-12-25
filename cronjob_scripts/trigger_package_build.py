@@ -38,6 +38,9 @@ MAX_TRIGGERS_PER_TARGET = 4
 MAX_FAILURES = 2
 CRATE_FAILURE_DAYS = 7
 VERSION_FAILURE_DAYS = 30
+# The reasons in the `unbuildable` files that go for every target, see
+# get_unbuildable_everywhere().
+UNBUILDABLE_EVERYWHERE = {"no-binaries", "rejected"}
 
 
 @dataclass
@@ -73,6 +76,7 @@ def main():
           version of it in the last 30 days, skip it
         * if this version of the package failed on a compile error in its own source, has no
           binaries, or the Sign job rejected its tarball, skip it for good, see get_unbuildable()
+          and get_unbuildable_everywhere()
         * check its latest version + if we have a package built for it. If we don't have a package
           built for it, and this run did not already trigger this version for this target, trigger
           a build
@@ -106,6 +110,12 @@ def main():
         popular_crates = get_crates_io_popular_crates()
         random.shuffle(popular_crates)
 
+    unbuildable_everywhere: frozenset[tuple[str, str]] = frozenset()
+    if not recheck_crate:
+        unbuildable_everywhere = get_unbuildable_everywhere(
+            [checkout_worktree_for_target(target) for target in targets]
+        )
+
     for target in targets:
         if recheck_crate:
             queues.append(
@@ -119,7 +129,7 @@ def main():
 
         tracking_worktree_path = checkout_worktree_for_target(target)
         excluded = get_excluded(tracking_worktree_path)
-        unbuildable = get_unbuildable(tracking_worktree_path)
+        unbuildable = get_unbuildable(tracking_worktree_path) | unbuildable_everywhere
 
         # This should be a small list of crates, so we should get around to checking everything here
         # pretty often. This doesn't include failures from old clients (via the old stats server)
@@ -377,7 +387,7 @@ def get_excluded(tracking_worktree_path: str) -> set[str]:
 def get_unbuildable(tracking_worktree_path: str) -> frozenset[tuple[str, str]]:
     """
     The (crate, version) pairs that failed MAX_FAILURES times in the last VERSION_FAILURE_DAYS
-    days, and the ones in the `unbuildable` file, one "crate version" per line, which
+    days, and the ones in the `unbuildable` file, one "crate version reason" per line, which
     add-exclude.sh appends to when a build failed on a compile error in the crate's own source or
     for lack of binaries (see root_crate_error.py), or the Sign job rejected its tarball (see
     check-tarball.py). Building that version again would fail the same way, but a new version gets
@@ -391,16 +401,39 @@ def get_unbuildable(tracking_worktree_path: str) -> frozenset[tuple[str, str]]:
     )
     unbuildable = {pair for pair, count in failures.items() if count >= MAX_FAILURES}
 
-    try:
-        with open(Path(tracking_worktree_path) / "unbuildable", "r") as file:
-            unbuildable.update(
-                (fields[0], fields[1])
-                for line in file
-                if len(fields := line.split()) == 2
-            )
-    except FileNotFoundError:
-        pass
+    unbuildable.update(
+        (fields[0], fields[1])
+        for fields in read_unbuildable_file(tracking_worktree_path)
+    )
     return frozenset(unbuildable)
+
+
+def get_unbuildable_everywhere(
+    tracking_worktree_paths: list[str],
+) -> frozenset[tuple[str, str]]:
+    """
+    The (crate, version) pairs in the `unbuildable` file of any target for a reason that has
+    nothing to do with the target: it has no binaries, or one with a name that the Sign job
+    rejects. A compile error does not count, as the crate may only build on unix, for example.
+    """
+    return frozenset(
+        (fields[0], fields[1])
+        for path in tracking_worktree_paths
+        for fields in read_unbuildable_file(path)
+        if fields[2:] and fields[2] in UNBUILDABLE_EVERYWHERE
+    )
+
+
+def read_unbuildable_file(tracking_worktree_path: str) -> list[list[str]]:
+    """
+    The lines of the `unbuildable` file, as [crate, version, reason]. The ones from before
+    add-exclude.sh recorded reasons have none.
+    """
+    try:
+        text = (Path(tracking_worktree_path) / "unbuildable").read_text()
+    except FileNotFoundError:
+        return []
+    return [fields for line in text.splitlines() if len(fields := line.split()) >= 2]
 
 
 @lru_cache

@@ -418,12 +418,12 @@ jobs:
               -H "Authorization: Bearer $GH_TOKEN" \
               "$GITHUB_API_URL/repos/$GH_REPO/actions/jobs/$job/logs"; then
             echo "::warning::Could not fetch the log of the build job"
-          elif python3 -I cargo-quickinstall/cronjob_scripts/root_crate_error.py "$CRATE" "$VERSION" < "$log"; then
-            echo "unbuildable=true" >> "$GITHUB_OUTPUT"
+          elif reason="$(python3 -I cargo-quickinstall/cronjob_scripts/root_crate_error.py "$CRATE" "$VERSION" < "$log")"; then
+            echo "unbuildable=$reason" >> "$GITHUB_OUTPUT"
           fi
       - name: Record failure
         env:
-          UNBUILDABLE: ${{ steps.root-crate-error.outputs.unbuildable == 'true' || needs.sign-popular-package.outputs.rejected == 'true' }}
+          UNBUILDABLE: ${{ needs.sign-popular-package.outputs.rejected == 'true' && 'rejected' || steps.root-crate-error.outputs.unbuildable }}
         run: '"$GITHUB_WORKSPACE/cargo-quickinstall/add-exclude.sh" "$GITHUB_WORKSPACE/trigger"'
 
   # The newest build in flight on `builds` starts the cronjob when it ends, to
