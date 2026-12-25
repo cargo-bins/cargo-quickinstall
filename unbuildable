@@ -29,3 +29,4 @@ human_bytes 0.4.3
 ducc-sys 0.1.2
 cargo 0.102.0
 sha1collisiondetection 0.4.0
+rublk 0.3.1
