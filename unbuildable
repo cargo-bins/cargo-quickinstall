@@ -32,3 +32,4 @@ cargo 0.102.0
 re_query 0.47.0
 otel-bootstrap 2.21.2
 ferrous-opencc 0.4.0
+agave-xdp-ebpf 4.5.2
