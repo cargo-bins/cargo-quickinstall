@@ -8,3 +8,4 @@ solana-validator 1.18.26
 orp 1.0.0
 gg-cli 0.48.0
 gg-cli 0.48.0
+datafusion-cli 56.0.0
