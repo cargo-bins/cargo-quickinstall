@@ -10,3 +10,4 @@ winpty-rs 1.0.8
 borsh 1.9.0
 raw-cpuid 11.6.0
 winpty-rs 1.0.8
+liteparse 2.26.0
