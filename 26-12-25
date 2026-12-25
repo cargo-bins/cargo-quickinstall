@@ -7,3 +7,4 @@ ferrous-opencc 0.4.0
 lance 15.0.0
 wasm_split_cli_support 0.2.5
 orp 1.0.0
+perfcnt 0.8.0
