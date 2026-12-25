@@ -35,3 +35,4 @@ cargo 0.102.0
 agave-xdp-ebpf 4.5.2
 unleash-api-client 0.18.0
 borsh 1.9.0
+lance 15.0.0
