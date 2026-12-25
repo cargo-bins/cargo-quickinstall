@@ -6,3 +6,4 @@ unleash-api-client 0.18.0
 wasm-opt 0.133.0
 raw-cpuid 11.6.0
 clippy 0.0.302
+rssn 0.3.1
