@@ -66,7 +66,7 @@ class TestFailures(unittest.TestCase):
         return tmp.name
 
     def with_quiet_days(self, files):
-        """Adds 9 later days, on which neither a nor b failed."""
+        """Adds 9 later days, on which a did not fail."""
         return {f"26-12-0{day}": "other 1.0.0\n" for day in range(1, 10)} | files
 
     def test_crate_excluded_whatever_the_version(self):
@@ -82,19 +82,15 @@ class TestFailures(unittest.TestCase):
         self.assertEqual(get_excluded(path), set())
 
     def test_version_stays_unbuildable_after_the_crate_is_not_excluded(self):
-        path = self.worktree(
-            self.with_quiet_days(
-                {"26-11-29": "a 1.0.0\n", "26-11-30": "a 1.0.0\nb 1.0.0\n"}
-            )
-        )
+        path = self.worktree(self.with_quiet_days({"26-11-30": "a 1.0.0\n"}))
         self.assertNotIn("a", get_excluded(path))
         unbuildable = get_unbuildable(path)
         self.assertIn(("a", "1.0.0"), unbuildable)
-        self.assertNotIn(("b", "1.0.0"), unbuildable)
+        self.assertNotIn(("a", "1.0.1"), unbuildable)
 
     def test_old_failures_do_not_count(self):
         days = {f"26-11-{day:02}": "" for day in range(1, 31)}
-        path = self.worktree({"26-10-31": "a 1.0.0\na 1.0.0\n"} | days)
+        path = self.worktree({"26-10-31": "a 1.0.0\n"} | days)
         self.assertEqual(get_unbuildable(path), frozenset())
 
     def test_unbuildable_file(self):
