@@ -6,3 +6,4 @@ agave-xdp-ebpf 4.5.2
 unleash-api-client 0.18.0
 lingua 1.8.0
 solana-tokens 4.5.2
+winpty-rs 1.0.8
