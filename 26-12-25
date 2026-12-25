@@ -3,3 +3,4 @@ sp1-core-executor-runner-binary 6.10.0
 monty-proto 1.7.0
 sea-streamer-kafka 0.5.0
 re_query 0.47.0
+laminar 0.5.0
