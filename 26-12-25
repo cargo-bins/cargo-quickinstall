@@ -8,3 +8,4 @@ http-server 0.8.9
 lance 15.0.0
 wasm_split_cli_support 0.2.5
 raw-cpuid 11.6.0
+winpty-rs 1.0.8
