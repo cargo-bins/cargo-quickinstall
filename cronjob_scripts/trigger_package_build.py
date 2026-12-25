@@ -298,11 +298,7 @@ def trigger_for_target(
     elif crate == "sccache":
         features = "vendored-openssl"
     else:
-        features = ",".join(
-            feat
-            for feat in version["features"]
-            if "vendored" in feat or "bundled" in feat
-        )
+        features = ",".join(filter(is_vendored_feature, version["features"]))
     build_os = get_build_os(queue.target)
     branch = get_branch()
     workflow_run_input = {
@@ -331,6 +327,18 @@ def trigger_for_target(
         check=True,
     )
     triggered.add(build)
+
+
+def is_vendored_feature(feature: str) -> bool:
+    """
+    Whether `feature` builds a C library from source, such as `vendored-openssl` or
+    `sqlite-bundled`, so that the binary doesn't need the library on the user's machine. Compares
+    whole words: sqlx-cli's `sqlite-unbundled` does the opposite. A leading `_` marks a feature
+    as private.
+    """
+    return not feature.startswith("_") and not {"vendored", "bundled"}.isdisjoint(
+        re.split("[-_]", feature)
+    )
 
 
 # crates.io only allows ASCII alphanumerics, `-` and `_`, at most 64 characters.
