@@ -353,7 +353,7 @@ jobs:
           # Builds for other targets share this release, so it may already
           # exist, or be created by one of them concurrently.
           if ! gh release view "$tag" --json tagName >/dev/null 2>&1; then
-            gh release create "$tag" --verify-tag --latest \
+            gh release create "$tag" --verify-tag --latest=false \
               --title "$tag" --notes "build $CRATE@$VERSION" ||
               gh release view "$tag" --json tagName >/dev/null
           fi
