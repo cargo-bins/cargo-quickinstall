@@ -32,3 +32,4 @@ human_bytes 0.4.3
 re_query 0.47.0
 sha1collisiondetection 0.4.0
 remove_dir_all 1.0.0
+tree-sitter-md 0.5.4
