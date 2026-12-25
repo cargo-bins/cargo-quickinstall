@@ -13,3 +13,4 @@ cosmwasm-check 3.0.12
 nitro-tpm-attest 2.0.0
 sn_node_rpc_client 0.6.36
 crypto-cli-tools 1.4.35
+zip-extensions 0.14.1

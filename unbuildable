@@ -44,3 +44,4 @@ laminar 0.5.0
 lance 15.0.0
 wasm_split_cli_support 0.2.5
 raw-cpuid 11.6.0
+zip-extensions 0.14.1
