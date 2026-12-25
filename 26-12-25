@@ -6,3 +6,4 @@ virtiofsd 1.15.0
 lingua 1.8.0
 lance 15.0.0
 raw-cpuid 11.6.0
+clippy 0.0.302
