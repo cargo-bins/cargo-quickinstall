@@ -58,9 +58,13 @@ use_cargo_xwin() {
     # downloads those into CARGO_HOME when they are missing, so in the fetch
     # phase. They can't be in the container image: it is public, and their
     # license does not allow passing them on.
+    # The container image already has cargo-xwin.
+    if ! command -v cargo-xwin >/dev/null; then
+        pip3 install -r zigbuild-requirements.txt
+    fi
     export XWIN_CACHE_DIR="${CARGO_HOME:-$HOME/.cargo}/xwin"
     export XWIN_ARCH="${TARGET_ARCH%%-*}"
-    local xwin_env
+    local xwin_env target="${TARGET_ARCH//-/_}"
     xwin_env="$(cargo-xwin xwin env --target "$TARGET_ARCH")"
     # /imsvc is clang-cl's name for these flags, but plain clang, which ring
     # and the CC below compile with, takes only these.
@@ -68,7 +72,13 @@ use_cargo_xwin() {
     # psm has the assembler run the C preprocessor on its aarch64 source, but
     # not when the compiler is clang-cl. C++ stays on clang-cl, as build
     # scripts pass it flags such as /EHsc.
-    export "CC_${TARGET_ARCH//-/_}=clang"
+    export "CC_$target=clang"
+    # clang-cl links the static C runtime unless told otherwise, and compiles
+    # what CMake builds, with these flags.
+    export "CFLAGS_$target=$(printenv "CFLAGS_$target") -fms-runtime-lib=dll"
+    # cc before 1.1.0 runs the archiver with lib.exe's flags, which llvm-ar,
+    # cargo-xwin's choice, does not know.
+    export "AR_$target=llvm-lib"
     # cargo-xwin's CMake toolchain file sets this for the target. As a variable
     # it also makes CMake cross-compile what build scripts build for the host.
     unset CMAKE_SYSTEM_NAME
@@ -86,7 +96,7 @@ esac
 
 if [[ "$TARGET_ARCH" == *"-linux-"* ]]; then
     install_zig_cc_and_config_to_use_it
-elif [[ "$TARGET_ARCH" == *"-windows-"* ]]; then
+elif [[ "$TARGET_ARCH" == *"-windows-"* && "$(uname -s)" = Linux ]]; then
     use_cargo_xwin
 fi
 
