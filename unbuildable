@@ -34,3 +34,4 @@ tree-sitter-md 0.5.4
 lance 15.0.0
 wasm_split_cli_support 0.2.5
 raw-cpuid 11.6.0
+mitts 0.6.11
