@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import subprocess
+import time
 from functools import lru_cache
 
 
@@ -13,18 +14,35 @@ def fetch_trigger_branches() -> None:
     of thousands of commits per branch. Fetching the branches one by one with their history took
     about half of the cronjob's time.
     """
-    subprocess.run(
-        [
-            "git",
-            "fetch",
-            "--depth=1",
-            "origin",
-            "+refs/heads/trigger/*:refs/remotes/origin/trigger/*",
-        ],
+    fetch = [
+        "git",
+        "fetch",
+        "--depth=1",
+        "origin",
+        "+refs/heads/trigger/*:refs/remotes/origin/trigger/*",
+    ]
+    # A run that fails ends the chain of builds until the schedule fires, see trigger_builds().
+    for delay in [5, 30]:
+        if subprocess.run(fetch, check=False).returncode == 0:
+            return
         # With --depth, a glob that matches no branch exits 1, e.g. in a fork without trigger/*
-        # branches yet. A real failure still fails the run when the orphan branch push is rejected.
-        check=False,
-    )
+        # branches yet. ls-remote exits 2 then, and 128 if it can't reach the remote.
+        list_branches = [
+            "git",
+            "ls-remote",
+            "--exit-code",
+            "origin",
+            "refs/heads/trigger/*",
+        ]
+        if (
+            subprocess.run(
+                list_branches, check=False, stdout=subprocess.DEVNULL
+            ).returncode
+            == 2
+        ):
+            return
+        time.sleep(delay)
+    subprocess.run(fetch, check=True)
 
 
 @lru_cache

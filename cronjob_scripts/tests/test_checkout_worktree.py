@@ -83,6 +83,25 @@ class TestCheckoutWorktree(unittest.TestCase):
         self.assertEqual([p.name for p in path.iterdir() if p.name != ".git"], [])
         git("rev-parse", "--verify", "refs/heads/trigger/test-new", cwd=self.origin)
 
+    def test_retries_a_failed_fetch(self):
+        # The remote can't be reached the first time.
+        git("remote", "set-url", "origin", "/nonexistent", cwd=self.clone)
+
+        def restore(_):
+            git("remote", "set-url", "origin", self.origin.as_uri(), cwd=self.clone)
+
+        with mock.patch.object(checkout_worktree.time, "sleep", side_effect=restore):
+            path = Path(checkout_worktree_for_target("test-old"))
+        self.assertTrue((path / "26-11-29").exists())
+
+    def test_gives_up_when_the_fetch_keeps_failing(self):
+        git("remote", "set-url", "origin", "/nonexistent", cwd=self.clone)
+        with (
+            mock.patch.object(checkout_worktree.time, "sleep"),
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            checkout_worktree_for_target("test-old")
+
     def test_fetches_once(self):
         with mock.patch.object(
             checkout_worktree.subprocess, "run", wraps=subprocess.run
