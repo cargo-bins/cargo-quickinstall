@@ -11,3 +11,4 @@ temporalio-sdk-core 0.13.0
 solana-tokens 4.5.2
 winpty-rs 1.0.8
 rokit 1.2.0
+wasm_split_cli_support 0.2.5
