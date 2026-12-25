@@ -1,4 +1,5 @@
 ###### Requirements without Version Specifiers ######
+cargo-xwin
 cargo-zigbuild
 
 ###### Requirements with Version Specifiers ######

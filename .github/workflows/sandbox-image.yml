@@ -1,7 +1,7 @@
 name: Sandbox image
 
-# Publishes the image that build-version.sh builds Linux targets in, so that
-# each build job pulls it instead of building it again. The tag comes from
+# Publishes the image that build-version.sh builds crates in on Linux, so
+# that each build job pulls it instead of building it again. The tag comes from
 # sandbox/image-tag.sh: it changes when the files the image is built from
 # change, or when a new stable Rust is released, and this workflow only builds
 # a tag that does not exist yet.
