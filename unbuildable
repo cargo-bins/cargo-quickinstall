@@ -24,3 +24,4 @@ otel-bootstrap 2.21.2
 agave-xdp-ebpf 4.5.2
 unleash-api-client 0.18.0
 lingua 1.8.0
+borsh 1.9.0
