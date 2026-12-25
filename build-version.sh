@@ -111,7 +111,7 @@ fi
 
 # Install llvm, protoc for crates that compile protobuf definitions in their
 # build scripts, and libdeflate-gzip for build-crate.sh. The sandbox image has
-# them for Linux targets, and Windows packages with .NET instead.
+# them, and Windows packages with .NET instead.
 if [ "${RUNNER_OS?}" == "Windows" ]; then
     choco install llvm protoc
 elif [ "${RUNNER_OS?}" == "Linux" ]; then

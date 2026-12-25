@@ -1,4 +1,5 @@
-# Image that build-crate.sh runs in for Linux targets, see build-version.sh.
+# Image that build-crate.sh runs in for every target that is built on Linux,
+# see build-version.sh.
 #
 # .github/workflows/sandbox-image.yml builds it on main and publishes it to
 # GHCR, tagged by sandbox/image-tag.sh. build-version.sh pulls that image, or
@@ -23,13 +24,14 @@ ENV PATH=/opt/zigbuild/bin:/opt/cargo/bin:$PATH
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 # The first field of sandbox/image-tag.sh's output.
 ARG RUST_TOOLCHAIN=stable
-# The build tools, Rust with every Linux target, cargo-zigbuild, and a static
-# OpenSSL 3 and 4 for every Linux target, in /opt/openssl/{3,4}/<target>, that
-# build-crate.sh points openssl-sys at. Builds run with PKG_CONFIG set to a
-# script that always fails, so without it every crate that has openssl-sys
-# among its dependencies, but no `vendored` feature of its own, fails to
-# build. sandbox/openssl/build.rs builds it with openssl-src, the way the
-# `vendored` feature does, for all the targets at once.
+# The build tools, Rust with every target that is built on Linux,
+# cargo-zigbuild and cargo-xwin, and a static OpenSSL 3 and 4 for every Linux
+# target, in /opt/openssl/{3,4}/<target>, that build-crate.sh points
+# openssl-sys at. Builds run with PKG_CONFIG set to a script that always
+# fails, so without it every crate that has openssl-sys among its
+# dependencies, but no `vendored` feature of its own, fails to build.
+# sandbox/openssl/build.rs builds it with openssl-src, the way the `vendored`
+# feature does, for all the targets at once.
 #
 # Likewise a static libseccomp and libcap-ng for every Linux target, in
 # /opt/libseccomp/<target> and /opt/libcap-ng/<target>, which
@@ -55,7 +57,7 @@ RUN --mount=type=bind,source=supported-targets,target=/tmp/supported-targets \
     && chmod +x /tmp/rustup-init \
     && /tmp/rustup-init -y --profile minimal --default-toolchain "$RUST_TOOLCHAIN" --no-modify-path \
     && rm /tmp/rustup-init \
-    && rustup target add $targets \
+    && rustup target add $targets aarch64-pc-windows-msvc \
     && python3 -m venv /opt/zigbuild \
     && /opt/zigbuild/bin/pip install --no-cache-dir -r /tmp/zigbuild-requirements.txt \
     && TARGETS="$targets" /tmp/syslibs.sh \

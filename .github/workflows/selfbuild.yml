@@ -64,7 +64,7 @@ jobs:
           - target_arch: x86_64-pc-windows-msvc
             os: windows-latest
           - target_arch: aarch64-pc-windows-msvc
-            os: windows-latest
+            os: ubuntu-latest
           # blake3 has no C code for 32-bit ARM unless its neon feature is
           # on, and its NEON flags don't survive cargo-zigbuild's cc
           # wrapper. ripgrep's pcre2 feature builds plain C instead.

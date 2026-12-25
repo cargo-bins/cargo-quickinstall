@@ -4,10 +4,10 @@
 #
 # This runs the crate's build scripts and proc macros, so treat everything it
 # touches as untrusted. When SANDBOX is set, build-version.sh runs it in a
-# container for Linux targets and as a separate user under sandbox-exec for
-# macOS targets. For Windows targets it runs windows-sandbox/build-crate.ps1
-# instead, which does the same and must be kept in step with this. It needs
-# no privileges of its own.
+# container on Linux, for Linux targets and aarch64 Windows, and as a separate
+# user under sandbox-exec on macOS. On Windows it runs
+# windows-sandbox/build-crate.ps1 instead, which does the same and must be kept
+# in step with this. It needs no privileges of its own.
 #
 # PHASE splits it in two, so that the sandboxes can run the part that runs
 # crate code without network:
@@ -53,6 +53,39 @@ install_zig_cc_and_config_to_use_it() {
     export PKG_CONFIG="$PWD/pkg-config-cross.sh"
 }
 
+use_cargo_xwin() {
+    # clang and lld, with Microsoft's C runtime and Windows SDK. cargo-xwin
+    # downloads those into CARGO_HOME when they are missing, so in the fetch
+    # phase. They can't be in the container image: it is public, and their
+    # license does not allow passing them on.
+    # The container image already has cargo-xwin.
+    if ! command -v cargo-xwin >/dev/null; then
+        pip3 install -r zigbuild-requirements.txt
+    fi
+    export XWIN_CACHE_DIR="${CARGO_HOME:-$HOME/.cargo}/xwin"
+    export XWIN_ARCH="${TARGET_ARCH%%-*}"
+    local xwin_env target="${TARGET_ARCH//-/_}"
+    # It logs to stdout too, such as when it retries a download.
+    xwin_env="$(cargo-xwin xwin env --target "$TARGET_ARCH" | grep -E '^(export|unset) ')"
+    # /imsvc is clang-cl's name for these flags, but plain clang, which ring
+    # and the CC below compile with, takes only these.
+    eval "${xwin_env//\/imsvc /-Xclang -internal-isystem -Xclang }"
+    # psm has the assembler run the C preprocessor on its aarch64 source, but
+    # not when the compiler is clang-cl. C++ stays on clang-cl, as build
+    # scripts pass it flags such as /EHsc.
+    export "CC_$target=clang"
+    # clang-cl links the static C runtime unless told otherwise, and compiles
+    # what CMake builds, with these flags.
+    export "CFLAGS_$target=$(printenv "CFLAGS_$target") -fms-runtime-lib=dll"
+    # cc before 1.1.0 runs the archiver with lib.exe's flags, which llvm-ar,
+    # cargo-xwin's choice, does not know.
+    export "AR_$target=llvm-lib"
+    # cargo-xwin's CMake toolchain file sets this for the target. As a variable
+    # it also makes CMake cross-compile what build scripts build for the host.
+    unset CMAKE_SYSTEM_NAME
+    export PKG_CONFIG="$PWD/pkg-config-cross.sh"
+}
+
 phase="${PHASE:-all}"
 case "$phase" in
 fetch | build | all) ;;
@@ -64,6 +97,8 @@ esac
 
 if [[ "$TARGET_ARCH" == *"-linux-"* ]]; then
     install_zig_cc_and_config_to_use_it
+elif [[ "$TARGET_ARCH" == *"-windows-"* && "$(uname -s)" = Linux ]]; then
+    use_cargo_xwin
 fi
 
 # Where fetch_crate records the version of openssl-sys in the crate's

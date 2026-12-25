@@ -154,8 +154,8 @@ jobs:
         env:
           ALWAYS_BUILD: ${{ inputs.always_build }}
           TEMPDIR: ${{ env.BUILD_DIR }}
-          # Linux targets build in a container, macOS targets as a separate
-          # user under sandbox-exec, Windows targets in an AppContainer of a
+          # On Linux the crate builds in a container, on macOS as a separate
+          # user under sandbox-exec, on Windows in an AppContainer of a
           # separate user, all without network once the crate is downloaded,
           # see build-version.sh.
           SANDBOX: 1
