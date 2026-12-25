@@ -9,3 +9,4 @@ wasm_split_cli_support 0.2.5
 orp 1.0.0
 perfcnt 0.8.0
 cosmwasm-check 3.0.12
+website_crawler 0.9.9
