@@ -2,3 +2,4 @@ soroban-cli 30.1.0
 spider_worker 2.54.10
 tree-sitter-md 0.5.4
 nvim-rs 0.10.0
+virtiofsd 1.15.0
