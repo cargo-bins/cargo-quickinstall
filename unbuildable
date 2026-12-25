@@ -19,3 +19,4 @@ cargo 0.102.0
 tree-sitter-md 0.5.4
 nvim-rs 0.10.0
 lingua 1.8.0
+raw-cpuid 11.6.0
