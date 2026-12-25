@@ -65,7 +65,8 @@ use_cargo_xwin() {
     export XWIN_CACHE_DIR="${CARGO_HOME:-$HOME/.cargo}/xwin"
     export XWIN_ARCH="${TARGET_ARCH%%-*}"
     local xwin_env target="${TARGET_ARCH//-/_}"
-    xwin_env="$(cargo-xwin xwin env --target "$TARGET_ARCH")"
+    # It logs to stdout too, such as when it retries a download.
+    xwin_env="$(cargo-xwin xwin env --target "$TARGET_ARCH" | grep -E '^(export|unset) ')"
     # /imsvc is clang-cl's name for these flags, but plain clang, which ring
     # and the CC below compile with, takes only these.
     eval "${xwin_env//\/imsvc /-Xclang -internal-isystem -Xclang }"
