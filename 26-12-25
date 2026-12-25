@@ -9,3 +9,4 @@ kanidm 0.1.1
 agave-xdp-ebpf 4.5.2
 computer-use-linux 0.7.75
 unleash-api-client 0.18.0
+borsh 1.9.0
