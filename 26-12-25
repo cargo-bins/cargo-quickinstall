@@ -3,3 +3,4 @@ spider_worker 2.54.10
 tree-sitter-md 0.5.4
 nvim-rs 0.10.0
 virtiofsd 1.15.0
+lingua 1.8.0
