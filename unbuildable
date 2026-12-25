@@ -17,3 +17,4 @@ lemmy_utils 0.19.22
 ducc-sys 0.1.2
 cargo 0.102.0
 tree-sitter-md 0.5.4
+nvim-rs 0.10.0
