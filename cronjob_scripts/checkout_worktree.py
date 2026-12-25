@@ -23,23 +23,9 @@ def fetch_trigger_branches() -> None:
     ]
     # A run that fails ends the chain of builds until the schedule fires, see trigger_builds().
     for delay in [5, 30]:
-        if subprocess.run(fetch, check=False).returncode == 0:
-            return
         # With --depth, a glob that matches no branch exits 1, e.g. in a fork without trigger/*
-        # branches yet. ls-remote exits 2 then, and 128 if it can't reach the remote.
-        list_branches = [
-            "git",
-            "ls-remote",
-            "--exit-code",
-            "origin",
-            "refs/heads/trigger/*",
-        ]
-        if (
-            subprocess.run(
-                list_branches, check=False, stdout=subprocess.DEVNULL
-            ).returncode
-            == 2
-        ):
+        # branches yet. A fetch that fails exits 128.
+        if subprocess.run(fetch, check=False).returncode in (0, 1):
             return
         time.sleep(delay)
     subprocess.run(fetch, check=True)
