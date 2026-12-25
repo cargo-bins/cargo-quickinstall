@@ -36,3 +36,4 @@ tree-sitter-md 0.5.4
 lance 15.0.0
 borsh 1.9.0
 raw-cpuid 11.6.0
+z-base-32 0.1.5
