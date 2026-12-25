@@ -10,3 +10,4 @@ clippy 0.0.302
 perfcnt 0.8.0
 spider_cli 2.54.10
 near-vm-runner 0.39.3
+wol-rs 1.1.0

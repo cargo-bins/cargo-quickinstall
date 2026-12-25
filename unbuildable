@@ -21,3 +21,4 @@ nvim-rs 0.10.0
 lingua 1.8.0
 raw-cpuid 11.6.0
 near-vm-runner 0.39.3
+wol-rs 1.1.0
