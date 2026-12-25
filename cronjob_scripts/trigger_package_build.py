@@ -35,9 +35,9 @@ MAX_TRIGGERS_PER_TARGET = 4
 # delete the lines of the versions it fixes from the files on the trigger/*
 # branches to build them sooner.
 VERSION_FAILURE_DAYS = 30
-# Give up on a crate, whatever the version, after MAX_FAILURES failures on a
+# Give up on a crate, whatever the version, after MAX_CRATE_FAILURES failures on a
 # target in the last CRATE_FAILURE_DAYS days.
-MAX_FAILURES = 2
+MAX_CRATE_FAILURES = 2
 CRATE_FAILURE_DAYS = 7
 
 
@@ -70,7 +70,7 @@ def main():
     * shuffle the list of lists, put the "failed" lists first (see ordered_queues()),
       and then round-robin between each list:
         * take the head of the list
-        * if this package failed to build MAX_FAILURES times in the last 7 days, or this version of
+        * if this package failed to build MAX_CRATE_FAILURES times in the last 7 days, or this version of
           it once in the last 30 days, skip it
         * if this version of the package failed on a compile error in its own source, has no
           binaries, or the Sign job rejected its tarball, skip it for good, see get_unbuildable()
@@ -365,13 +365,13 @@ def get_failures(tracking_worktree_path: str, days: int) -> list[list[str]]:
 @lru_cache
 def get_excluded(tracking_worktree_path: str) -> set[str]:
     """
-    The crates that failed MAX_FAILURES times, whatever the version, in the last
+    The crates that failed MAX_CRATE_FAILURES times, whatever the version, in the last
     CRATE_FAILURE_DAYS days.
     """
     failures = Counter(
         fields[0] for fields in get_failures(tracking_worktree_path, CRATE_FAILURE_DAYS)
     )
-    return {crate for crate, count in failures.items() if count >= MAX_FAILURES}
+    return {crate for crate, count in failures.items() if count >= MAX_CRATE_FAILURES}
 
 
 @lru_cache
@@ -439,7 +439,7 @@ def get_current_version_if_unbuilt(
         return None
 
     if (crate, version["vers"]) in unbuildable:
-        print(f"{crate} {version['vers']} is unbuildable or keeps failing for {target}")
+        print(f"{crate} {version['vers']} is unbuildable or failed for {target}")
         return None
 
     tag = f"{crate}-{version['vers']}"
