@@ -9,3 +9,4 @@ clippy 0.0.302
 rssn 0.3.1
 solana-validator 1.18.26
 orp 1.0.0
+perfcnt 0.8.0
