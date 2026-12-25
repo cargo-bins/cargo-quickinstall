@@ -399,8 +399,9 @@ jobs:
           ref: ${{ inputs.branch }}
           path: cargo-quickinstall
       # The log is the crate's own output, so only ever use it to tell whether
-      # $CRATE $VERSION itself can build. A crate can only get its own version
-      # marked unbuildable this way.
+      # $CRATE $VERSION itself can build. The crate, or a dependency, can only
+      # get this version marked unbuildable this way, but for every target if
+      # it prints that there are no binaries.
       - name: Look for an error that every build of this version hits
         id: root-crate-error
         if: needs.build-popular-package.result == 'failure'

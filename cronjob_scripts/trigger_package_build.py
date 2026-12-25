@@ -38,9 +38,6 @@ MAX_TRIGGERS_PER_TARGET = 4
 MAX_FAILURES = 2
 CRATE_FAILURE_DAYS = 7
 VERSION_FAILURE_DAYS = 30
-# The reasons in the `unbuildable` files that go for every target, see
-# get_unbuildable_everywhere().
-UNBUILDABLE_EVERYWHERE = {"no-binaries", "rejected"}
 
 
 @dataclass
@@ -104,14 +101,12 @@ def main():
 
     recheck_crate = os.environ.get("RECHECK_ONLY")
     popular_crates: list[CrateAndMaybeVersion] = []
+    unbuildable_everywhere: frozenset[tuple[str, str]] = frozenset()
     if not recheck_crate:
         # we shuffle the list of popular crates from crates.io once, and use it for every arch, to slightly
         # reduce the number of requests we need to make to crates.io. It probably isn't worth it though.
         popular_crates = get_crates_io_popular_crates()
         random.shuffle(popular_crates)
-
-    unbuildable_everywhere: frozenset[tuple[str, str]] = frozenset()
-    if not recheck_crate:
         unbuildable_everywhere = get_unbuildable_everywhere(
             [checkout_worktree_for_target(target) for target in targets]
         )
@@ -412,15 +407,15 @@ def get_unbuildable_everywhere(
     tracking_worktree_paths: list[str],
 ) -> frozenset[tuple[str, str]]:
     """
-    The (crate, version) pairs in the `unbuildable` file of any target for a reason that has
-    nothing to do with the target: it has no binaries, or one with a name that the Sign job
-    rejects. A compile error does not count, as the crate may only build on unix, for example.
+    The (crate, version) pairs that have no binaries, by the `unbuildable` file of any target. The
+    other reasons don't count: the crate may only compile on unix, for example, and each OS writes
+    the tarball that the Sign job checks with a different tar.
     """
     return frozenset(
         (fields[0], fields[1])
         for path in tracking_worktree_paths
         for fields in read_unbuildable_file(path)
-        if fields[2:] and fields[2] in UNBUILDABLE_EVERYWHERE
+        if fields[2:] == ["no-binaries"]
     )
 
 

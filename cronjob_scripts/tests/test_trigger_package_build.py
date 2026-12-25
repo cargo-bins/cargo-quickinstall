@@ -91,9 +91,7 @@ class TestFailures(unittest.TestCase):
             {"unbuildable": "c 1.0.0 compile-error\nd 1.0.0 rejected\n"}
         )
         paths = [linux, windows, self.worktree({})]
-        self.assertEqual(
-            get_unbuildable_everywhere(paths), {("b", "1.0.0"), ("d", "1.0.0")}
-        )
+        self.assertEqual(get_unbuildable_everywhere(paths), {("b", "1.0.0")})
         self.assertEqual(get_unbuildable(windows), {("c", "1.0.0"), ("d", "1.0.0")})
 
 
