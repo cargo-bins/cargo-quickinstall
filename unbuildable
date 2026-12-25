@@ -50,3 +50,4 @@ jsonata-rs 0.16.0
 lemmy_utils 0.19.22
 monty-proto 1.7.0
 lance 15.0.0
+wasm_split_cli_support 0.2.5
