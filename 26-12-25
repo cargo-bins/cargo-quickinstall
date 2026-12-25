@@ -9,3 +9,4 @@ burn-tch 0.22.1
 lance 15.0.0
 temporalio-sdk-core 0.13.0
 solana-tokens 4.5.2
+winpty-rs 1.0.8
