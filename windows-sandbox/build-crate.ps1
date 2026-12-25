@@ -32,9 +32,9 @@ $null = [IO.Directory]::CreateDirectory($env:TEMP), [IO.Directory]::CreateDirect
 $cargo = Join-Path $env:CARGO_HOME 'bin\cargo.exe'
 $rustup = Join-Path $env:CARGO_HOME 'bin\rustup.exe'
 
-# Like build-crate.sh, Invoke-FetchCrate puts copies of the crate's openssl-sys
+# Like build-crate.sh, Invoke-FetchCrate puts a copy of the crate's openssl-sys
 # with its aws-lc feature on by default in $awsLcDir, and a config that patches
-# them in at $awsLcConfig, and Invoke-CargoInstall falls back to that when the
+# it in at $awsLcConfig, and Invoke-CargoInstall falls back to that when the
 # build fails. Windows has no OpenSSL, so this is for every crate.
 $awsLcDir = Join-Path $env:CARGO_HOME 'quickinstall-aws-lc'
 $awsLcConfig = "$awsLcDir.toml"
@@ -138,8 +138,9 @@ $cargoRoot = Join-Path $env:TEMP "cargo-root-$([guid]::NewGuid())"
 # In an AppContainer GetTempPath ignores TEMP and TMP and returns the
 # container's own folder, work\AppData\Local\Packages\<name>\AC\Temp, which is
 # where `cargo install` would build. That is long enough to take OpenSSL's
-# object paths past MAX_PATH, so build in a short directory instead.
-$env:CARGO_TARGET_DIR = Join-Path $env:HOME 't'
+# object paths past MAX_PATH, so build in a short directory instead. Not with
+# CARGO_TARGET_DIR, see build-crate.sh.
+$targetDir = Join-Path $env:HOME 't'
 $env:CARGO_PROFILE_RELEASE_CODEGEN_UNITS = '1'
 $env:CARGO_PROFILE_RELEASE_LTO = 'fat'
 $env:OPENSSL_STATIC = '1'
@@ -150,7 +151,7 @@ $env:AWS_LC_SYS_PREBUILT_NASM = '1'
 $env:CARGO_REGISTRIES_CRATES_IO_PROTOCOL = 'sparse'
 
 function Invoke-CargoInstall($features) {
-    $installArgs = @('install', $env:CRATE, '--version', $env:VERSION, '--target', $env:TARGET_ARCH, '--root', $cargoRoot, '--locked')
+    $installArgs = @('install', $env:CRATE, '--version', $env:VERSION, '--target', $env:TARGET_ARCH, '--root', $cargoRoot, '--target-dir', $targetDir, '--locked')
     if ($env:NO_DEFAULT_FEATURES -eq 'true') { $installArgs += '--no-default-features' }
     if ($features) { $installArgs += '--features', $features }
 

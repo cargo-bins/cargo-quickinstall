@@ -79,9 +79,9 @@ openssl_sys_version() {
 # openssl-sys can use AWS-LC through the aws-lc-sys crate instead of an OpenSSL
 # installation, with its aws-lc feature, since 0.9.107. Where the target has
 # no OpenSSL, neither the sandbox's nor Homebrew's, which openssl-sys only
-# looks for when not cross-compiling, fetch_crate puts copies of the crate's
+# looks for when not cross-compiling, fetch_crate puts a copy of the crate's
 # openssl-sys with that feature on by default in $aws_lc_dir, and a config
-# that patches them in at $aws_lc_config, and build falls back to that when
+# that patches it in at $aws_lc_config, and build falls back to that when
 # the build fails.
 aws_lc_dir="${CARGO_HOME:-$HOME/.cargo}/quickinstall-aws-lc"
 aws_lc_config="$aws_lc_dir.toml"
