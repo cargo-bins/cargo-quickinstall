@@ -8,3 +8,4 @@ lingua 1.8.0
 solana-tokens 4.5.2
 winpty-rs 1.0.8
 borsh 1.9.0
+raw-cpuid 11.6.0
