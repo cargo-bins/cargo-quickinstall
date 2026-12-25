@@ -2,3 +2,4 @@ remove_dir_all 1.0.0
 qbsdiff 1.4.4
 rssn 0.3.1
 tree_magic 0.2.3
+unleash-api-client 0.18.0
