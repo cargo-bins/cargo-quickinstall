@@ -37,8 +37,9 @@ ARG RUST_TOOLCHAIN=stable
 # /opt/libseccomp/<target> and /opt/libcap-ng/<target>, which
 # sandbox/syslibs.sh builds and virtiofsd links.
 #
-# cc before 1.7.0 only looks for ml64.exe to assemble for x86_64 Windows, which
-# blake3 needs. Newer versions find llvm-ml by themselves.
+# For Windows, cc before 1.7.0 only looks for ml64.exe to assemble x86_64 code,
+# such as blake3's, and some build scripts, such as turso_sdk_kit's, for rc.exe
+# to compile resources. LLVM's own take the same arguments.
 #
 # One step, with the inputs bind-mounted rather than copied, so that the
 # image is a single layer on top of the base, and neither the inputs nor
@@ -54,6 +55,7 @@ RUN --mount=type=bind,source=supported-targets,target=/tmp/supported-targets \
         pkg-config protobuf-compiler python3 python3-venv unzip xz-utils \
     && rm -rf /var/lib/apt/lists/* \
     && ln -s llvm-ml64 /usr/bin/ml64.exe \
+    && ln -s llvm-rc /usr/bin/rc.exe \
     && targets="$(tr -s ' ' '\n' < /tmp/supported-targets | grep -- '-linux-')" \
     && url="https://static.rust-lang.org/rustup/dist/$(uname -m)-unknown-linux-gnu/rustup-init" \
     && curl --proto '=https' --tlsv1.2 -sSf -o /tmp/rustup-init "$url" \
