@@ -111,10 +111,8 @@ fi
 
 # Install llvm, protoc for crates that compile protobuf definitions in their
 # build scripts, and libdeflate-gzip for build-crate.sh. The sandbox image has
-# them, and Windows packages with .NET instead.
-if [ "${RUNNER_OS?}" == "Windows" ]; then
-    choco install llvm protoc
-elif [ "${RUNNER_OS?}" == "Linux" ]; then
+# them.
+if [ "${RUNNER_OS?}" == "Linux" ]; then
     sudo apt-get update
     sudo apt-get install -y clang libdeflate-tools llvm lld protobuf-compiler
 elif [ "${RUNNER_OS?}" == "macOS" ]; then
@@ -131,13 +129,6 @@ if [ -n "${SANDBOX:-}" ] && [ "${RUNNER_OS?}" = macOS ]; then
     # As a separate user under sandbox-exec, see macos-sandbox/build.sh.
     export TEMPDIR
     exec macos-sandbox/build.sh
-fi
-
-if [ -n "${SANDBOX:-}" ] && [ "${RUNNER_OS?}" = Windows ]; then
-    # In an AppContainer of a separate user, see windows-sandbox/build.ps1.
-    TEMPDIR="$(cygpath -w "$TEMPDIR")"
-    export TEMPDIR
-    exec pwsh -NoProfile -NonInteractive -File windows-sandbox/build.ps1
 fi
 
 OUT_DIR="$TEMPDIR" ./build-crate.sh

@@ -155,19 +155,12 @@ jobs:
           ALWAYS_BUILD: ${{ inputs.always_build }}
           TEMPDIR: ${{ env.BUILD_DIR }}
           # On Linux the crate builds in a container, on macOS as a separate
-          # user under sandbox-exec, on Windows in an AppContainer of a
-          # separate user, all without network once the crate is downloaded,
-          # see build-version.sh.
+          # user under sandbox-exec, both without network once the crate is
+          # downloaded, see build-version.sh.
           SANDBOX: 1
         run: |
           set -euxo pipefail
-          # `tar` does not understand mixed forward and backslashes, but mkdir does.
-          # Try coercing it into a single style?
           mkdir -p "$TEMPDIR"
-          pushd "$TEMPDIR"
-          TEMPDIR="$PWD"
-          popd
-
           cargo-quickinstall/build-version.sh "$CRATE"
           touch "$TEMPDIR/dummy-file"
           ls "$TEMPDIR"

@@ -4,10 +4,8 @@
 #
 # This runs the crate's build scripts and proc macros, so treat everything it
 # touches as untrusted. When SANDBOX is set, build-version.sh runs it in a
-# container on Linux, for Linux targets and aarch64 Windows, and as a separate
-# user under sandbox-exec on macOS. On Windows it runs
-# windows-sandbox/build-crate.ps1 instead, which does the same and must be kept
-# in step with this. It needs no privileges of its own.
+# container on Linux, for Linux and Windows targets, and as a separate user
+# under sandbox-exec on macOS. It needs no privileges of its own.
 #
 # PHASE splits it in two, so that the sandboxes can run the part that runs
 # crate code without network:
@@ -68,12 +66,14 @@ use_cargo_xwin() {
     # It logs to stdout too, such as when it retries a download.
     xwin_env="$(cargo-xwin xwin env --target "$TARGET_ARCH" | grep -E '^(export|unset) ')"
     # /imsvc is clang-cl's name for these flags, but plain clang, which ring
-    # and the CC below compile with, takes only these.
+    # and the CC below compile with for aarch64, takes only these.
     eval "${xwin_env//\/imsvc /-Xclang -internal-isystem -Xclang }"
     # psm has the assembler run the C preprocessor on its aarch64 source, but
-    # not when the compiler is clang-cl. C++ stays on clang-cl, as build
-    # scripts pass it flags such as /EHsc.
-    export "CC_$target=clang"
+    # not when the compiler is clang-cl. C++, and C for x86_64, stay on
+    # clang-cl, as build scripts pass it flags such as /EHsc.
+    if [ "$XWIN_ARCH" = aarch64 ]; then
+        export "CC_$target=clang"
+    fi
     # clang-cl links the static C runtime unless told otherwise, and compiles
     # what CMake builds, with these flags.
     export "CFLAGS_$target=$(printenv "CFLAGS_$target") -fms-runtime-lib=dll"
@@ -97,7 +97,7 @@ esac
 
 if [[ "$TARGET_ARCH" == *"-linux-"* ]]; then
     install_zig_cc_and_config_to_use_it
-elif [[ "$TARGET_ARCH" == *"-windows-"* && "$(uname -s)" = Linux ]]; then
+elif [[ "$TARGET_ARCH" == *"-windows-"* ]]; then
     use_cargo_xwin
 fi
 
@@ -310,7 +310,7 @@ collect_binaries() {
     if [ -f "$CRATES2_JSON_PATH" ]; then
         jq -r '
             (.installs // {}) | to_entries[] | select(.key|startswith("'"${CRATE}"' ")) | .value.bins | .[]
-        ' "$CRATES2_JSON_PATH" | tr '\r' ' '
+        ' "$CRATES2_JSON_PATH"
     fi
 }
 
