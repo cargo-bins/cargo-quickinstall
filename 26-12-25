@@ -5,3 +5,4 @@ soroban-cli 30.1.0
 tree-sitter-md 0.5.4
 sea-streamer-kafka 0.5.0
 lance 15.0.0
+borsh 1.9.0
