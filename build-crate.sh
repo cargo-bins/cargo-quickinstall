@@ -66,8 +66,8 @@ if [[ "$TARGET_ARCH" == *"-linux-"* ]]; then
     install_zig_cc_and_config_to_use_it
 fi
 
-# Where fetch_crate records the version of openssl-sys in the crate's lockfile
-# and in a fresh one, for build_and_install to pick the sandbox's OpenSSL by.
+# Where fetch_crate records the version of openssl-sys in the crate's
+# lockfile, for build_and_install to pick the sandbox's OpenSSL by.
 openssl_sys_state="${CARGO_HOME:-$HOME/.cargo}/quickinstall-openssl-sys"
 
 # Prints the version of openssl-sys in the lockfile $1, if it has one. There
@@ -86,44 +86,31 @@ openssl_sys_version() {
 aws_lc_dir="${CARGO_HOME:-$HOME/.cargo}/quickinstall-aws-lc"
 aws_lc_config="$aws_lc_dir.toml"
 
-# Prepares $aws_lc_dir and $aws_lc_config for each version of openssl-sys
-# that fetch_crate found which has the aws-lc feature, and downloads what the
-# crate in $1 then needs with the fresh lockfile there and with the crate's
-# own, saved at $2, if it has one.
+# Prepares $aws_lc_dir and $aws_lc_config if the openssl-sys that fetch_crate
+# found has the aws-lc feature, and downloads what the crate in $1 then needs.
 prepare_aws_lc() {
-    local version crate_file patch=""
+    local version crate_file
     rm -rf "$aws_lc_dir" "$aws_lc_config"
-    while read -r version; do
-        if ! [[ "$version" =~ ^0\.9\.([0-9]+)$ ]] || ((BASH_REMATCH[1] < 107)); then
-            continue
-        fi
-        crate_file="$(find "${CARGO_HOME:-$HOME/.cargo}/registry/cache" -name "openssl-sys-$version.crate" | head -n 1)"
-        # The fetch with the crate's lockfile fails when it is out of date,
-        # and then `--locked` fails too.
-        if [ -z "$crate_file" ]; then
-            continue
-        fi
-        mkdir -p "$aws_lc_dir"
-        tar -xzf "$crate_file" -C "$aws_lc_dir"
-        awk '{ print } $0 == "[features]" { print "default = [\"aws-lc\"]" }' \
-            "$aws_lc_dir/openssl-sys-$version/Cargo.toml" >"$aws_lc_dir/Cargo.toml"
-        mv "$aws_lc_dir/Cargo.toml" "$aws_lc_dir/openssl-sys-$version/Cargo.toml"
-        # Cargo patches several versions of a package under different names.
-        patch+="'openssl-sys-$version' = { package = 'openssl-sys', path = '$aws_lc_dir/openssl-sys-$version' }"$'\n'
-    done < <(sort -u "$openssl_sys_state".* 2>/dev/null)
-    if [ -z "$patch" ]; then
+    version="$(cat "$openssl_sys_state")"
+    if ! [[ "$version" =~ ^0\.9\.([0-9]+)$ ]] || ((BASH_REMATCH[1] < 107)); then
         return
     fi
-    printf '[patch.crates-io]\n%s' "$patch" >"$aws_lc_config"
-    (cd / && cargo fetch --manifest-path "$1/Cargo.toml" --config "$aws_lc_config") || true
-    if [ -f "$2" ]; then
-        cp "$2" "$1/Cargo.lock"
-        (cd / && cargo fetch --manifest-path "$1/Cargo.toml" --config "$aws_lc_config") || true
+    crate_file="$(find "${CARGO_HOME:-$HOME/.cargo}/registry/cache" -name "openssl-sys-$version.crate" | head -n 1)"
+    if [ -z "$crate_file" ]; then
+        return
     fi
+    mkdir -p "$aws_lc_dir"
+    tar -xzf "$crate_file" -C "$aws_lc_dir"
+    awk '{ print } $0 == "[features]" { print "default = [\"aws-lc\"]" }' \
+        "$aws_lc_dir/openssl-sys-$version/Cargo.toml" >"$aws_lc_dir/Cargo.toml"
+    mv "$aws_lc_dir/Cargo.toml" "$aws_lc_dir/openssl-sys-$version/Cargo.toml"
+    printf "[patch.crates-io]\nopenssl-sys = { path = '%s' }\n" \
+        "$aws_lc_dir/openssl-sys-$version" >"$aws_lc_config"
+    (cd / && cargo fetch --manifest-path "$1/Cargo.toml" --config "$aws_lc_config") || true
 }
 
 # Downloads $CRATE@$VERSION and every package that `cargo install` can need
-# for it, with or without --locked and with any features, into CARGO_HOME.
+# for it, with any features, into CARGO_HOME.
 #
 # Everything here runs from / and names manifests with --manifest-path, as
 # cargo reads .cargo/config.toml from the current directory up: a config in
@@ -149,32 +136,20 @@ $CRATE = "=$VERSION"
 EOF
     (cd / && cargo fetch --manifest-path "$work/root/Cargo.toml")
 
-    # What `cargo install --locked` builds with: the lockfile in the crate.
+    # What `cargo install` builds with: the lockfile in the crate, updated if
+    # it is out of date, or a fresh one if it has none. With the crate as the
+    # root, that covers all its features.
+    # If that fails, the build still has what the package above resolved.
     crate_file="$(find "${CARGO_HOME:-$HOME/.cargo}/registry/cache" -name "$CRATE-$VERSION.crate" | head -n 1)"
     mkdir -p "$work/crate"
     tar -xzf "$crate_file" -C "$work/crate"
     src="$work/crate/$CRATE-$VERSION"
-    rm -f "$openssl_sys_state".*
-    if [ -f "$src/Cargo.lock" ]; then
-        openssl_sys_version "$src/Cargo.lock" >"$openssl_sys_state.locked"
-        (cd / && cargo fetch --locked --manifest-path "$src/Cargo.toml") || true
-        cp "$src/Cargo.lock" "$work/Cargo.lock"
-    fi
-
-    # And what it builds with without --locked: a fresh resolution, which,
-    # with the crate as the root, covers all its features.
-    # If that fails, the build still has what the package above resolved.
-    rm -f "$src/Cargo.lock"
-    (
-        cd /
-        cargo generate-lockfile --manifest-path "$src/Cargo.toml"
-        openssl_sys_version "$src/Cargo.lock" >"$openssl_sys_state.unlocked"
-        cargo fetch --locked --manifest-path "$src/Cargo.toml"
-    ) || true
+    (cd / && cargo fetch --manifest-path "$src/Cargo.toml") || true
+    openssl_sys_version "$src/Cargo.lock" >"$openssl_sys_state" || true
 
     if [ ! -d "/opt/openssl/3/$TARGET_ARCH" ] &&
         [ "$TARGET_ARCH" != "$(rustc --print host-tuple)" ]; then
-        prepare_aws_lc "$src" "$work/Cargo.lock"
+        prepare_aws_lc "$src"
     fi
 
     rm -rf "$work"
@@ -197,6 +172,10 @@ export CARGO_NET_OFFLINE=true
 
 # Start building!
 CARGO_ROOT=$(mktemp -d 2>/dev/null || mktemp -d -t 'cargo-root')
+# Keep what a build compiled for the next one below. Not CARGO_TARGET_DIR: a
+# cargo that a build script runs would inherit that, and wait for the lock on
+# the directory forever.
+target_dir=$(mktemp -d 2>/dev/null || mktemp -d -t 'cargo-target')
 export CARGO_PROFILE_RELEASE_CODEGEN_UNITS="1"
 export CARGO_PROFILE_RELEASE_LTO="fat"
 # Some crates turn on debug info in their release profile, such as ripgrep's
@@ -255,15 +234,8 @@ fi
 
 build_and_install() {
     if [ -n "${openssl_dir_var:-}" ]; then
-        # Without --locked, cargo install still prefers the versions in the
-        # crate's lockfile, such as librespot 0.8.0's openssl-sys 0.9.111,
-        # so go by that lockfile whenever there is one.
-        local lockfile=unlocked
-        if [ -f "$openssl_sys_state.locked" ]; then
-            lockfile=locked
-        fi
         local major
-        major="$(openssl_major "$(cat "$openssl_sys_state.$lockfile" 2>/dev/null)")"
+        major="$(openssl_major "$(cat "$openssl_sys_state" 2>/dev/null)")"
         export "$openssl_dir_var=/opt/openssl/$major/$TARGET_ARCH"
         # And for the build machine, for openssl-sys in proc macros and build
         # scripts, such as sqlx-macros'. There is only one openssl-sys, as it
@@ -276,20 +248,21 @@ build_and_install() {
         --version "$VERSION" \
         --target "${CARGO_TARGET_ARCH:-$TARGET_ARCH}" \
         --root "$CARGO_ROOT" \
-        ${1:-} \
+        --target-dir "$target_dir" \
+        --locked \
+        "$@" \
         $no_default_features \
         $feature_flag $features
 }
 
-# Some crates are published without a lockfile, so fallback to no `--locked`
-# just in case of spurious failure. Then, if fetch_crate prepared it, with
-# openssl-sys on AWS-LC.
+# If the build fails and fetch_crate prepared it, build again with openssl-sys
+# on AWS-LC. There is no point in trying without `--locked`: cargo install uses
+# the lockfile in the crate either way.
 build() {
-    build_and_install '--locked' || build_and_install || {
+    build_and_install || {
         [ -f "$aws_lc_config" ] &&
             echo "Building again with openssl-sys on AWS-LC" &&
-            { build_and_install "--locked --config $aws_lc_config" ||
-                build_and_install "--config $aws_lc_config"; }
+            build_and_install --config "$aws_lc_config"
     }
 }
 build
