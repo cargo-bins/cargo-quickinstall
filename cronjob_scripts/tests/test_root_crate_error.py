@@ -96,8 +96,8 @@ class TestRootCrateError(unittest.TestCase):
         self.assertIsNone(root_crate_error("rg", "0.2.3", log(STUB)))
 
     def test_only_the_last_attempt_counts(self):
-        # The `--locked` build failed in the crate, the build without it in
-        # the linker.
+        # The first build failed in the crate, the one with openssl-sys on
+        # AWS-LC in the linker.
         attempts = STUB.replace("Installing rg v0.2.2", "Installing foo v1.0.0")
         attempts = attempts.replace("rg-0.2.2", "foo-1.0.0") + LINKER
         self.assertIsNone(root_crate_error("foo", "1.0.0", log(attempts)))

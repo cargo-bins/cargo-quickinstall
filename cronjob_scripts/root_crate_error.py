@@ -15,7 +15,8 @@ by a new release of a dependency, or by a change to the build environment, like
 the static OpenSSL in the Linux sandbox.
 
 Only the last `cargo install` attempt in the log counts, since build-crate.sh
-retries without `--locked`, and that may fail differently.
+can build again with openssl-sys on AWS-LC or with more features, and that may
+fail differently.
 """
 
 from __future__ import annotations

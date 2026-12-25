@@ -32,9 +32,9 @@ $null = [IO.Directory]::CreateDirectory($env:TEMP), [IO.Directory]::CreateDirect
 $cargo = Join-Path $env:CARGO_HOME 'bin\cargo.exe'
 $rustup = Join-Path $env:CARGO_HOME 'bin\rustup.exe'
 
-# Like build-crate.sh, Invoke-FetchCrate puts copies of the crate's openssl-sys
+# Like build-crate.sh, Invoke-FetchCrate puts a copy of the crate's openssl-sys
 # with its aws-lc feature on by default in $awsLcDir, and a config that patches
-# them in at $awsLcConfig, and Invoke-CargoInstall falls back to that when the
+# it in at $awsLcConfig, and Invoke-CargoInstall falls back to that when the
 # build fails. Windows has no OpenSSL, so this is for every crate.
 $awsLcDir = Join-Path $env:CARGO_HOME 'quickinstall-aws-lc'
 $awsLcConfig = "$awsLcDir.toml"
@@ -44,49 +44,36 @@ function Get-OpensslSysVersion($lock) {
     if ([IO.File]::ReadAllText($lock) -match '(?m)^name = "openssl-sys"\r?\nversion = "([^"]+)"') { $Matches[1] }
 }
 
-# Prepares $awsLcDir and $awsLcConfig for each of $versions of openssl-sys that
-# has the aws-lc feature (0.9.107 and later), and downloads what the crate at
-# $manifest then needs with the fresh lockfile next to it and with the
-# crate's own, saved at $crateLock, if it has one.
-function Initialize-AwsLc($versions, $manifest, $crateLock) {
+# Prepares $awsLcDir and $awsLcConfig if $version of openssl-sys has the aws-lc
+# feature (0.9.107 and later), and downloads what the crate at $manifest then
+# needs.
+function Initialize-AwsLc($version, $manifest) {
     if ([IO.File]::Exists($awsLcConfig)) { [IO.File]::Delete($awsLcConfig) }
-    $patch = ''
-    foreach ($version in $versions | Sort-Object -Unique) {
-        if (-not ($version -match '^0\.9\.(\d+)$' -and [int]$Matches[1] -ge 107)) { continue }
-        $crateFile = [IO.Directory]::EnumerateFiles((Join-Path $env:CARGO_HOME 'registry\cache'), "openssl-sys-$version.crate", 'AllDirectories') |
-            Select-Object -First 1
-        # The fetch with the crate's lockfile fails when it is out of date,
-        # and then --locked fails too.
-        if (-not $crateFile) { continue }
-        $null = [IO.Directory]::CreateDirectory($awsLcDir)
-        $stream = [IO.File]::OpenRead($crateFile)
-        try {
-            $gzip = [IO.Compression.GZipStream]::new($stream, [IO.Compression.CompressionMode]::Decompress)
-            [Formats.Tar.TarFile]::ExtractToDirectory($gzip, $awsLcDir, $true)
-        } finally { $stream.Dispose() }
-        $opensslSys = Join-Path $awsLcDir "openssl-sys-$version"
-        $opensslSysManifest = Join-Path $opensslSys 'Cargo.toml'
-        $text = [IO.File]::ReadAllText($opensslSysManifest) -replace '(?m)^\[features\]\r?$', "`$0`ndefault = [`"aws-lc`"]"
-        [IO.File]::WriteAllText($opensslSysManifest, $text)
-        # Cargo patches several versions of a package under different names.
-        $patch += "'openssl-sys-$version' = { package = 'openssl-sys', path = '$opensslSys' }`n"
-    }
-    if (-not $patch) { return }
-    [IO.File]::WriteAllText($awsLcConfig, "[patch.crates-io]`n$patch")
+    if (-not ($version -match '^0\.9\.(\d+)$' -and [int]$Matches[1] -ge 107)) { return }
+    $crateFile = [IO.Directory]::EnumerateFiles((Join-Path $env:CARGO_HOME 'registry\cache'), "openssl-sys-$version.crate", 'AllDirectories') |
+        Select-Object -First 1
+    if (-not $crateFile) { return }
+    $null = [IO.Directory]::CreateDirectory($awsLcDir)
+    $stream = [IO.File]::OpenRead($crateFile)
+    try {
+        $gzip = [IO.Compression.GZipStream]::new($stream, [IO.Compression.CompressionMode]::Decompress)
+        [Formats.Tar.TarFile]::ExtractToDirectory($gzip, $awsLcDir, $true)
+    } finally { $stream.Dispose() }
+    $opensslSys = Join-Path $awsLcDir "openssl-sys-$version"
+    $opensslSysManifest = Join-Path $opensslSys 'Cargo.toml'
+    $text = [IO.File]::ReadAllText($opensslSysManifest) -replace '(?m)^\[features\]\r?$', "`$0`ndefault = [`"aws-lc`"]"
+    [IO.File]::WriteAllText($opensslSysManifest, $text)
+    [IO.File]::WriteAllText($awsLcConfig, "[patch.crates-io]`nopenssl-sys = { path = '$opensslSys' }`n")
     & $cargo fetch --manifest-path $manifest --config $awsLcConfig
-    if ([IO.File]::Exists($crateLock)) {
-        [IO.File]::Copy($crateLock, (Join-Path (Split-Path $manifest) 'Cargo.lock'), $true)
-        & $cargo fetch --manifest-path $manifest --config $awsLcConfig
-    }
 }
 
 # Downloads the crate and every package that `cargo install` can need for it,
-# with or without --locked and with any features, into CARGO_HOME, like
-# fetch_crate in build-crate.sh. cargo runs in the current directory, which
-# build.ps1 makes the work directory, and is given the manifests, as it reads
-# .cargo\config.toml from the current directory up: one in the crate could set
-# a rustc wrapper and run code here. (Push-Location would not work: it needs
-# to read the directories above, which the AppContainer cannot.)
+# with any features, into CARGO_HOME, like fetch_crate in build-crate.sh.
+# cargo runs in the current directory, which build.ps1 makes the work
+# directory, and is given the manifests, as it reads .cargo\config.toml from
+# the current directory up: one in the crate could set a rustc wrapper and run
+# code here. (Push-Location would not work: it needs to read the directories
+# above, which the AppContainer cannot.)
 function Invoke-FetchCrate {
     $work = Join-Path $env:TEMP "cargo-fetch-$([guid]::NewGuid())"
     $root = Join-Path $work 'root'
@@ -107,7 +94,10 @@ $env:CRATE = "=$env:VERSION"
 "@)
     Invoke-Native $cargo fetch --manifest-path (Join-Path $root 'Cargo.toml')
 
-    # What `cargo install --locked` builds with: the lockfile in the crate.
+    # What `cargo install` builds with: the lockfile in the crate, updated if
+    # it is out of date, or a fresh one if it has none. With the crate as the
+    # root, that covers all its features. If that fails, the build still has
+    # what the package above resolved.
     $crateFile = [IO.Directory]::EnumerateFiles((Join-Path $env:CARGO_HOME 'registry\cache'), "$env:CRATE-$env:VERSION.crate", 'AllDirectories') |
         Select-Object -First 1
     $extracted = Join-Path $work 'crate'
@@ -120,23 +110,10 @@ $env:CRATE = "=$env:VERSION"
     $src = Join-Path $extracted "$env:CRATE-$env:VERSION"
     $manifest = Join-Path $src 'Cargo.toml'
     $lock = Join-Path $src 'Cargo.lock'
-    $opensslSysVersions = @()
-    $crateLock = Join-Path $work 'Cargo.lock'
+    & $cargo fetch --manifest-path $manifest
     if ([IO.File]::Exists($lock)) {
-        & $cargo fetch --locked --manifest-path $manifest
-        $opensslSysVersions += Get-OpensslSysVersion $lock
-        [IO.File]::Move($lock, $crateLock)
+        Initialize-AwsLc (Get-OpensslSysVersion $lock) $manifest
     }
-
-    # And what it builds with without --locked: a fresh resolution, which,
-    # with the crate as the root, covers all its features. If that fails,
-    # the build still has what the package above resolved.
-    & $cargo generate-lockfile --manifest-path $manifest
-    if (-not $LASTEXITCODE) {
-        $opensslSysVersions += Get-OpensslSysVersion $lock
-        & $cargo fetch --locked --manifest-path $manifest
-    }
-    Initialize-AwsLc $opensslSysVersions $manifest $crateLock
     [IO.Directory]::Delete($work, $true)
     $global:LASTEXITCODE = 0
 }
@@ -161,8 +138,9 @@ $cargoRoot = Join-Path $env:TEMP "cargo-root-$([guid]::NewGuid())"
 # In an AppContainer GetTempPath ignores TEMP and TMP and returns the
 # container's own folder, work\AppData\Local\Packages\<name>\AC\Temp, which is
 # where `cargo install` would build. That is long enough to take OpenSSL's
-# object paths past MAX_PATH, so build in a short directory instead.
-$env:CARGO_TARGET_DIR = Join-Path $env:HOME 't'
+# object paths past MAX_PATH, so build in a short directory instead. Not with
+# CARGO_TARGET_DIR, see build-crate.sh.
+$targetDir = Join-Path $env:HOME 't'
 $env:CARGO_PROFILE_RELEASE_CODEGEN_UNITS = '1'
 $env:CARGO_PROFILE_RELEASE_LTO = 'fat'
 $env:OPENSSL_STATIC = '1'
@@ -173,21 +151,18 @@ $env:AWS_LC_SYS_PREBUILT_NASM = '1'
 $env:CARGO_REGISTRIES_CRATES_IO_PROTOCOL = 'sparse'
 
 function Invoke-CargoInstall($features) {
-    $installArgs = @('install', $env:CRATE, '--version', $env:VERSION, '--target', $env:TARGET_ARCH, '--root', $cargoRoot)
+    $installArgs = @('install', $env:CRATE, '--version', $env:VERSION, '--target', $env:TARGET_ARCH, '--root', $cargoRoot, '--target-dir', $targetDir, '--locked')
     if ($env:NO_DEFAULT_FEATURES -eq 'true') { $installArgs += '--no-default-features' }
     if ($features) { $installArgs += '--features', $features }
 
-    # Some crates are published without a lockfile, so fall back to no `--locked`
-    # just in case of spurious failure. Then, if Invoke-FetchCrate prepared it,
-    # with openssl-sys on AWS-LC.
-    & $cargo @installArgs --locked
-    if (-not $LASTEXITCODE) { return }
+    # If the build fails and Invoke-FetchCrate prepared it, build again with
+    # openssl-sys on AWS-LC. There is no point in trying without --locked:
+    # cargo install uses the lockfile in the crate either way.
     & $cargo @installArgs
     if (-not $LASTEXITCODE) { return }
     if (-not [IO.File]::Exists($awsLcConfig)) { throw "cargo exited with $LASTEXITCODE" }
     'Building again with openssl-sys on AWS-LC' | Out-Host
-    & $cargo @installArgs --locked --config $awsLcConfig
-    if ($LASTEXITCODE) { Invoke-Native $cargo @installArgs --config $awsLcConfig }
+    Invoke-Native $cargo @installArgs --config $awsLcConfig
 }
 
 # Returns the names of the binaries that were installed. A function's output
