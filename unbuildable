@@ -52,3 +52,4 @@ nextest-runner 0.131.0
 orc-rust 0.9.0
 kani-verifier 0.69.0
 cargo 0.102.0
+parquet 60.3.0
