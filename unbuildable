@@ -33,3 +33,4 @@ minicbor 2.3.1
 agave-xdp-ebpf 4.5.2
 cpp_demangle 0.6.0
 fuel-gql-client 0.15.3
+dicom-pixeldata 0.10.1
