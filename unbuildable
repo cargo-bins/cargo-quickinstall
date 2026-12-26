@@ -54,3 +54,4 @@ wasm_split_cli_support 0.2.5
 sea-streamer-redis 0.5.2
 z-base-32 0.1.5
 pwasm-utils 0.19.0
+parquet 60.3.0

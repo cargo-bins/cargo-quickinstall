@@ -15,3 +15,4 @@ qos_core 0.17.0
 r3bl_tuify 0.3.0
 pwasm-utils 0.19.0
 exa 0.10.1
+parquet 60.3.0
