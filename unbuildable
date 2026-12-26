@@ -22,3 +22,4 @@ tree_magic 0.2.3
 unleash-api-client 0.18.0
 raw-cpuid 11.6.0
 hf-xet 1.8.2
+agave-xdp-ebpf 4.5.2
