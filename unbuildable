@@ -48,3 +48,4 @@ remove_dir_all 1.0.0
 nkeys 0.6.0
 tree-sitter-md 0.5.4
 sea-streamer-socket 0.5.2
+crc-fast 1.10.0

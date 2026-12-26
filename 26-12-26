@@ -27,3 +27,4 @@ tree-sitter-md 0.5.4
 cef 158.1.1+158.0.7
 bluetui 0.8.0
 sea-streamer-socket 0.5.2
+crc-fast 1.10.0
