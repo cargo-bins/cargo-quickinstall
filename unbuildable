@@ -42,3 +42,4 @@ nextest-runner 0.131.0
 dicom-pixeldata 0.10.1
 defguard_boringtun 0.7.3
 nkeys 0.6.0
+commonware-conformance-macros 2026.12.0
