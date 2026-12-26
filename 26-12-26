@@ -7,3 +7,4 @@ nitro-tpm-attest 2.0.0
 sea-streamer-redis 0.5.2
 libublk 0.5.1
 clippy 0.0.302
+rmesg 2.0.0
