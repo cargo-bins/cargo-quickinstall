@@ -43,3 +43,4 @@ orc-rust 0.9.0
 uniffi 0.33.0
 parquet 60.3.0
 commonware-conformance-macros 2026.12.0
+io-pim-discovery 0.15.0
