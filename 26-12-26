@@ -18,3 +18,4 @@ nitro-tpm-attest 2.0.0
 grepq 1.7.1
 solana-validator 1.18.26
 deploy 0.1.3
+remove_dir_all 1.0.0
