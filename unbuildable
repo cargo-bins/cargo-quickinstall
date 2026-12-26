@@ -31,3 +31,4 @@ ferrous-opencc 0.4.0
 nvim-rs 0.10.0
 minicbor 2.3.1
 agave-xdp-ebpf 4.5.2
+cpp_demangle 0.6.0
