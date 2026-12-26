@@ -38,3 +38,4 @@ borsh 1.9.0
 lance 15.0.0
 micromegas-perfetto 0.34.0
 a 0.1.1
+sea-streamer-redis 0.5.2
