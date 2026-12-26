@@ -75,8 +75,9 @@ use_cargo_xwin() {
         export "CC_$target=clang"
     fi
     # clang-cl links the static C runtime unless told otherwise, and compiles
-    # what CMake builds, with these flags.
-    export "CFLAGS_$target=$(printenv "CFLAGS_$target") -fms-runtime-lib=dll"
+    # what CMake builds, with these flags. Calling an undeclared C function is
+    # only a warning in Microsoft's compiler, and mozjpeg-sys does it.
+    export "CFLAGS_$target=$(printenv "CFLAGS_$target") -fms-runtime-lib=dll -Wno-error=implicit-function-declaration"
     # cc before 1.1.0 runs the archiver with lib.exe's flags, which llvm-ar,
     # cargo-xwin's choice, does not know.
     export "AR_$target=llvm-lib"
