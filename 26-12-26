@@ -5,3 +5,4 @@ r3bl_tuify 0.3.0
 otel-bootstrap 2.21.2
 kble 0.4.2
 cpp_demangle 0.6.0
+nextest-runner 0.131.0
