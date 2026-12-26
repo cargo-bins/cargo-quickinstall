@@ -9,3 +9,4 @@ libublk 0.5.1
 clippy 0.0.302
 rmesg 2.0.0
 holochain_cli 0.7.3
+apollo-router 2.19.2
