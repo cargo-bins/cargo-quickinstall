@@ -9,3 +9,4 @@ fuel-gql-client 0.15.3
 dicom-pixeldata 0.10.1
 nextest-runner 0.131.0
 solana-cli 4.5.2
+tree-sitter-cli 0.27.3
