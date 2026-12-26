@@ -4,3 +4,4 @@ mdbook-katex 0.10.0
 rustrict 0.7.40
 safe_network 0.58.13
 nitro-tpm-attest 2.0.0
+sea-streamer-redis 0.5.2
