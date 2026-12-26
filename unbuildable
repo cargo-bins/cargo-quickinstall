@@ -36,3 +36,4 @@ agave-xdp-ebpf 4.5.2
 nvim-rs 0.10.0
 minicbor 2.3.1
 sea-streamer-redis 0.5.2
+hf-xet 1.8.2
