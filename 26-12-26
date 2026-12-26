@@ -3,3 +3,4 @@ agave-xdp-ebpf 4.5.2
 librespot 0.8.0
 fuel-gql-client 0.15.3
 pwasm-utils 0.19.0
+rusteron-media-driver 0.3.8
