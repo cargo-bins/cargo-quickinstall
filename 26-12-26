@@ -13,3 +13,4 @@ tree-sitter-cli 0.27.3
 mise 2026.12.19
 sea-streamer-redis 0.5.2
 nkeys 0.6.0
+tor-geoip 0.49.0
