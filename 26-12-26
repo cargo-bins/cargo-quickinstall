@@ -10,3 +10,4 @@ qos_core 0.17.0
 nextest-runner 0.131.0
 orc-rust 0.9.0
 rusteron-media-driver 0.3.8
+tree-sitter-cli 0.27.3
