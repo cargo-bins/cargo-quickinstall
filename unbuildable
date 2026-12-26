@@ -54,3 +54,4 @@ kani-verifier 0.69.0
 cargo 0.102.0
 parquet 60.3.0
 iroh-gossip 0.103.0
+commonware-conformance-macros 2026.12.0
