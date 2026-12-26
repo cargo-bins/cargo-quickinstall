@@ -20,3 +20,4 @@ cargo 0.102.0
 httm 0.51.1
 parquet 60.3.0
 fermium 22605.0.1
+iroh-gossip 0.103.0
