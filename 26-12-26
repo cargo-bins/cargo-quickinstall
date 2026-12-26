@@ -7,3 +7,4 @@ fuel-gql-client 0.15.3
 nextest-runner 0.131.0
 uniffi 0.33.0
 mise 2026.12.19
+deploy 0.1.3
