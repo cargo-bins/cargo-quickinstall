@@ -49,3 +49,4 @@ minicbor 2.3.1
 cpp_demangle 0.6.0
 z-base-32 0.1.5
 nextest-runner 0.131.0
+orc-rust 0.9.0

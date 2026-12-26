@@ -8,3 +8,4 @@ cpp_demangle 0.6.0
 z-base-32 0.1.5
 qos_core 0.17.0
 nextest-runner 0.131.0
+orc-rust 0.9.0
