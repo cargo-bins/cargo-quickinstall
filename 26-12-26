@@ -6,3 +6,4 @@ safe_network 0.58.13
 clippy 0.0.302
 cpp_demangle 0.6.0
 z-base-32 0.1.5
+qos_core 0.17.0
