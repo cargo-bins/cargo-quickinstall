@@ -2,3 +2,4 @@ spl-token-cli 6.0.0
 safe_network 0.58.13
 nitro-tpm-attest 2.0.0
 dbus-codegen 0.12.0
+librespot 0.8.0
