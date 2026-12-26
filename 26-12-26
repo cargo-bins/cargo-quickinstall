@@ -11,3 +11,4 @@ zed-scap 0.3.0
 blazediff 8.1.3
 rustfmt-nightly 1.4.21
 holochain 0.7.3
+parquet 60.3.0
