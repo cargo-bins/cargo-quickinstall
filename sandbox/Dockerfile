@@ -43,6 +43,8 @@ ARG RUST_TOOLCHAIN=stable
 # installed from PyPI, as the musl build there takes minutes, not one, to unpack
 # the Windows SDK.
 #
+# libprotobuf-dev has the google/protobuf/*.proto files that protoc imports.
+#
 # One step, with the inputs bind-mounted rather than copied, so that the
 # image is a single layer on top of the base, and neither the inputs nor
 # anything the step deletes again end up in it.
@@ -53,8 +55,9 @@ RUN --mount=type=bind,source=supported-targets,target=/tmp/supported-targets \
     apt-get update \
     && apt-get install -y --no-install-recommends \
         autoconf automake build-essential ca-certificates clang cmake curl file \
-        git gperf jq libdeflate-tools libtool lld llvm nasm ninja-build perl \
-        pkg-config protobuf-compiler python3 python3-venv unzip xz-utils \
+        git gperf jq libdeflate-tools libprotobuf-dev libtool lld llvm nasm \
+        ninja-build perl pkg-config protobuf-compiler python3 python3-venv \
+        unzip xz-utils \
     && rm -rf /var/lib/apt/lists/* \
     && ln -s llvm-ml64 /usr/bin/ml64.exe \
     && ln -s llvm-rc /usr/bin/rc.exe \
