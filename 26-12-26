@@ -18,3 +18,4 @@ parquet 60.3.0
 cargo 0.102.0
 httm 0.51.1
 aluvm 0.12.0
+fermium 22605.0.1
