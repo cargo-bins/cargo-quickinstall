@@ -15,3 +15,4 @@ sea-streamer-redis 0.5.2
 nkeys 0.6.0
 tor-geoip 0.49.0
 librespot 0.8.0
+tree-sitter-md 0.5.4
