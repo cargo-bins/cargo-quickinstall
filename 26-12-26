@@ -13,3 +13,4 @@ rusteron-media-driver 0.3.8
 tree-sitter-cli 0.27.3
 exa 0.10.1
 superposition_core 0.122.1
+kani-verifier 0.69.0
