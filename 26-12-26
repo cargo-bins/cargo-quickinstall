@@ -5,3 +5,4 @@ dbus-codegen 0.12.0
 librespot 0.8.0
 laminar 0.5.0
 rustrict 0.7.40
+orc-rust 0.9.0
