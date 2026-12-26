@@ -11,3 +11,4 @@ rmesg 2.0.0
 holochain_cli 0.7.3
 apollo-router 2.19.2
 z-base-32 0.1.5
+qos_core 0.17.0
