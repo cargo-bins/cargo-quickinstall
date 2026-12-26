@@ -10,3 +10,4 @@ nitro-tpm-attest 2.0.0
 sea-streamer-socket 0.5.2
 librespot 0.8.0
 cargo 0.102.0
+clippy 0.0.302
