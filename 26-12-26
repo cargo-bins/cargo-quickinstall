@@ -12,3 +12,4 @@ solana-validator 1.18.26
 rustfmt-nightly 1.4.21
 nkeys 0.6.0
 grepq 1.7.1
+m-parser-gui 0.1.4
