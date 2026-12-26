@@ -29,3 +29,4 @@ dicom-pixeldata 0.10.1
 defguard_boringtun 0.7.3
 cargo 0.102.0
 sea-streamer-redis 0.5.2
+z-base-32 0.1.5
