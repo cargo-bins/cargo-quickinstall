@@ -66,8 +66,10 @@ use_cargo_xwin() {
     eval "${xwin_env//\/imsvc /-Xclang -internal-isystem -Xclang }"
     # cargo-xwin sets CC and CXX to clang-cl, which build scripts pass flags
     # such as /EHsc. But psm's aarch64 assembly needs the C preprocessor, and
-    # psm only turns that on when CC is not clang-cl.
-    if [ "$XWIN_ARCH" = aarch64 ]; then
+    # psm only turns that on when CC is not clang-cl. So use clang for crates
+    # that have psm in their lockfile, which fetch_crate has downloaded.
+    if [ "$XWIN_ARCH" = aarch64 ] &&
+        compgen -G "${CARGO_HOME:-$HOME/.cargo}/registry/cache/*/psm-[0-9]*.crate" >/dev/null; then
         export "CC_$target=clang"
     fi
     # clang-cl links the static C runtime unless told otherwise, and compiles
