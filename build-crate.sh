@@ -68,9 +68,9 @@ use_cargo_xwin() {
     # /imsvc is clang-cl's name for these flags, but plain clang, which ring
     # and the CC below compile with for aarch64, takes only these.
     eval "${xwin_env//\/imsvc /-Xclang -internal-isystem -Xclang }"
-    # psm has the assembler run the C preprocessor on its aarch64 source, but
-    # not when the compiler is clang-cl. C++, and C for x86_64, stay on
-    # clang-cl, as build scripts pass it flags such as /EHsc.
+    # cargo-xwin sets CC and CXX to clang-cl, which build scripts pass flags
+    # such as /EHsc. But psm's aarch64 assembly needs the C preprocessor, and
+    # psm only turns that on when CC is not clang-cl.
     if [ "$XWIN_ARCH" = aarch64 ]; then
         export "CC_$target=clang"
     fi
