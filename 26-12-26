@@ -13,3 +13,4 @@ rustfmt-nightly 1.4.21
 holochain 0.7.3
 parquet 60.3.0
 aluvm 0.12.0
+nkeys 0.6.0
