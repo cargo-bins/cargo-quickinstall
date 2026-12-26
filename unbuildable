@@ -36,3 +36,4 @@ wasm_split_cli_support 0.2.5
 raw-cpuid 11.6.0
 mitts 0.6.11
 minicbor 2.3.1
+otel-bootstrap 2.21.2
