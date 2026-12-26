@@ -3,3 +3,4 @@ mdbook-katex 0.10.0
 rustrict 0.7.40
 minicbor 2.3.1
 safe_network 0.58.13
+clippy 0.0.302
