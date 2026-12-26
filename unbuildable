@@ -32,3 +32,4 @@ hf-xet 1.8.2
 cradle 0.2.2
 parquet 60.3.0
 sea-streamer-redis 0.5.2
+nvim-rs 0.10.0
