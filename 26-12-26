@@ -17,3 +17,4 @@ zed-scap 0.3.0
 nitro-tpm-attest 2.0.0
 grepq 1.7.1
 solana-validator 1.18.26
+deploy 0.1.3
