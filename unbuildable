@@ -57,3 +57,4 @@ pwasm-utils 0.19.0
 parquet 60.3.0
 cargo 0.102.0
 aluvm 0.12.0
+human_bytes 0.4.3
