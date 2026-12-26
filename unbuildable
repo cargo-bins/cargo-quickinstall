@@ -34,3 +34,4 @@ parquet 60.3.0
 sea-streamer-redis 0.5.2
 nvim-rs 0.10.0
 sea-streamer-socket 0.5.2
+cargo 0.102.0
