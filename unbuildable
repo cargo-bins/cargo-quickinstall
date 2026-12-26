@@ -40,3 +40,4 @@ micromegas-perfetto 0.34.0
 a 0.1.1
 sea-streamer-redis 0.5.2
 laminar 0.5.0
+cargo 0.100.0
