@@ -21,3 +21,4 @@ httm 0.51.1
 parquet 60.3.0
 fermium 22605.0.1
 iroh-gossip 0.103.0
+benfred-read-process-memory 0.2.1
