@@ -8,7 +8,6 @@ sea-streamer-socket
 defguard_boringtun
 borsh
 jsonata-rs 0.16.0
-modelexpress-client 0.9.0
 solana-validator 1.18.26
 lemmy_utils 0.19.22
 sea-streamer-kafka 0.5.0
