@@ -11,3 +11,4 @@ nextest-runner 0.131.0
 solana-cli 4.5.2
 tree-sitter-cli 0.27.3
 mise 2026.12.19
+sea-streamer-redis 0.5.2
