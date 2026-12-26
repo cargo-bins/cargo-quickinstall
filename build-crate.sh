@@ -56,10 +56,6 @@ use_cargo_xwin() {
     # downloads those into CARGO_HOME when they are missing, so in the fetch
     # phase. They can't be in the container image: it is public, and their
     # license does not allow passing them on.
-    # The container image already has cargo-xwin.
-    if ! command -v cargo-xwin >/dev/null; then
-        pip3 install -r zigbuild-requirements.txt
-    fi
     export XWIN_CACHE_DIR="${CARGO_HOME:-$HOME/.cargo}/xwin"
     export XWIN_ARCH="${TARGET_ARCH%%-*}"
     local xwin_env target="${TARGET_ARCH//-/_}"

@@ -39,7 +39,9 @@ ARG RUST_TOOLCHAIN=stable
 #
 # For Windows, cc before 1.7.0 only looks for ml64.exe to assemble x86_64 code,
 # such as blake3's, and some build scripts, such as turso_sdk_kit's, for rc.exe
-# to compile resources. LLVM's own take the same arguments.
+# to compile resources. LLVM's own take the same arguments. cargo-xwin is not
+# installed from PyPI, as the musl build there takes minutes, not one, to unpack
+# the Windows SDK.
 #
 # One step, with the inputs bind-mounted rather than copied, so that the
 # image is a single layer on top of the base, and neither the inputs nor
@@ -66,6 +68,7 @@ RUN --mount=type=bind,source=supported-targets,target=/tmp/supported-targets \
     && rustup target add $(tr -s ' ' '\n' < /tmp/supported-targets | grep -v -- '-apple-') \
     && python3 -m venv /opt/zigbuild \
     && /opt/zigbuild/bin/pip install --no-cache-dir -r /tmp/zigbuild-requirements.txt \
+    && cargo install --locked cargo-xwin \
     && TARGETS="$targets" /tmp/syslibs.sh \
     && export CARGO_TARGET_DIR=/tmp/openssl-target \
     && OPENSSL_TARGETS="$targets" OPENSSL_PREFIX=/opt/openssl \
