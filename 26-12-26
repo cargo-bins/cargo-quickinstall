@@ -6,3 +6,4 @@ cradle 0.2.2
 orc-rust 0.9.0
 uniffi 0.33.0
 nitro-tpm-attest 2.0.0
+parquet 60.3.0
