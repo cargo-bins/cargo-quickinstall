@@ -31,3 +31,4 @@ orc-rust 0.9.0
 parquet 60.3.0
 aluvm 0.12.0
 nkeys 0.6.0
+ferrous-opencc 0.4.0
