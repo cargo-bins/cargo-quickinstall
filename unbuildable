@@ -21,3 +21,4 @@ remove_dir_all 1.0.0
 tree_magic 0.2.3
 unleash-api-client 0.18.0
 raw-cpuid 11.6.0
+hf-xet 1.8.2
