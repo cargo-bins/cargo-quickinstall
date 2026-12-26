@@ -3,3 +3,4 @@ rustrict 0.7.40
 agave-xdp-ebpf 4.5.2
 burn-tch 0.22.1
 tor-geoip 0.49.0
+fuel-gql-client 0.15.3
