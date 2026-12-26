@@ -11,3 +11,4 @@ solana-cli 4.5.2
 mise 2026.12.19
 cargo 0.102.0
 sea-streamer-redis 0.5.2
+blondie 0.7.0
