@@ -39,3 +39,4 @@ raw-cpuid 11.6.0
 z-base-32 0.1.5
 zip-extensions 0.14.1
 minicbor 2.3.1
+agave-xdp-ebpf 4.5.2
