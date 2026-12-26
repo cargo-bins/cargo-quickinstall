@@ -12,3 +12,4 @@ librespot 0.8.0
 cargo 0.102.0
 clippy 0.0.302
 z-base-32 0.1.5
+crc-fast 1.10.0
