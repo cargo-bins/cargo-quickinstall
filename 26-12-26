@@ -12,3 +12,4 @@ io-pim-discovery 0.15.0
 clippy 0.0.302
 lemmy_utils 0.19.22
 crc-fast 1.10.0
+bpf-linker 0.13.0
