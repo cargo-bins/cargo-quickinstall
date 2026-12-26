@@ -26,3 +26,4 @@ agave-xdp-ebpf 4.5.2
 fuel-gql-client 0.15.3
 pwasm-utils 0.19.0
 dicom-pixeldata 0.10.1
+defguard_boringtun 0.7.3
