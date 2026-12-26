@@ -28,3 +28,4 @@ borsh 1.9.0
 raw-cpuid 11.6.0
 rdst 0.20.14
 micromegas-perfetto 0.34.0
+hf-xet 1.8.2
