@@ -9,3 +9,4 @@ nitro-tpm-attest 2.0.0
 parquet 60.3.0
 commonware-conformance-macros 2026.12.0
 io-pim-discovery 0.15.0
+clippy 0.0.302
