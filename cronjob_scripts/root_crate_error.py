@@ -30,10 +30,9 @@ from collections.abc import Iterable
 TIMESTAMP_RE = re.compile(r"^﻿?\d{4}-\d\d-\d\dT[\d:.]+Z ")
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
 HEADER_RE = re.compile(r"^(error|warning|note|help)(\[\w+\])?: ")
-# From build-crate.sh, or build-crate.ps1, where PowerShell puts a `|` before
-# the message of an exception, and from `cargo install`.
+# From build-crate.sh, and from `cargo install`.
 NO_BINARIES_RE = re.compile(
-    r"^(\s*\| )?`cargo-install` does not install any binaries!$"
+    r"^`cargo-install` does not install any binaries!$"
     r"|^error: there is nothing to install in "
 )
 
@@ -54,10 +53,9 @@ def root_crate_error(crate: str, version: str, log: Iterable[str]) -> str | None
         if installing.match(line):
             start = index
 
-    # The unpacked source of the crate, in the registry cache of any CARGO_HOME,
-    # with / or \ as the separator.
+    # The unpacked source of the crate, in the registry cache of any CARGO_HOME.
     root_source = re.compile(
-        rf"[/\\]registry[/\\]src[/\\][^/\\]+[/\\]{re.escape(crate)}-{re.escape(version)}[/\\]"
+        rf"/registry/src/[^/]+/{re.escape(crate)}-{re.escape(version)}/"
     )
     error: str | None = None
     for line in lines[start:]:

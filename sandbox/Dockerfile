@@ -5,8 +5,8 @@
 # GHCR, tagged by sandbox/image-tag.sh. build-version.sh pulls that image, or
 # builds this file itself, before any crate code runs, when it is not
 # published yet. Never build it in a job that has run crate code, and never
-# keep it in the Actions cache: crate code running on the macOS and Windows
-# runners can write to that cache, so it could poison the image there.
+# keep it in the Actions cache: crate code running on the macOS runners can
+# write to that cache, so it could poison the image there.
 #
 # The base is an Ubuntu LTS. .github/dependabot.yml ignores the interim
 # releases, so Dependabot moves it from one LTS to the next. Without that it
@@ -37,6 +37,10 @@ ARG RUST_TOOLCHAIN=stable
 # /opt/libseccomp/<target> and /opt/libcap-ng/<target>, which
 # sandbox/syslibs.sh builds and virtiofsd links.
 #
+# For Windows, cc before 1.7.0 only looks for ml64.exe to assemble x86_64 code,
+# such as blake3's, and some build scripts, such as turso_sdk_kit's, for rc.exe
+# to compile resources. LLVM's own take the same arguments.
+#
 # One step, with the inputs bind-mounted rather than copied, so that the
 # image is a single layer on top of the base, and neither the inputs nor
 # anything the step deletes again end up in it.
@@ -50,6 +54,8 @@ RUN --mount=type=bind,source=supported-targets,target=/tmp/supported-targets \
         git gperf jq libdeflate-tools libtool lld llvm nasm ninja-build perl \
         pkg-config protobuf-compiler python3 python3-venv unzip xz-utils \
     && rm -rf /var/lib/apt/lists/* \
+    && ln -s llvm-ml64 /usr/bin/ml64.exe \
+    && ln -s llvm-rc /usr/bin/rc.exe \
     && targets="$(tr -s ' ' '\n' < /tmp/supported-targets | grep -- '-linux-')" \
     && url="https://static.rust-lang.org/rustup/dist/$(uname -m)-unknown-linux-gnu/rustup-init" \
     && curl --proto '=https' --tlsv1.2 -sSf -o /tmp/rustup-init "$url" \
@@ -57,7 +63,7 @@ RUN --mount=type=bind,source=supported-targets,target=/tmp/supported-targets \
     && chmod +x /tmp/rustup-init \
     && /tmp/rustup-init -y --profile minimal --default-toolchain "$RUST_TOOLCHAIN" --no-modify-path \
     && rm /tmp/rustup-init \
-    && rustup target add $targets aarch64-pc-windows-msvc \
+    && rustup target add $(tr -s ' ' '\n' < /tmp/supported-targets | grep -v -- '-apple-') \
     && python3 -m venv /opt/zigbuild \
     && /opt/zigbuild/bin/pip install --no-cache-dir -r /tmp/zigbuild-requirements.txt \
     && TARGETS="$targets" /tmp/syslibs.sh \

@@ -53,8 +53,8 @@ jobs:
           fi
 
       # A pinned release checked against its checksum, not a cached binary:
-      # macOS and Windows build jobs run crate code with a token that can
-      # write caches this job would restore, and shfmt is executed here.
+      # macOS build jobs run crate code with a token that can write caches
+      # this job would restore, and shfmt is executed here.
       - name: Install shfmt
         env:
           SHFMT_VERSION: v3.14.1
