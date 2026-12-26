@@ -4,3 +4,4 @@ agave-xdp-ebpf 4.5.2
 dbus-codegen 0.12.0
 r3bl_tuify 0.3.0
 cpp_demangle 0.6.0
+rustrict 0.7.40
