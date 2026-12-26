@@ -13,3 +13,4 @@ rustfmt-nightly 1.4.21
 nkeys 0.6.0
 grepq 1.7.1
 m-parser-gui 0.1.4
+xa11y 0.17.1
