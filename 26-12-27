@@ -13,3 +13,4 @@ orp 1.0.0
 temporalio-sdk-core 0.13.0
 east-asian-width 0.1.0
 az-snp-vtpm 0.8.2
+nextest-filtering 0.23.0
