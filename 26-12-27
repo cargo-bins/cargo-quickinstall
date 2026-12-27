@@ -9,3 +9,4 @@ libublk 0.5.1
 holochain_cli 0.7.3
 libbpf-cargo 0.28.0
 httpbis 0.9.1
+liteparse 2.26.0
