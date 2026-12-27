@@ -22,3 +22,4 @@ tendermint-abci 0.41.0
 sequoia-sq 1.5.1
 running-process 4.10.22
 sea-streamer-redis 0.5.2
+pdf_oxide 0.3.82
