@@ -36,3 +36,4 @@ alloc-no-stdlib 3.0.0
 commit_verify 0.12.1
 otel-bootstrap 2.21.2
 xet-client 1.8.2
+tor-geoip 0.49.0
