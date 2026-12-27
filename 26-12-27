@@ -20,3 +20,4 @@ burn-tch 0.22.1
 datafusion-cli 56.0.0
 tendermint-abci 0.41.0
 sequoia-sq 1.5.1
+running-process 4.10.22
