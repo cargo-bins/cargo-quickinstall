@@ -20,3 +20,4 @@ az-snp-vtpm 0.8.2
 sea-streamer-file 0.5.2
 sea-streamer-redis 0.5.2
 clap-stdin 1.0.0
+nextest-filtering 0.23.0
