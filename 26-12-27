@@ -16,3 +16,4 @@ laminar 0.5.0
 cef 158.1.1+158.0.7
 tendermint-abci 0.41.0
 az-snp-vtpm 0.8.2
+clap-stdin 1.0.0
