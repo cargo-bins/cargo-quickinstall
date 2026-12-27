@@ -53,3 +53,4 @@ temporalio-sdk-core 0.13.0
 otel-bootstrap 2.21.2
 hannoy 0.3.0
 east-asian-width 0.1.0
+sea-streamer-redis 0.5.2
