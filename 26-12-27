@@ -4,3 +4,4 @@ defguard_boringtun 0.7.3
 rust-bert 0.23.0
 bp-core 0.12.0
 shunkakinoki 4.30.3
+sea-streamer-kafka 0.5.0
