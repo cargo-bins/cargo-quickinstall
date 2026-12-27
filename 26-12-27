@@ -4,3 +4,4 @@ commonware-conformance-macros 2026.12.0
 alloc-no-stdlib 3.0.0
 commit_verify 0.12.1
 libublk 0.5.1
+liteparse 2.26.0
