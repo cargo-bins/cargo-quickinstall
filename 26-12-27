@@ -9,3 +9,4 @@ temporalio-sdk-core 0.13.0
 schemafy 0.6.0
 maliput 0.37.0
 cargo-binstall 0.12.0
+xet-client 1.8.2
