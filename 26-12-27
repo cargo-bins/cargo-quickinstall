@@ -10,3 +10,4 @@ libublk 0.5.1
 h3o 0.12.0
 temporalio-sdk-core 0.13.0
 otel-bootstrap 2.21.2
+deploy 0.1.3
