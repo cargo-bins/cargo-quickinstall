@@ -60,3 +60,4 @@ tor-geoip 0.49.0
 xet-client 1.8.2
 temporalio-sdk-core 0.13.0
 sea-streamer-socket 0.5.2
+unleash-api-client 0.18.0
