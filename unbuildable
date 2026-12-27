@@ -53,3 +53,4 @@ alloc-no-stdlib 3.0.0
 triple 0.0.2
 defguard_boringtun 0.7.3
 hannoy 0.3.0
+xet-client 1.8.2
