@@ -7,3 +7,4 @@ shunkakinoki 4.30.3
 mise 2026.12.19
 libublk 0.5.1
 holochain_cli 0.7.3
+libbpf-cargo 0.28.0
