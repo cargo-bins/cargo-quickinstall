@@ -7,3 +7,4 @@ temporalio-sdk-core 0.13.0
 otel-bootstrap 2.21.2
 ostool 0.33.3
 hannoy 0.3.0
+east-asian-width 0.1.0
