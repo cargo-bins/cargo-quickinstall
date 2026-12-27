@@ -13,3 +13,4 @@ cargo-binstall 0.12.0
 defguard_boringtun 0.7.3
 image_hasher 4.0.2
 maliput 0.37.0
+az-snp-vtpm 0.8.2
