@@ -19,3 +19,4 @@ solana-ledger-tool 1.18.26
 az-snp-vtpm 0.8.2
 sea-streamer-file 0.5.2
 sea-streamer-redis 0.5.2
+clap-stdin 1.0.0
