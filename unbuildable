@@ -43,3 +43,4 @@ sea-streamer-socket 0.5.2
 laminar 0.5.0
 temporalio-sdk-core 0.13.0
 east-asian-width 0.1.0
+human_bytes 0.4.3
