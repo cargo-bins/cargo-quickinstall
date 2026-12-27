@@ -23,3 +23,4 @@ laminar 0.5.0
 temporalio-sdk-core 0.13.0
 east-asian-width 0.1.0
 sequoia-sq 1.5.1
+pdf_oxide 0.3.82
