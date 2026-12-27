@@ -18,3 +18,4 @@ ostool 0.33.3
 burn-tch 0.22.1
 solana-ledger-tool 1.18.26
 sea-streamer-socket 0.5.2
+cosmwasm-check 3.0.12
