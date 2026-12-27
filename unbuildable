@@ -71,3 +71,4 @@ xet-client 1.8.2
 defguard_boringtun 0.7.3
 image_hasher 4.0.2
 temporalio-sdk-core 0.13.0
+io-pim-discovery 0.15.0
