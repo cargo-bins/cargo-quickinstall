@@ -14,7 +14,6 @@ exa 0.10.1
 superposition_core 0.122.1
 kani-verifier 0.69.0
 solana-validator 1.18.26
-spider_cli 2.54.12
 deploy 0.1.3
 cargo 0.102.0
 httm 0.51.1
