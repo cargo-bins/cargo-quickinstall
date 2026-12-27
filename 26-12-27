@@ -11,3 +11,4 @@ xet-client 1.8.2
 solana-ledger-tool 1.18.26
 temporalio-sdk-core 0.13.0
 ostool 0.33.3
+deploy 0.1.3
