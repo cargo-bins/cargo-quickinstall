@@ -37,3 +37,4 @@ sea-streamer-socket 0.5.2
 cargo 0.102.0
 z-base-32 0.1.5
 crc-fast 1.10.0
+monty-proto 1.7.0
