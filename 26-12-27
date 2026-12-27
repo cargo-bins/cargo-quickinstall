@@ -15,3 +15,4 @@ sea-streamer-stdio 0.5.0
 solana-ledger-tool 1.18.26
 forc 0.73.1
 xet-client 1.8.2
+solana-validator 1.18.26
