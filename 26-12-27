@@ -6,3 +6,4 @@ alloc-no-stdlib 3.0.0
 commit_verify 0.12.1
 libbpf-cargo 0.28.0
 east-asian-width 0.1.0
+mxc-sdk 1.3.0
