@@ -6,3 +6,4 @@ commit_verify 0.12.1
 libublk 0.5.1
 liteparse 2.26.0
 alacritty 0.17.0
+otel-bootstrap 2.21.2
