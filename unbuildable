@@ -38,3 +38,4 @@ sea-streamer-socket 0.5.2
 defguard_boringtun 0.7.3
 bp-core 0.12.0
 h3o 0.12.0
+temporalio-sdk-core 0.13.0
