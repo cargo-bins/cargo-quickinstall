@@ -13,3 +13,4 @@ xet-client 1.8.2
 az-snp-vtpm 0.8.2
 solana-validator 1.18.26
 az-tdx-vtpm 0.8.2
+orp 1.0.0
