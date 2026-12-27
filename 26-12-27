@@ -5,3 +5,4 @@ commit_verify 0.12.1
 libbpf-cargo 0.28.0
 temporalio-sdk-core 0.13.0
 otel-bootstrap 2.21.2
+ostool 0.33.3
