@@ -18,3 +18,4 @@ tendermint-abci 0.41.0
 az-snp-vtpm 0.8.2
 clap-stdin 1.0.0
 rtx-cli 2024.0.0
+xet-client 1.8.2
