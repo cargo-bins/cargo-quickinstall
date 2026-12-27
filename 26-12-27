@@ -3,3 +3,4 @@ holochain_keystore 0.7.3
 virtiofsd 1.15.0
 cargo-wasi-src 0.1.28
 maliput-sdk 0.34.0
+shunkakinoki 4.30.3
