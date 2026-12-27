@@ -41,3 +41,4 @@ tor-geoip 0.49.0
 tree-sitter-md 0.5.4
 z-base-32 0.1.5
 near-vm-runner 0.39.3
+sea-streamer-socket 0.5.2
