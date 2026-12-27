@@ -55,3 +55,4 @@ defguard_boringtun 0.7.3
 hannoy 0.3.0
 xet-client 1.8.2
 temporalio-sdk-core 0.13.0
+east-asian-width 0.1.0
