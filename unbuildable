@@ -66,3 +66,4 @@ raw-cpuid 11.6.0
 alloc-no-stdlib 3.0.0
 commit_verify 0.12.1
 east-asian-width 0.1.0
+otel-bootstrap 2.21.2
