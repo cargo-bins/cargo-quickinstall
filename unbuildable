@@ -68,3 +68,4 @@ commit_verify 0.12.1
 east-asian-width 0.1.0
 otel-bootstrap 2.21.2
 xet-client 1.8.2
+defguard_boringtun 0.7.3
