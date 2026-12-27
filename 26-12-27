@@ -21,3 +21,4 @@ sea-streamer-socket 0.5.2
 cosmwasm-check 3.0.12
 laminar 0.5.0
 temporalio-sdk-core 0.13.0
+east-asian-width 0.1.0
