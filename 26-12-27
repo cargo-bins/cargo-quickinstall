@@ -13,3 +13,4 @@ temporalio-sdk-core 0.13.0
 ostool 0.33.3
 deploy 0.1.3
 nextest-filtering 0.23.0
+h3o 0.12.0
