@@ -17,3 +17,4 @@ forc 0.73.1
 xet-client 1.8.2
 solana-validator 1.18.26
 burn-tch 0.22.1
+datafusion-cli 56.0.0
