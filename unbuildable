@@ -50,3 +50,4 @@ tree-sitter-md 0.5.4
 sea-streamer-socket 0.5.2
 crc-fast 1.10.0
 alloc-no-stdlib 3.0.0
+triple 0.0.2
