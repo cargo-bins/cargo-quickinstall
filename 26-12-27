@@ -20,3 +20,4 @@ temporalio-sdk-core 0.13.0
 burn-tch 0.22.1
 diesel_cli 2.4.1
 orp 1.0.0
+sea-streamer-socket 0.5.2
