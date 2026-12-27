@@ -1,3 +1,4 @@
 pdf_oxide 0.3.82
 holochain_keystore 0.7.3
 virtiofsd 1.15.0
+cargo-wasi-src 0.1.28
