@@ -25,3 +25,4 @@ sea-streamer-redis 0.5.2
 pdf_oxide 0.3.82
 deno 2.9.10
 gluesql 0.21.0
+unleash-api-client 0.18.0
