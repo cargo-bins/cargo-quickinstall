@@ -14,3 +14,4 @@ xet-client 1.8.2
 process_viewer 0.5.11
 image_hasher 4.0.2
 az-tdx-vtpm 0.8.2
+solana-stake-accounts 4.5.2
