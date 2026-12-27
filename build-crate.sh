@@ -79,9 +79,10 @@ use_cargo_xwin() {
     # cc before 1.1.0 runs the archiver with lib.exe's flags, which llvm-ar,
     # cargo-xwin's choice, does not know.
     export "AR_$target=llvm-lib"
-    # cargo-xwin's CMake toolchain file sets this for the target. As a variable
-    # it also makes CMake cross-compile what build scripts build for the host.
-    unset CMAKE_SYSTEM_NAME
+    # These are for the target, and cargo-xwin also sets them in its CMake
+    # toolchain file, or as CC_$target and so on. As plain variables they break
+    # what some build scripts, such as aws-lc-sys's, build for the host.
+    unset CMAKE_SYSTEM_NAME TARGET_CC TARGET_CXX TARGET_AR TARGET_RANLIB
     export PKG_CONFIG="$PWD/pkg-config-cross.sh"
 }
 
