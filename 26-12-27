@@ -10,3 +10,4 @@ ostool 0.33.3
 hannoy 0.3.0
 xet-client 1.8.2
 orp 1.0.0
+temporalio-sdk-core 0.13.0
