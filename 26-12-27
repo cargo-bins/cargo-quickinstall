@@ -3,3 +3,4 @@ near-vm-runner 0.39.3
 sea-streamer-socket 0.5.2
 spl-token-cli 6.0.0
 gix-filter 0.37.0
+bp-core 0.12.0
