@@ -5,3 +5,4 @@ cargo-wasi-src 0.1.28
 maliput-sdk 0.34.0
 shunkakinoki 4.30.3
 mise 2026.12.19
+libublk 0.5.1
