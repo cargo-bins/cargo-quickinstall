@@ -1,3 +1,4 @@
 monty-proto 1.7.0
 sea-streamer-socket 0.5.2
 defguard_boringtun 0.7.3
+rust-bert 0.23.0
