@@ -11,3 +11,4 @@ libbpf-cargo 0.28.0
 httpbis 0.9.1
 liteparse 2.26.0
 tor-geoip 0.49.0
+proof-of-sql 0.131.2
