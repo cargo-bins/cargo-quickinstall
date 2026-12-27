@@ -14,3 +14,4 @@ az-snp-vtpm 0.8.2
 solana-validator 1.18.26
 az-tdx-vtpm 0.8.2
 orp 1.0.0
+deploy 0.1.3
