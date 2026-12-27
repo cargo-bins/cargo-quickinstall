@@ -19,3 +19,4 @@ temporalio-sdk-core 0.13.0
 io-pim-discovery 0.15.0
 holochain_cli_sandbox 0.7.3
 deploy 0.1.3
+unleash-api-client 0.18.0
