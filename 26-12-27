@@ -22,3 +22,4 @@ diesel_cli 2.4.1
 orp 1.0.0
 sea-streamer-socket 0.5.2
 cef 158.1.1+158.0.7
+sea-streamer-file 0.5.2
