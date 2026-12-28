@@ -9,3 +9,4 @@ raw-cpuid 11.6.0
 cargo-spellcheck 0.15.7
 z3tracer 0.11.2
 mise 2026.12.21
+borsh 1.9.0
