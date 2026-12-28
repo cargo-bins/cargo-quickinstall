@@ -9,3 +9,4 @@ rust-bert 0.23.0
 image_hasher 4.0.2
 tectonic 0.17.0
 sea-streamer-file 0.5.2
+ra_ap_rust-analyzer 0.0.373
