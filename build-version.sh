@@ -44,15 +44,22 @@ export CRATE VERSION TARGET_ARCH CARGO_TARGET_ARCH
 # dependencies, and runs no crate code, and then its build phase, which does,
 # runs without network, from what the first left in the shared CARGO_HOME.
 #
+# In the build phase, every rustc and build script gets a sandbox of its own,
+# in which it can only write its own output, see sandbox/unitd/main.rs. A
+# daemon in a second container creates those, so that cargo's container needs
+# no more permissions for it. The daemon's has no capabilities either, but may
+# create user namespaces.
+#
 # Do not use a job-level `container:` instead: the runner mounts the docker
 # socket and its working directories into it, and runs actions with the
 # runtime token inside it.
 build_in_container() {
-    local ids image toolchain tag out work tarball
+    local ids image toolchain tag out work run tarball
     tarball="${CRATE}-${VERSION}-${TARGET_ARCH}.tar.gz"
     out="$(mktemp -d)"
     work="$(mktemp -d)"
-    mkdir "$work/home"
+    run="$(mktemp -d)"
+    mkdir "$work/home" "$work/tmp"
 
     # Use the image that .github/workflows/sandbox-image.yml published for
     # these inputs and the current stable Rust. Only that workflow can push
@@ -70,16 +77,20 @@ build_in_container() {
             --tag "$image" --file sandbox/Dockerfile .
     fi
 
+    local flags=(
+        --rm --init
+        --user "$(id -u):$(id -g)"
+        --cap-drop=ALL
+        --security-opt=no-new-privileges
+        --volume "$PWD:/quickinstall:ro"
+    )
     run_in_container() {
-        docker run --rm --init \
-            --user "$(id -u):$(id -g)" \
-            --cap-drop=ALL \
-            --security-opt=no-new-privileges \
-            --volume "$PWD:/quickinstall:ro" \
+        docker run "${flags[@]}" \
             --volume "$work:/work" \
             --volume "$out:/out" \
             --env HOME=/work/home \
             --env CARGO_HOME=/work/cargo-home \
+            --env TMPDIR=/work/tmp \
             --env CRATE \
             --env VERSION \
             --env TARGET_ARCH \
@@ -91,7 +102,38 @@ build_in_container() {
             "$image" /quickinstall/build-crate.sh
     }
     run_in_container --env PHASE=fetch
-    run_in_container --env PHASE=build --network=none
+
+    # On GitHub's runners, AppArmor blocks what the daemon needs in two ways: the
+    # first setting takes all permissions away in a new user namespace, and the
+    # second, a profile for bubblewrap, does so for the programs it runs.
+    if [ -e /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+        sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
+    fi
+    if [ -e /etc/apparmor.d/bwrap-userns-restrict ]; then
+        sudo apparmor_parser --remove /etc/apparmor.d/bwrap-userns-restrict
+    fi
+    # Docker's defaults block it too. Its AppArmor profile forbids mounts, its
+    # seccomp profile forbids those and new namespaces, and it hides parts of
+    # /proc, which the kernel then does not let anyone mount again. Our seccomp
+    # profile allows all but some risky calls that neither bubblewrap nor gVisor
+    # makes. Crate code does not reach the kernel, only gVisor does.
+    docker run "${flags[@]}" --network=none \
+        --security-opt=apparmor=unconfined \
+        --security-opt=seccomp=sandbox/unitd/seccomp.json \
+        --security-opt=systempaths=unconfined \
+        --volume "$work:/work:ro" \
+        --volume "$work/tmp:/work/tmp" \
+        --volume "$run:/run/unitd" \
+        "$image" unitd --serve &
+    # Not local, as the trap runs after this function.
+    daemon=$!
+    trap 'kill "$daemon"' EXIT
+    until [ -S "$run/socket" ]; do
+        sleep 0.5
+        kill -0 "$daemon"
+    done
+    run_in_container --env PHASE=build --network=none \
+        --volume "$run:/run/unitd" --env RUSTC_WRAPPER=/usr/local/bin/unitd
 
     # Copy out only the tarball, and only if it is a regular file, so that a
     # symlink cannot make the upload pick up the runner's files.
@@ -100,7 +142,7 @@ build_in_container() {
         exit 1
     fi
     cp "$out/$tarball" "${TEMPDIR}/$tarball"
-    rm -rf "$out" "$work"
+    rm -rf "$out" "$work" "$run"
     echo "${TEMPDIR}/$tarball"
 }
 

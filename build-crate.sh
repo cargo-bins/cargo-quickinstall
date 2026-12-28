@@ -20,13 +20,11 @@ set -euxo pipefail
 cd "$(dirname "$0")"
 
 : "${CRATE?}" "${VERSION?}" "${TARGET_ARCH?}" "${OUT_DIR?}"
+# cargo sets OUT_DIR for crates that have a build script, and only those should
+# see one, so keep ours from it.
+export -n OUT_DIR
 
 features="${FEATURES:-}"
-if [ -z "$features" ]; then
-    feature_flag=""
-else
-    feature_flag="--features"
-fi
 
 no_default_features=""
 if [ "${NO_DEFAULT_FEATURES:-}" = "true" ]; then
@@ -190,6 +188,19 @@ EOF
     rm -rf "$work"
 }
 
+# Has zig build its C library and the like for the target, by building a program
+# that does nothing. In the build phase every unit has a sandbox of its own,
+# which starts with the cache that this leaves in HOME. Without it, each of them
+# that links would build those again.
+fill_zig_cache() {
+    local work
+    work="$(mktemp -d)"
+    cargo new --quiet --vcs none "$work/empty"
+    (cd / && $CARGO zigbuild --quiet --release --target "${CARGO_TARGET_ARCH:-$TARGET_ARCH}" \
+        --manifest-path "$work/empty/Cargo.toml")
+    rm -rf "$work"
+}
+
 if [ "$phase" != build ]; then
     # The container image already has the target.
     if ! rustup target list --installed | grep -qx "$TARGET_ARCH"; then
@@ -199,6 +210,9 @@ if [ "$phase" != build ]; then
 fi
 
 if [ "$phase" = fetch ]; then
+    if [ "$CARGO" = cargo-zigbuild ]; then
+        fill_zig_cache
+    fi
     exit
 fi
 
@@ -267,6 +281,8 @@ elif [[ "$TARGET_ARCH" = aarch64-unknown-linux-* ]]; then
     export "CMAKE_TOOLCHAIN_FILE_${TARGET_ARCH//-/_}=$PWD/cmake/linux-cross-toolchain.cmake"
 fi
 
+# The features can come from the crate's manifest, see below. Quoted, they can't
+# add other options, with which a crate could run code outside the sandboxes.
 build_and_install() {
     if [ -n "${openssl_dir_var:-}" ]; then
         local major
@@ -287,7 +303,7 @@ build_and_install() {
         --locked \
         "$@" \
         $no_default_features \
-        $feature_flag $features
+        ${features:+--features "$features"}
 }
 
 # If the build fails and fetch_crate prepared it, build again with openssl-sys
@@ -341,7 +357,6 @@ if [ -z "$BINARIES" ]; then
     if [ -n "$required_features" ]; then
         echo "Building again with the features that bin \"$CRATE\" needs: $required_features"
         features="${features:+$features,}$required_features"
-        feature_flag="--features"
         build
         BINARIES=$(collect_binaries)
     fi
@@ -354,7 +369,7 @@ fi
 
 cd "$CARGO_BIN_DIR"
 for file in $BINARIES; do
-    if file "$file" | grep ': data$'; then
+    if file -- "$file" | grep ': data$'; then
         echo "something wrong with $file. Should be recognised as executable."
         exit 1
     fi
@@ -372,8 +387,9 @@ done
 #
 # libdeflate compresses better than gzip and zlib, into the same format.
 #
-# BINARIES is a space-separated list of files, so it can't be quoted
+# BINARIES is a space-separated list of files, so it can't be quoted. The crate
+# chooses the names, and one like `-Ish` would be an option without the `--`.
 # shellcheck disable=SC2086
-tar --format=ustar --numeric-owner -c $BINARIES | libdeflate-gzip -12 -c >"${OUT_DIR}/${CRATE}-${VERSION}-${TARGET_ARCH}.tar.gz"
+tar --format=ustar --numeric-owner -c -- $BINARIES | libdeflate-gzip -12 -c >"${OUT_DIR}/${CRATE}-${VERSION}-${TARGET_ARCH}.tar.gz"
 
 echo "${OUT_DIR}/${CRATE}-${VERSION}-${TARGET_ARCH}.tar.gz"
