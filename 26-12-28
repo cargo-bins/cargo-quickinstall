@@ -5,3 +5,4 @@ wasm-opt 0.133.0
 nextest-runner 0.131.0
 hannoy 0.3.0
 tectonic 0.17.0
+sea-streamer-file 0.5.2
