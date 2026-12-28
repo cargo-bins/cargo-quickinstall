@@ -19,3 +19,4 @@ pgmq 0.33.7
 image_hasher 4.0.2
 rustfmt-nightly 1.4.21
 topcoat-font 0.12.1
+nv 0.4.0
