@@ -15,3 +15,4 @@ qbsdiff 1.4.4
 crc-fast 1.10.0
 human_bytes 0.4.3
 topcoat-font 0.12.1
+datafusion-cli 56.1.0
