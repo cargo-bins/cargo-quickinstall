@@ -1,10 +1,13 @@
 # Runs every rustc and build script of a crate's build in a sandbox of its own,
-# see main.rs. sandbox/Dockerfile installs it.
+# see lib.rs. sandbox/Dockerfile installs it.
 [package]
 name = "unitd"
 version = "0.0.0"
 edition = "2024"
 publish = false
+
+[lib]
+path = "lib.rs"
 
 [[bin]]
 name = "unitd"

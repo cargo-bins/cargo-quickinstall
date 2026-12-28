@@ -45,7 +45,7 @@ export CRATE VERSION TARGET_ARCH CARGO_TARGET_ARCH
 # runs without network, from what the first left in the shared CARGO_HOME.
 #
 # In the build phase, every rustc and build script gets a sandbox of its own,
-# in which it can only write its own output, see sandbox/unitd/main.rs. A
+# in which it can only write its own output, see sandbox/unitd/lib.rs. A
 # daemon in a second container creates those, so that cargo's container needs
 # no more permissions for it. The daemon's has no capabilities either, but may
 # create user namespaces.
@@ -78,14 +78,14 @@ build_in_container() {
     fi
 
     local flags=(
-        --rm --init
+        --init
         --user "$(id -u):$(id -g)"
         --cap-drop=ALL
         --security-opt=no-new-privileges
         --volume "$PWD:/quickinstall:ro"
     )
     run_in_container() {
-        docker run "${flags[@]}" \
+        docker run --rm "${flags[@]}" \
             --volume "$work:/work" \
             --volume "$out:/out" \
             --env HOME=/work/home \
@@ -117,20 +117,19 @@ build_in_container() {
     # /proc, which the kernel then does not let anyone mount again. Our seccomp
     # profile allows all but some risky calls that neither bubblewrap nor gVisor
     # makes. Crate code does not reach the kernel, only gVisor does.
-    docker run "${flags[@]}" --network=none \
+    daemon="$(docker run "${flags[@]}" --detach --network=none \
         --security-opt=apparmor=unconfined \
         --security-opt=seccomp=sandbox/unitd/seccomp.json \
         --security-opt=systempaths=unconfined \
         --volume "$work:/work:ro" \
         --volume "$work/tmp:/work/tmp" \
         --volume "$run:/run/unitd" \
-        "$image" unitd --serve &
+        "$image" unitd --serve)"
     # Not local, as the trap runs after this function.
-    daemon=$!
-    trap 'kill "$daemon"' EXIT
+    trap 'docker logs "$daemon"; docker rm --force "$daemon"' EXIT
     until [ -S "$run/socket" ]; do
         sleep 0.5
-        kill -0 "$daemon"
+        [ "$(docker inspect --format '{{.State.Running}}' "$daemon")" = true ]
     done
     run_in_container --env PHASE=build --network=none \
         --volume "$run:/run/unitd" --env RUSTC_WRAPPER=/usr/local/bin/unitd

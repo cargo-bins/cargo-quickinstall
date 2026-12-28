@@ -48,7 +48,7 @@ ARG GVISOR_SHA512_aarch64=f8c2cb8dfd305162577ea301d88d0b3d8f393eb19ea9e6f849b4bf
 # the Windows SDK.
 #
 # sandbox/unitd runs every rustc and build script in a sandbox of its own, with
-# bubblewrap and gVisor. It has to be linked statically, see its main.rs, so it
+# bubblewrap and gVisor. It has to be linked statically, see its lib.rs, so it
 # is built for musl.
 #
 # libprotobuf-dev has the google/protobuf/*.proto files that protoc imports.
