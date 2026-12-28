@@ -13,3 +13,4 @@ east-asian-width 0.1.0
 tor-geoip 0.49.0
 qbsdiff 1.4.4
 crc-fast 1.10.0
+human_bytes 0.4.3
