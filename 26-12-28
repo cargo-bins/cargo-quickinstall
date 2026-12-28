@@ -20,3 +20,4 @@ image_hasher 4.0.2
 rustfmt-nightly 1.4.21
 topcoat-font 0.12.1
 nv 0.4.0
+aluvm 0.12.0
