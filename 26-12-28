@@ -12,3 +12,4 @@ rustrict 0.7.42
 tree-sitter-cli 0.27.3
 cargo-about 0.7.1
 solana-tokens 4.5.2
+target 1.0.0
