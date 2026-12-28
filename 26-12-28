@@ -13,3 +13,4 @@ borsh 1.9.0
 solana-ledger-tool 1.18.26
 datafusion-cli 56.1.0
 tree_magic 0.2.3
+industrial-io 0.6.1
