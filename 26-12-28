@@ -3,3 +3,4 @@ sux 0.15.7
 nitro-tpm-attest 2.0.0
 rustfmt-nightly 1.4.21
 github-copilot-sdk 1.0.35
+rust-bert 0.23.0
