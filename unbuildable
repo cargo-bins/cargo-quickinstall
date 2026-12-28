@@ -73,3 +73,4 @@ image_hasher 4.0.2
 temporalio-sdk-core 0.13.0
 io-pim-discovery 0.15.0
 unleash-api-client 0.18.0
+orc-rust 0.9.0
