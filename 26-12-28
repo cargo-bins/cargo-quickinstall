@@ -12,3 +12,4 @@ mise 2026.12.21
 borsh 1.9.0
 solana-ledger-tool 1.18.26
 datafusion-cli 56.1.0
+tree_magic 0.2.3
