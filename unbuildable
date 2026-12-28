@@ -62,3 +62,4 @@ temporalio-sdk-core 0.13.0
 sea-streamer-socket 0.5.2
 unleash-api-client 0.18.0
 human_bytes 0.4.3
+sux 0.15.7
