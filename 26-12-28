@@ -15,3 +15,4 @@ solana-tokens 4.5.2
 target 1.0.0
 yazi-build 26.9.1
 lingua 1.8.0
+pgmq 0.33.7
