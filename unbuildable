@@ -58,3 +58,4 @@ sea-streamer-redis 0.5.2
 clap-stdin 1.0.0
 nextest-filtering 0.23.0
 sux 0.15.7
+ferrous-opencc 0.4.0
