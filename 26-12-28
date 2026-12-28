@@ -21,3 +21,4 @@ rustfmt-nightly 1.4.21
 topcoat-font 0.12.1
 nv 0.4.0
 aluvm 0.12.0
+rdst 0.20.14
