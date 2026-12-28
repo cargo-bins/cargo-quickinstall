@@ -17,3 +17,4 @@ solana-cli 4.5.2
 human_bytes 0.4.3
 datafusion-cli 56.1.0
 pdf_oxide 0.3.82
+wol-rs 1.1.0
