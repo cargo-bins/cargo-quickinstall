@@ -5,3 +5,4 @@ rustfmt-nightly 1.4.21
 github-copilot-sdk 1.0.35
 sux 0.15.7
 ferrous-opencc 0.4.0
+helius-laserstream 2.1.0
