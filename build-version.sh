@@ -126,7 +126,7 @@ build_in_container() {
         --volume "$run:/run/unitd" \
         "$image" unitd --serve)"
     # Not local, as the trap runs after this function.
-    trap 'docker logs "$daemon"; docker rm --force "$daemon"' EXIT
+    trap 'docker logs "$daemon" || true; docker rm --force "$daemon"' EXIT
     until [ -S "$run/socket" ]; do
         sleep 0.5
         [ "$(docker inspect --format '{{.State.Running}}' "$daemon")" = true ]

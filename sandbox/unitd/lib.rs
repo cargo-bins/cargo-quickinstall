@@ -28,7 +28,7 @@ use std::{
     os::{
         fd::{AsFd, AsRawFd, BorrowedFd, OwnedFd},
         unix::{
-            fs::PermissionsExt,
+            fs::{FileTypeExt, PermissionsExt},
             net::{UnixListener, UnixStream},
             process::ExitStatusExt,
         },
@@ -92,6 +92,9 @@ fn forward(args: Vec<String>) -> Result<i32> {
         .map(|path| File::options().read(true).write(true).open(path))
         .transpose()?;
     if let Some(fifo) = &fifo {
+        if !fifo.metadata()?.file_type().is_fifo() {
+            return Err(format!("{auth} is not a fifo").into());
+        }
         let fd = fifo.as_raw_fd();
         jobserver = vec![fd];
         for (_, value) in &mut env {
