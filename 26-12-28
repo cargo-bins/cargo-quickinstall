@@ -10,3 +10,4 @@ datafusion-cli 56.1.0
 east-asian-width 0.1.0
 qbsdiff 1.4.4
 borsh 1.9.0
+lingua 1.8.0
