@@ -7,3 +7,4 @@ sequoia-sq 1.5.1
 liteparse 2.26.0
 pgmq 0.33.7
 stellar-xdr 30.0.0
+xet-client 1.8.2
