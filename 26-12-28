@@ -6,3 +6,4 @@ ra_ap_rust-analyzer 0.0.373
 sequoia-sq 1.5.1
 faktory 0.13.1
 bp-core 0.12.0
+datafusion-cli 56.1.0
