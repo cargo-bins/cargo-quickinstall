@@ -5,3 +5,4 @@ github-copilot-sdk 1.0.35
 alacritty 0.17.0
 hannoy 0.3.0
 datavzrd 2.80.2
+rust-bert 0.23.0
