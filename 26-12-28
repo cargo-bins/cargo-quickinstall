@@ -12,3 +12,4 @@ helius-laserstream 2.1.0
 east-asian-width 0.1.0
 tor-geoip 0.49.0
 qbsdiff 1.4.4
+crc-fast 1.10.0
