@@ -57,3 +57,4 @@ xet-client 1.8.2
 temporalio-sdk-core 0.13.0
 east-asian-width 0.1.0
 nextest-filtering 0.23.0
+keepass 0.18.11
