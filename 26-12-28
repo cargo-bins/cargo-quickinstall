@@ -5,3 +5,4 @@ rustfmt-nightly 1.4.21
 github-copilot-sdk 1.0.35
 rust-bert 0.23.0
 orc-rust 0.9.0
+raw-cpuid 11.6.0
