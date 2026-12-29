@@ -15,3 +15,4 @@ nu_plugin_audio 0.2.15
 hf-xet 1.8.2
 one 0.1.0
 re_viewer 0.47.0
+cargo-binstall 1.8.0
