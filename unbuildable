@@ -55,3 +55,4 @@ bp-core 0.12.0
 human_bytes 0.4.3
 wol-rs 1.1.0
 orc-rust 0.9.0
+remove_dir_all 1.0.0
