@@ -43,6 +43,8 @@ curl --user-agent "cargo-quickinstall/0.3.13 client (alsuren@gmail.com)" --locat
 
 Edit the command however you need, and paste it into your CI pipeline.
 
+Unlike `cargo-quickinstall` itself, this command does not check the signature of the package. To check it, also download the same URL with `.sig` appended, and run [`minisign -V`](https://jedisct1.github.io/minisign/) with the key in [minisign.pub](/minisign.pub) before you extract the package.
+
 ## Supported targets
 
 Check [supported-targets](/supported-targets) for lists of targets quickinstall

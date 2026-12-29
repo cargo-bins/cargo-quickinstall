@@ -4,8 +4,13 @@
 //! `cargo install` otherwise.
 
 use guess_host_triple::guess_host_triple;
-use std::{fs::File, path::Path, process};
-use tempfile::NamedTempFile;
+use std::{
+    fs::File,
+    io::{Seek, Write},
+    path::Path,
+    process,
+};
+use tempfile::{tempfile, NamedTempFile};
 use tinyjson::JsonValue;
 
 pub mod install_error;
@@ -17,6 +22,9 @@ pub use command_ext::{ChildWithCommand, CommandExt, CommandFormattable};
 
 mod json_value_ext;
 pub use json_value_ext::{JsonExtError, JsonKey, JsonValueExt};
+
+mod signature;
+use signature::{verify_signature, PUBLIC_KEY};
 
 mod utils;
 pub use utils::{get_cargo_bin_dir, utf8_to_string_lossy};
@@ -52,9 +60,14 @@ pub fn download_and_install_binstall_from_upstream(target: &str) -> Result<(), I
     let (archive_format, url) = get_binstall_upstream_url(target);
 
     if archive_format == "tgz" {
-        untar(curl(&url)?)?;
+        let mut curl = curl(&url)?;
+        let res = untar(curl.stdout().take().unwrap());
 
-        Ok(())
+        // Propagate this error before the one of tar, since if tar fails,
+        // it's likely due to curl failed.
+        curl.wait_with_output_checked_status()?;
+
+        res.map(drop)
     } else {
         assert_eq!(archive_format, "zip");
 
@@ -175,7 +188,17 @@ pub fn install_crate_curl(
 }
 
 fn curl_and_untar(url: &str) -> Result<String, InstallError> {
-    untar(curl(url)?)
+    let file_name = url.rsplit('/').next().unwrap();
+
+    // First, so that a package that doesn't exist takes a single request.
+    let signature = curl_string(&format!("{url}.sig"))?;
+    let tarball = curl_bytes(url)?;
+    verify_signature(PUBLIC_KEY, file_name, &tarball, &signature)?;
+
+    let mut file = tempfile()?;
+    file.write_all(&tarball)?;
+    file.rewind()?;
+    untar(file)
 }
 
 pub fn get_latest_version(crate_name: &str) -> Result<String, InstallError> {
@@ -320,21 +343,12 @@ pub fn do_dry_run_curl(
     }
 }
 
-fn untar(mut curl: ChildWithCommand) -> Result<String, InstallError> {
+fn untar(tarball: impl Into<process::Stdio>) -> Result<String, InstallError> {
     let bin_dir = get_cargo_bin_dir()?;
 
-    let res = prepare_untar_cmd(&bin_dir)
-        .stdin(curl.stdout().take().unwrap())
-        .output_checked_status();
-
-    // Propagate this error before Propagating error tar since
-    // if tar fails, it's likely due to curl failed.
-    //
-    // For example, this would enable the 404 error to be propagated
-    // correctly.
-    curl.wait_with_output_checked_status()?;
-
-    let output = res?;
+    let output = prepare_untar_cmd(&bin_dir)
+        .stdin(tarball)
+        .output_checked_status()?;
 
     let stdout = utf8_to_string_lossy(output.stdout);
     let stderr = String::from_utf8_lossy(&output.stderr);
