@@ -5,3 +5,4 @@ sark0y_tam_rst 13.11.740
 rdst 0.20.14
 solana-tokens 4.5.2
 sp1-core-executor-runner-binary 6.10.0
+rust-bert 0.23.0
