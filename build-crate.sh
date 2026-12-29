@@ -224,7 +224,10 @@ CARGO_ROOT=$(mktemp -d 2>/dev/null || mktemp -d -t 'cargo-root')
 # Keep what a build compiled for the next one below. Not CARGO_TARGET_DIR: a
 # cargo that a build script runs would inherit that, and wait for the lock on
 # the directory forever.
-target_dir=$(mktemp -d 2>/dev/null || mktemp -d -t 'cargo-target')
+# On macOS, the sandboxes run as other users, who can't reach the directory that
+# mktemp takes there by default.
+target_dir=$(mktemp -d "${TMPDIR:-/tmp}/tmp.XXXXXXXXXX")
+chmod 755 "$target_dir"
 export CARGO_PROFILE_RELEASE_CODEGEN_UNITS="1"
 export CARGO_PROFILE_RELEASE_LTO="fat"
 # Some crates turn on debug info in their release profile, such as ripgrep's

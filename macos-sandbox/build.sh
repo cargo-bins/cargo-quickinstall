@@ -7,12 +7,14 @@
 # The build user has no sudo, its home is the only place it can write besides
 # the temporary directories, and the runner's home is closed to it twice: by
 # the profile and by its permissions. Every process it started is killed
-# before the tarball is copied out.
+# before the tarball is copied out. One of a unit (see below) that keeps
+# forking can survive, but only in its sandbox.
 #
-# It runs twice: once to install Rust and to run build-crate.sh's fetch phase,
+# It runs twice, after Rust is installed the same way: once for its fetch phase,
 # which downloads the crate and its dependencies and runs no crate code, and
 # then for its build phase, which does, under offline.sb as well, so without
-# network.
+# network. There, every rustc and build script gets a sandbox of its own, in
+# which it can only write its own output, see sandbox/unitd/lib.rs.
 #
 # Needs CRATE, VERSION, TARGET_ARCH and TEMPDIR, and FEATURES and
 # NO_DEFAULT_FEATURES like build-crate.sh.
@@ -35,24 +37,44 @@ if [ -z "$build_home" ] || [ ! -d "$build_home" ]; then
     exit 1
 fi
 
+# The units run as other users, and read the crate and what cargo built.
+sudo chmod 755 "$build_home"
+
 kill_build_user() {
     sudo launchctl bootout "user/$(id -u "$user")" >/dev/null 2>&1 || true
     sudo pkill -KILL -u "$user" || true
 }
-trap kill_build_user EXIT
+cleanup() {
+    kill_build_user
+    if [ -n "${daemon:-}" ]; then
+        sudo kill "$daemon" || true
+    fi
+}
+trap cleanup EXIT
 
 sudo chmod 700 "$runner_home"
 
 # The scripts, owned by root so that the build cannot change them. The
 # workspace is in the runner's home, which the build user cannot read.
 src="$(sudo mktemp -d /private/tmp/quickinstall-src.XXXXXX)"
-sudo install -m 644 "$here/build.sb" "$src/build.sb"
-cat "$here/build.sb" "$here/offline.sb" | sudo tee "$src/build-offline.sb" >/dev/null
-sudo chmod 644 "$src/build-offline.sb"
+sudo install -m 644 "$here/build.sb" "$src/fetch.sb"
+cat "$here"/{build,offline,cargo}.sb | sudo tee "$src/cargo.sb" >/dev/null
+cat "$here"/{build,offline,unit}.sb | sudo tee "$src/unit.sb" >/dev/null
+sudo chmod 644 "$src/cargo.sb" "$src/unit.sb"
+sudo cp -R "$here/../sandbox/unitd" "$src/unitd-src"
 sudo install -m 755 "$here/../build-crate.sh" "$src/build-crate.sh"
 sudo chmod 755 "$src"
 
 out="$build_home/out"
+# Apple's cc, ld, make and so on in /usr/bin look for the real ones with xcrun,
+# which takes seconds in a unit's sandbox, as it can't use its cache there.
+sdk="$(xcrun --show-sdk-path)"
+tools="$(dirname "$(xcrun --find clang)"):$(xcode-select --print-path)/usr/bin"
+sandbox_params=(
+    -D RUNNER_HOME="$runner_home"
+    -D BUILD_HOME="$build_home"
+    -D SOCKET="$src/socket"
+)
 
 # Runs the command after the profile as the build user, under that profile.
 # env -i: nothing from the runner's environment, ACTIONS_* and GITHUB_*
@@ -64,39 +86,57 @@ run_sandboxed() {
         cd /
         sudo -u "$user" -H env -i \
             HOME="$build_home" \
+            CARGO_HOME="$build_home/.cargo" \
+            RUSTUP_HOME="$build_home/.rustup" \
+            TMPDIR="$build_home/tmp" \
+            SDKROOT="$sdk" \
             USER="$user" \
-            PATH="$build_home/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
+            PATH="$build_home/.cargo/bin:/opt/homebrew/bin:/usr/local/bin:$tools:/usr/bin:/bin:/usr/sbin:/sbin" \
             CRATE="$CRATE" \
             VERSION="$VERSION" \
             TARGET_ARCH="$TARGET_ARCH" \
             FEATURES="${FEATURES:-}" \
             NO_DEFAULT_FEATURES="${NO_DEFAULT_FEATURES:-}" \
             OUT_DIR="$out" \
-            /usr/bin/sandbox-exec \
-            -D RUNNER_HOME="$runner_home" \
-            -D BUILD_HOME="$build_home" \
-            -f "$profile" \
+            /usr/bin/sandbox-exec "${sandbox_params[@]}" -f "$profile" \
             "$@"
     )
 }
 
 # shellcheck disable=SC2016 # expanded by the inner bash
-run_sandboxed "$src/build.sb" /bin/bash -euo pipefail -c '
+run_sandboxed "$src/fetch.sb" /bin/bash -euo pipefail -c '
     cd "$HOME"
-    mkdir -p "$OUT_DIR"
+    mkdir -p "$OUT_DIR" "$TMPDIR"
     arch="$(uname -m | sed s/arm64/aarch64/)"
     curl --proto "=https" --tlsv1.2 -sSf -o rustup-init \
         "https://static.rust-lang.org/rustup/dist/$arch-apple-darwin/rustup-init"
     chmod +x rustup-init
     ./rustup-init -y --quiet --profile minimal --no-modify-path --default-toolchain stable
     rm rustup-init
-    PHASE=fetch exec "$0"
-' "$src/build-crate.sh"
+    cargo install --locked --path "$0" --root unitd --target-dir unitd/target
+' "$src/unitd-src"
+# Before anything of the crate is there, as it runs as root.
+sudo install -m 755 "$build_home/unitd/bin/unitd" "$src/unitd"
 
-# Nothing from the first run may still be running: it could reach the network.
+run_sandboxed "$src/fetch.sb" /usr/bin/env PHASE=fetch "$src/build-crate.sh"
+
+# Nothing from the fetch phase may still be running: it could reach the network.
 kill_build_user
 
-run_sandboxed "$src/build-offline.sb" /usr/bin/env PHASE=build "$src/build-crate.sh"
+# See RESTRICT in macos.rs. Apple does not document it, so make sure it works.
+if [[ "$(DYLD_PRINT_LIBRARIES=1 "$src/unitd" 2>&1)" == *dyld* ]]; then
+    echo "a build script could run code in unitd"
+    exit 1
+fi
+sudo "$src/unitd" --serve "${sandbox_params[@]}" -f "$src/unit.sb" &
+daemon=$!
+until [ -S "$src/socket" ]; do
+    sleep 0.5
+    sudo kill -0 "$daemon"
+done
+
+run_sandboxed "$src/cargo.sb" \
+    /usr/bin/env PHASE=build RUSTC_WRAPPER="$src/unitd" "$src/build-crate.sh"
 
 kill_build_user
 

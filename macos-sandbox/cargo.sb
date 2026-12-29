@@ -1,0 +1,4 @@
+
+; Added to build.sb and offline.sb for cargo, which runs no crate code itself.
+;   SOCKET  where it asks sandbox/unitd for sandboxes that do
+(allow network-outbound (literal (param "SOCKET")))
