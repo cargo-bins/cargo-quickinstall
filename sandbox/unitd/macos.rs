@@ -4,7 +4,7 @@
 //! There is no gVisor or overlay here. A unit is a normal process, and fails if
 //! it writes anywhere but to its own directory or its temporary one.
 use std::{
-    env, fs,
+    env, fs, io,
     os::{
         fd::OwnedFd,
         unix::{fs::chown, process::CommandExt},
@@ -117,6 +117,22 @@ impl Sandbox {
     }
 }
 
+/// Makes this process run as the user `id`, in the group `id` only.
+///
+/// `Command::uid` would leave it in the group of root, wheel: it calls
+/// setgroups(0), which on macOS makes that the effective group. perl then takes
+/// itself for a setgid program, and OpenSSL's Configure fails.
+fn become_user(id: u32) -> io::Result<()> {
+    // SAFETY: `id` outlives the call that takes a pointer to it.
+    let is_done =
+        unsafe { libc::setgid(id) == 0 && libc::setgroups(1, &id) == 0 && libc::setuid(id) == 0 };
+    if is_done {
+        Ok(())
+    } else {
+        Err(io::Error::last_os_error())
+    }
+}
+
 /// The arguments of `unitd --serve` are the sandbox-exec command to use.
 fn sandbox_exec(uid: u32, tmp: &str, out: &str) -> Command {
     let mut command = Command::new("/usr/bin/sandbox-exec");
@@ -124,8 +140,8 @@ fn sandbox_exec(uid: u32, tmp: &str, out: &str) -> Command {
         .args(env::args().skip(2))
         .arg(format!("-DTMP={tmp}"))
         .arg(format!("-DOUT={out}"))
-        .env_clear()
-        .uid(uid)
-        .gid(uid);
+        .env_clear();
+    // SAFETY: `become_user` only makes system calls.
+    unsafe { command.pre_exec(move || become_user(uid)) };
     command
 }
