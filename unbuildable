@@ -86,3 +86,4 @@ agave-xdp-ebpf 4.5.2
 pgmq 0.33.7
 tree_magic 0.2.3
 winpty-rs 1.0.8
+decmpfs 0.1.5
