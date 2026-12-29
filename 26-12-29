@@ -2,3 +2,4 @@ pv 0.7.0
 arrow-flight 60.3.0
 solana-genesis 4.5.2
 hex-patch 1.13.2
+eitype 0.3.0
