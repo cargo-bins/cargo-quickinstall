@@ -119,6 +119,9 @@ run_sandboxed "$src/fetch.sb" /bin/bash -euo pipefail -c '
 sudo install -m 755 "$build_home/unitd/bin/unitd" "$src/unitd"
 
 run_sandboxed "$src/fetch.sb" /usr/bin/env PHASE=fetch "$src/build-crate.sh"
+# Some crates, such as fnv, have sources that only their owner may read, and
+# the units run as other users.
+run_sandboxed "$src/fetch.sb" chmod -R go+rX "$build_home/.cargo"
 
 # Nothing from the fetch phase may still be running: it could reach the network.
 kill_build_user
