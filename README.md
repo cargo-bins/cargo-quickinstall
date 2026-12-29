@@ -38,7 +38,7 @@ cargo-quickinstall --dry-run --no-binstall ripgrep
 will print:
 
 ```bash
-curl --user-agent "cargo-quickinstall/0.3.13 client (alsuren@gmail.com)" --location --silent --show-error --fail "https://github.com/cargo-bins/cargo-quickinstall/releases/download/ripgrep-14.1.1/ripgrep-14.1.1-aarch64-apple-darwin.tar.gz" | tar -xzvvf - -C /Users/alsuren/.cargo/bin
+curl --user-agent "cargo-quickinstall/0.3.13 client (alsuren@gmail.com)" --location --silent --show-error --fail "https://github.com/cargo-bins/cargo-quickinstall/releases/download/ripgrep-16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz" | tar -xzvvf - -C /Users/alsuren/.cargo/bin
 ```
 
 Edit the command however you need, and paste it into your CI pipeline.
@@ -46,12 +46,12 @@ Edit the command however you need, and paste it into your CI pipeline.
 Unlike `cargo-quickinstall` itself, this command does not check the signature of the package. To check it, download the package and the same URL with `.sig` appended, and before you extract it, run [minisign](https://jedisct1.github.io/minisign/) with the key in [minisign.pub](/minisign.pub):
 
 ```bash
-minisign -V -p minisign.pub -m ripgrep-14.1.1-aarch64-apple-darwin.tar.gz -x ripgrep-14.1.1-aarch64-apple-darwin.tar.gz.sig
+minisign -V -p minisign.pub -m ripgrep-16.0.0-aarch64-apple-darwin.tar.gz -x ripgrep-16.0.0-aarch64-apple-darwin.tar.gz.sig
 ```
 
 The `file:` it prints must be the name of the package you asked for.
 
-`cargo-quickinstall` can't check `cargo-binstall` itself if there is no quickinstall package of it for your target: it then downloads the official one.
+`cargo-quickinstall` can't check `cargo-binstall` itself if quickinstall has no package of its newest version for your target (yet): it then downloads the official one.
 
 ## Supported targets
 
