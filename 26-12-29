@@ -4,3 +4,4 @@ micromegas-perfetto 0.34.0
 cargo-risczero 3.2.0
 iroh-gossip 0.103.0
 rustrict 0.7.42
+diesel_cli 2.4.1
