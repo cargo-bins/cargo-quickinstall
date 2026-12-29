@@ -4,3 +4,4 @@ solana-genesis 4.5.2
 hex-patch 1.13.2
 eitype 0.3.0
 foo 0.0.0
+dicom-pixeldata 0.10.1
