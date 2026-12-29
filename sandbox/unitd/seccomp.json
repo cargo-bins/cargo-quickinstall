@@ -1,0 +1,10 @@
+{
+  "defaultAction": "SCMP_ACT_ALLOW",
+  "syscalls": [
+    {
+      "names": ["acct", "add_key", "bpf", "delete_module", "finit_module", "fsinfo", "init_module", "io_uring_enter", "io_uring_register", "io_uring_setup", "kexec_file_load", "kexec_load", "keyctl", "open_by_handle_at", "perf_event_open", "quotactl", "quotactl_fd", "reboot", "request_key", "swapoff", "swapon", "syslog", "userfaultfd", "vmsplice"],
+      "action": "SCMP_ACT_ERRNO",
+      "errnoRet": 1
+    }
+  ]
+}

@@ -105,6 +105,10 @@ jobs:
         run: cargo clippy --all-targets --all-features --no-deps -- -D warnings
         working-directory: stats-server
 
+      - name: Run cargo clippy for the sandbox daemon
+        run: cargo fmt --check && cargo clippy --no-deps -- -D warnings
+        working-directory: sandbox/unitd
+
       - name: Run cargo test
         run: cargo test
 

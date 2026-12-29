@@ -24,6 +24,10 @@ ENV PATH=/opt/zigbuild/bin:/opt/cargo/bin:$PATH
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 # The first field of sandbox/image-tag.sh's output.
 ARG RUST_TOOLCHAIN=stable
+# Nothing updates these. The sums are in gvisor.tar.bz2.sha512 beside each file.
+ARG GVISOR_VERSION=20261221.0
+ARG GVISOR_SHA512_x86_64=65c0f20ad32e048f78b9cd93f9802a2fb6d6ba22cc1e2cd9036efd5b091c2605775bcb8d666ec7157335969bd829e7e4b8509f51ab0cb53ef2265becf8f92f2c
+ARG GVISOR_SHA512_aarch64=f8c2cb8dfd305162577ea301d88d0b3d8f393eb19ea9e6f849b4bf6a43fd9c101e2ea6e47f5cbb857c9f6550c905fe5c11d815cd14ce7ce88a59327e2e8ea9a6
 # The build tools, Rust with every target that is built on Linux,
 # cargo-zigbuild and cargo-xwin, and a static OpenSSL 3 and 4 for every Linux
 # target, in /opt/openssl/{3,4}/<target>, that build-crate.sh points
@@ -43,6 +47,10 @@ ARG RUST_TOOLCHAIN=stable
 # installed from PyPI, as the musl build there takes minutes, not one, to unpack
 # the Windows SDK.
 #
+# sandbox/unitd runs every rustc and build script in a sandbox of its own, with
+# bubblewrap and gVisor. It has to be linked statically, see its lib.rs, so it
+# is built for musl.
+#
 # libprotobuf-dev has the google/protobuf/*.proto files that protoc imports.
 #
 # One step, with the inputs bind-mounted rather than copied, so that the
@@ -52,10 +60,11 @@ RUN --mount=type=bind,source=supported-targets,target=/tmp/supported-targets \
     --mount=type=bind,source=zigbuild-requirements.txt,target=/tmp/zigbuild-requirements.txt \
     --mount=type=bind,source=sandbox/openssl,target=/tmp/openssl \
     --mount=type=bind,source=sandbox/syslibs.sh,target=/tmp/syslibs.sh \
+    --mount=type=bind,source=sandbox/unitd,target=/tmp/unitd \
     apt-get update \
     && apt-get install -y --no-install-recommends \
-        autoconf automake build-essential ca-certificates clang cmake curl file \
-        git gperf jq libdeflate-tools libprotobuf-dev libtool lld llvm nasm \
+        autoconf automake bubblewrap build-essential ca-certificates clang cmake \
+        curl file git gperf jq libdeflate-tools libprotobuf-dev libtool lld llvm nasm \
         ninja-build perl pkg-config protobuf-compiler python3 python3-venv \
         unzip xz-utils \
     && rm -rf /var/lib/apt/lists/* \
@@ -76,6 +85,16 @@ RUN --mount=type=bind,source=supported-targets,target=/tmp/supported-targets \
     && export CARGO_TARGET_DIR=/tmp/openssl-target \
     && OPENSSL_TARGETS="$targets" OPENSSL_PREFIX=/opt/openssl \
         cargo build --locked --release --manifest-path /tmp/openssl/Cargo.toml \
+    && cargo install --locked --path /tmp/unitd --root /usr/local \
+        --target "$(uname -m)-unknown-linux-musl" \
+    && url="https://storage.googleapis.com/gvisor/releases/release/$GVISOR_VERSION/$(uname -m)/gvisor.tar.bz2" \
+    && curl --proto '=https' --tlsv1.2 -sSf -o /tmp/gvisor.tar.bz2 "$url" \
+    && sha512="GVISOR_SHA512_$(uname -m)" \
+    && echo "${!sha512}  /tmp/gvisor.tar.bz2" | sha512sum -c - \
+    && mkdir /opt/gvisor \
+    && tar -xjf /tmp/gvisor.tar.bz2 -C /opt/gvisor --no-same-owner runsc \
+        gvisor-bin/{gvisor_sentry,gvisor-sentry-prewarmer,gvisor-proc-umounter,runsc-fd-parking} \
+    && rm /tmp/gvisor.tar.bz2 \
     && llvm-strip --strip-debug /opt/openssl/*/*/lib/*.a /opt/{libseccomp,libcap-ng}/*/lib/*.a \
     && chmod -R a+rX /opt/openssl /opt/libseccomp /opt/libcap-ng \
     && chmod -R a+rwX /opt/zigbuild \

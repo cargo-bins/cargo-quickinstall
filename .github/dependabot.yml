@@ -59,6 +59,17 @@ updates:
       # each on its major version.
       - dependency-name: "openssl-src"
         update-types: ["version-update:semver-major"]
+  - package-ecosystem: "cargo"
+    # This will update the daemon that starts the sandboxes
+    directory: "/sandbox/unitd"
+    schedule:
+      interval: "daily"
+    cooldown:
+      default-days: 7
+    groups:
+      deps:
+        patterns:
+          - "*"
   - package-ecosystem: "pip"
     # This will update requirements.txt
     directory: "/"

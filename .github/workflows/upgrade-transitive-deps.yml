@@ -35,6 +35,10 @@ jobs:
         run: cargo update --aggressive
         working-directory: stats-server
 
+      - name: Upgrade transitive dependencies in the sandbox daemon
+        run: cargo update --aggressive
+        working-directory: sandbox/unitd
+
       - name: Detect changes
         id: changes
         run:
