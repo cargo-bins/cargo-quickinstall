@@ -53,15 +53,20 @@ type Result<T, E = Box<dyn Error + Send + Sync>> = std::result::Result<T, E>;
 const SOCKET_DIR: &str = "/run/unitd";
 const SOCKET: &str = "/run/unitd/socket";
 
-/// What cargo wants to run. Its stdin, stdout and stderr come with it as file
-/// descriptors, and then the ones in `jobserver`.
+/// What a unit can come with: stdin, stdout, stderr and the two ends of cargo's
+/// jobserver.
+const MAX_FDS: usize = 5;
+
+/// What cargo wants to run. File descriptors come with it, first its stdin,
+/// stdout and stderr.
 #[derive(Serialize, Deserialize)]
 struct Unit {
     args: Vec<String>,
     env: Vec<(String, String)>,
     cwd: String,
-    /// The numbers that the unit knows the two ends of cargo's jobserver by.
-    jobserver: Vec<i32>,
+    /// Which of the file descriptors are for reading from cargo's jobserver and
+    /// for writing to it.
+    jobserver: Option<[usize; 2]>,
 }
 
 /// Returns the exit code.
@@ -82,49 +87,42 @@ pub fn main() -> i32 {
 
 /// Has the daemon run `args`, and returns its exit code.
 fn forward(args: Vec<String>) -> Result<i32> {
-    let mut env: Vec<(String, String)> = env::vars().collect();
-    let auth = jobserver_auth(&env).unwrap_or_default();
-    let mut jobserver: Vec<i32> = auth.split(',').flat_map(str::parse).collect();
-    // The unit can't open a fifo from outside its sandbox, but it can use one
-    // that is open already, just like a pipe.
-    let fifo = auth
-        .strip_prefix("fifo:")
-        .map(|path| File::options().read(true).write(true).open(path))
-        .transpose()?;
-    if let Some(fifo) = &fifo {
-        if !fifo.metadata()?.file_type().is_fifo() {
-            return Err(format!("{auth} is not a fifo").into());
-        }
-        let fd = fifo.as_raw_fd();
-        jobserver = vec![fd];
-        for (_, value) in &mut env {
-            *value = value.replace(&auth, &format!("{fd},{fd}"));
-        }
-    }
-
-    let unit = Unit {
+    let mut unit = Unit {
         args,
-        env,
+        env: env::vars().collect(),
         cwd: env::current_dir()?.display().to_string(),
-        jobserver,
+        jobserver: None,
     };
 
-    // SAFETY: cargo passes the jobserver's to every unit, or `fifo` has it, and
-    // nothing here closes them.
-    let jobserver = unit
-        .jobserver
-        .iter()
-        .map(|fd| unsafe { BorrowedFd::borrow_raw(*fd) });
+    let fifo;
+    let auth = unit.jobserver_auth().unwrap_or_default();
+    let jobserver = if let Some(path) = auth.strip_prefix("fifo:") {
+        // The unit can't open it from outside its sandbox, but it can use one
+        // that is open already, just like a pipe.
+        fifo = File::options().read(true).write(true).open(path)?;
+        if !fifo.metadata()?.file_type().is_fifo() {
+            return Err(format!("{path} is not a fifo").into());
+        }
+        Some([fifo.as_fd(), fifo.as_fd()])
+    } else if let Some((read, write)) = auth.split_once(',') {
+        let pipe = [read.parse()?, write.parse()?];
+        // SAFETY: cargo passes these to every unit, and nothing here closes them.
+        Some(pipe.map(|fd| unsafe { BorrowedFd::borrow_raw(fd) }))
+    } else {
+        None
+    };
+
     let (stdin, stdout, stderr) = (io::stdin(), io::stdout(), io::stderr());
-    let fds: Vec<_> = [stdin.as_fd(), stdout.as_fd(), stderr.as_fd()]
-        .into_iter()
-        .chain(jobserver)
-        .collect();
+    let mut fds = vec![stdin.as_fd(), stdout.as_fd(), stderr.as_fd()];
+    if let Some(ends) = jobserver {
+        unit.jobserver = Some([fds.len(), fds.len() + 1]);
+        fds.extend(ends);
+    }
 
     let mut socket = UnixStream::connect(SOCKET)?;
-    let mut space = [MaybeUninit::uninit(); rustix::cmsg_space!(ScmRights(5))];
+    let mut space = [MaybeUninit::uninit(); rustix::cmsg_space!(ScmRights(MAX_FDS))];
     let mut ancillary = SendAncillaryBuffer::new(&mut space);
-    ancillary.push(SendAncillaryMessage::ScmRights(&fds));
+    assert!(ancillary.push(SendAncillaryMessage::ScmRights(&fds)));
     sendmsg(
         &socket,
         &[IoSlice::new(b"\n")],
@@ -136,16 +134,6 @@ fn forward(args: Vec<String>) -> Result<i32> {
 
     let code: Result<i32, String> = serde_json::from_reader(socket)?;
     Ok(code?)
-}
-
-/// How to reach cargo's jobserver: `8,9`, the file descriptors of a pipe, or
-/// `fifo:<path>`. Cargo uses a pipe so far.
-fn jobserver_auth(env: &[(String, String)]) -> Option<String> {
-    let (_, flags) = env.iter().find(|(name, _)| name == "CARGO_MAKEFLAGS")?;
-    flags
-        .split_whitespace()
-        .find_map(|flag| flag.strip_prefix("--jobserver-auth="))
-        .map(str::to_owned)
 }
 
 fn serve() -> Result<()> {
@@ -161,7 +149,7 @@ fn serve() -> Result<()> {
 
 /// Reads a unit from `socket` and runs it in a sandbox.
 fn run(socket: &UnixStream) -> Result<i32> {
-    let mut fds = receive_fds(socket)?.into_iter();
+    let fds = receive_fds(socket)?;
     let mut unit = String::new();
     BufReader::new(socket).read_line(&mut unit)?;
     let mut unit: Unit = serde_json::from_str(&unit)?;
@@ -171,15 +159,17 @@ fn run(socket: &UnixStream) -> Result<i32> {
     unit.env
         .retain(|(name, _)| name != "RUSTC_WRAPPER" && name != "TMPDIR");
 
-    let [Some(stdin), Some(stdout), Some(stderr)] = [fds.next(), fds.next(), fds.next()] else {
-        return Err("no stdin, stdout and stderr".into());
-    };
-    let jobserver: Vec<_> = fds.collect();
+    let fd = |index: usize| fds.get(index).ok_or("a file descriptor is missing");
+    let mut jobserver = Vec::new();
+    if let Some([read, write]) = unit.jobserver {
+        jobserver = vec![fd(read)?, fd(write)?];
+        unit.set_jobserver(jobserver[0], jobserver[1]);
+    }
 
     let status = sandbox(&unit, &jobserver)?
-        .stdin(stdin)
-        .stdout(stdout)
-        .stderr(stderr)
+        .stdin(fd(0)?.try_clone()?)
+        .stdout(fd(1)?.try_clone()?)
+        .stderr(fd(2)?.try_clone()?)
         .status()?;
 
     // Of what cargo links, only build scripts don't get a CARGO_BIN_NAME.
@@ -196,7 +186,7 @@ fn run(socket: &UnixStream) -> Result<i32> {
 }
 
 fn receive_fds(socket: &UnixStream) -> Result<Vec<OwnedFd>> {
-    let mut space = [MaybeUninit::uninit(); rustix::cmsg_space!(ScmRights(5))];
+    let mut space = [MaybeUninit::uninit(); rustix::cmsg_space!(ScmRights(MAX_FDS))];
     let mut ancillary = RecvAncillaryBuffer::new(&mut space);
     let mut byte = [0];
     recvmsg(
@@ -245,6 +235,29 @@ impl Unit {
         Some(value)
     }
 
+    /// How to reach cargo's jobserver: `8,9`, the file descriptors of a pipe, or
+    /// `fifo:<path>`. Cargo uses a pipe so far.
+    fn jobserver_auth(&self) -> Option<&str> {
+        self.env("CARGO_MAKEFLAGS")?
+            .split_whitespace()
+            .find_map(|flag| flag.strip_prefix("--jobserver-auth="))
+    }
+
+    /// Tells the unit to reach the jobserver by the daemon's file descriptors,
+    /// which it inherits.
+    fn set_jobserver(&mut self, read: &OwnedFd, write: &OwnedFd) {
+        let Some(auth) = self.jobserver_auth() else {
+            return;
+        };
+        let old = format!("={auth}");
+        let new = format!("={},{}", read.as_raw_fd(), write.as_raw_fd());
+        for (name, value) in &mut self.env {
+            if ["CARGO_MAKEFLAGS", "MAKEFLAGS", "MFLAGS"].contains(&name.as_str()) {
+                *value = value.replace(&old, &new);
+            }
+        }
+    }
+
     /// The only directory that the unit may write to: rustc's `--out-dir`, or a
     /// build script's `OUT_DIR`. `rustc -vV` and the like have none.
     fn out_dir(&self) -> Option<&str> {
@@ -264,7 +277,7 @@ impl Unit {
 /// The unit runs as root there, without any capabilities, as gVisor can't map
 /// the user of an unprivileged container to anything else. It can write
 /// everywhere, but only what it writes to its own directory is kept.
-fn sandbox(unit: &Unit, jobserver: &[OwnedFd]) -> Result<Command> {
+fn sandbox(unit: &Unit, jobserver: &[&OwnedFd]) -> Result<Command> {
     static UNITS: AtomicU32 = AtomicU32::new(0);
     const BUNDLE: &str = "/tmp/bundle";
 
@@ -316,11 +329,12 @@ fn sandbox(unit: &Unit, jobserver: &[OwnedFd]) -> Result<Command> {
         .args(["--rootless", "--ignore-cgroups", "--network=none"])
         .args(["--root=/tmp/runsc", "--overlay2=root:memory", "run"])
         .args(["--bundle", BUNDLE]);
-    for (fd, number) in jobserver.iter().zip(&unit.jobserver) {
+    for fd in jobserver {
         // Units that start at the same time inherit it too, which is fine, as
         // they all share the one jobserver.
         fcntl_setfd(fd, FdFlags::empty())?;
-        sandbox.arg(format!("--pass-fd={}:{number}", fd.as_raw_fd()));
+        let fd = fd.as_raw_fd();
+        sandbox.arg(format!("--pass-fd={fd}:{fd}"));
     }
     sandbox.arg("unit");
     Ok(sandbox)
