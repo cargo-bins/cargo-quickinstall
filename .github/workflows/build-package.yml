@@ -2,17 +2,26 @@
 # .github/workflows/build-package.yml. It is kept on main only so that changes
 # to it are reviewed; copy it to the `builds` branch by hand:
 #
-#     git switch --orphan builds
-#     mkdir -p .github/workflows
-#     git show main:.github/builds-branch/build-package.yml > .github/workflows/build-package.yml
-#     git add .github/workflows/build-package.yml && git commit -m "Build package wrapper"
+#     git fetch origin
+#     git switch -c builds origin/builds
+#     git show origin/<branch>:.github/builds-branch/build-package.yml > .github/workflows/build-package.yml
+#     git commit -am "Update the build package wrapper"
 #     git push origin builds
+#
+# The `builds` ruleset refuses every push, so an admin has to disable it for
+# this, and enable it again right after.
+#
+# For new inputs, do this after the merge, with main as <branch>. For new
+# permissions, do it before the merge, with the branch of the pull request:
+# once main asks for a permission that this wrapper does not grant, no build
+# starts.
 #
 # cronjob_scripts/trigger_package_build.py dispatches build-package.yml on
 # `builds`, so the run's ref, and with it the scope of the Actions caches that
 # the crate code it builds could write, is `builds` and not main. This wrapper
 # only forwards its inputs to the real workflow on main, so it needs changing
-# only when that workflow's inputs change. See build-package.yml on main.
+# only when that workflow's inputs or permissions change. See
+# build-package.yml on main.
 
 name: Build package
 run-name: Build Package ${{ inputs.crate }} ${{ inputs.version }} (${{ inputs.build_os }})
@@ -70,6 +79,8 @@ jobs:
     permissions:
       contents: write # push the tag and upload release assets
       actions: write # cancel the run when there is nothing to upload
+      id-token: write # attest the tarball
+      attestations: write # attest the tarball
     secrets:
       MINISIGN_PRIVATE_KEY: ${{ secrets.MINISIGN_PRIVATE_KEY }}
     with:
