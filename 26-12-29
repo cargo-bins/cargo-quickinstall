@@ -5,3 +5,4 @@ cargo-risczero 3.2.0
 iroh-gossip 0.103.0
 rustrict 0.7.42
 diesel_cli 2.4.1
+lair_keystore 0.9.0
