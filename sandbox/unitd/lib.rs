@@ -1,25 +1,26 @@
 //! Runs every unit of a cargo build, a rustc or a build script, in a sandbox of
 //! its own, so that a crate's code can only write its own unit's output.
 //!
-//! cargo runs in the strict container of build-version.sh, which can't create
-//! sandboxes. This program asks for them there, over a unix socket, and creates
-//! them as a daemon in a second container, which can:
+//! cargo runs in a strict sandbox, which can't create others. This program asks
+//! for them there, over a unix socket, and creates them as a daemon outside of
+//! it, which can, see linux.rs and macos.rs:
 //!
 //! - `unitd --serve` is the daemon.
 //! - `unitd <rustc> <arguments>` is what cargo runs, as its RUSTC_WRAPPER.
-//! - `#!/usr/local/bin/unitd --build-script=<path>` is what the daemon puts in
-//!   the place of every build script, as cargo has no stable wrapper for running
-//!   those.
+//! - `#!<unitd> --build-script=<path>` is what it then puts in the place of
+//!   every build script, as cargo has no stable wrapper for running those.
 //!
 //! So crate code only ever runs in the sandboxes, and those don't have the
 //! socket. A build script can set any variable for its crate's rustc, though,
 //! and cargo runs `unitd` with those too. So that they can't run anything there,
 //! this program is linked statically, for LD_PRELOAD, and RUSTC_WRAPPER is an
-//! absolute path, for PATH.
+//! absolute path, for PATH. macOS has no static programs, see `RESTRICT` in
+//! macos.rs for that.
 //!
 //! The sandboxes rely on cargo giving every unit a directory of its own to write
 //! to, which it does since 1.101.
 use std::{
+    convert::Infallible,
     env,
     error::Error,
     fs::{self, File},
@@ -33,12 +34,14 @@ use std::{
             process::ExitStatusExt,
         },
     },
-    process::Command,
-    sync::atomic::{AtomicU32, Ordering},
+    path::Path,
+    process::{Command, ExitStatus},
+    sync::Mutex,
     thread,
 };
 
 use rustix::{
+    event::{PollFd, PollFlags, poll},
     io::{FdFlags, fcntl_setfd},
     net::{
         RecvAncillaryBuffer, RecvAncillaryMessage, RecvFlags, SendAncillaryBuffer,
@@ -46,12 +49,13 @@ use rustix::{
     },
 };
 use serde::{Deserialize, Serialize};
-use serde_json::json;
 
 type Result<T, E = Box<dyn Error + Send + Sync>> = std::result::Result<T, E>;
 
-const SOCKET_DIR: &str = "/run/unitd";
-const SOCKET: &str = "/run/unitd/socket";
+#[cfg_attr(target_os = "macos", path = "macos.rs")]
+#[cfg_attr(not(target_os = "macos"), path = "linux.rs")]
+mod platform;
+use platform::Sandbox;
 
 /// What a unit can come with: stdin, stdout, stderr and the two ends of cargo's
 /// jobserver.
@@ -73,7 +77,7 @@ struct Unit {
 pub fn main() -> i32 {
     let args: Vec<String> = env::args().skip(1).collect();
     let result = match args.first().map(String::as_str) {
-        Some("--serve") => serve().map(|()| 0),
+        Some("--serve") => serve().map(|never| match never {}),
         Some(arg) if let Some(path) = arg.strip_prefix("--build-script=") => {
             forward(vec![path.into()])
         }
@@ -119,7 +123,14 @@ fn forward(args: Vec<String>) -> Result<i32> {
         fds.extend(ends);
     }
 
-    let mut socket = UnixStream::connect(SOCKET)?;
+    if cfg!(target_os = "macos")
+        && let Some(out) = unit.out_dir()
+    {
+        // The unit is another user there, see macos.rs.
+        fs::set_permissions(out, fs::Permissions::from_mode(0o777))?;
+    }
+
+    let mut socket = UnixStream::connect(platform::socket()?)?;
     let mut space = [MaybeUninit::uninit(); rustix::cmsg_space!(ScmRights(MAX_FDS))];
     let mut ancillary = SendAncillaryBuffer::new(&mut space);
     assert!(ancillary.push(SendAncillaryMessage::ScmRights(&fds)));
@@ -133,18 +144,34 @@ fn forward(args: Vec<String>) -> Result<i32> {
     socket.write_all(b"\n")?;
 
     let code: Result<i32, String> = serde_json::from_reader(socket)?;
-    Ok(code?)
+    let code = code?;
+    // Of what cargo links, only build scripts don't get a CARGO_BIN_NAME.
+    if code == 0
+        && unit.arg("--crate-type") == Some("bin")
+        && unit.env("CARGO_BIN_NAME").is_none()
+        && let (Some(out), Some(name)) = (unit.arg("--out-dir"), unit.arg("--crate-name"))
+    {
+        wrap_build_script(out, name)?;
+    }
+    Ok(code)
 }
 
-fn serve() -> Result<()> {
-    for socket in UnixListener::bind(SOCKET)?.incoming() {
-        let socket = socket?;
+fn serve() -> Result<Infallible> {
+    let path = platform::socket()?;
+    let listener = UnixListener::bind(&path)?;
+    // The daemon and cargo are different users on macOS.
+    fs::set_permissions(path, fs::Permissions::from_mode(0o666))?;
+    loop {
+        poll(&mut [PollFd::new(&listener, PollFlags::IN)], None)?;
+        let socket = {
+            let _forking = FORKING.lock().unwrap();
+            listener.accept()?.0
+        };
         thread::spawn(move || {
             let code = run(&socket).map_err(|err| err.to_string());
             serde_json::to_writer(socket, &code)
         });
     }
-    Ok(())
 }
 
 /// Reads a unit from `socket` and runs it in a sandbox.
@@ -166,50 +193,77 @@ fn run(socket: &UnixStream) -> Result<i32> {
         unit.set_jobserver(jobserver[0], jobserver[1]);
     }
 
-    let status = sandbox(&unit, &jobserver)?
+    let mut sandbox = Sandbox::new(&unit, &jobserver)?;
+    sandbox
+        .command
         .stdin(fd(0)?.try_clone()?)
         .stdout(fd(1)?.try_clone()?)
-        .stderr(fd(2)?.try_clone()?)
-        .status()?;
+        .stderr(fd(2)?.try_clone()?);
+    let status = spawn_and_wait(&mut sandbox.command);
+    sandbox.finish()?;
+    let status = status?;
 
-    // Of what cargo links, only build scripts don't get a CARGO_BIN_NAME.
-    if status.success()
-        && unit.arg("--crate-type") == Some("bin")
-        && unit.env("CARGO_BIN_NAME").is_none()
-        && let (Some(out), Some(name)) = (unit.arg("--out-dir"), unit.arg("--crate-name"))
-    {
-        wrap_build_script(&format!("{out}/{name}"))?;
-    }
     Ok(status
         .code()
         .unwrap_or_else(|| 128 + status.signal().unwrap_or(0)))
+}
+
+/// Held while a process starts, and while the daemon gets file descriptors, which
+/// that must not inherit: on macOS they don't come with close-on-exec set.
+static FORKING: Mutex<()> = Mutex::new(());
+
+fn spawn_and_wait(command: &mut Command) -> io::Result<ExitStatus> {
+    let child = {
+        let _forking = FORKING.lock().unwrap();
+        command.spawn()
+    };
+    child?.wait()
 }
 
 fn receive_fds(socket: &UnixStream) -> Result<Vec<OwnedFd>> {
     let mut space = [MaybeUninit::uninit(); rustix::cmsg_space!(ScmRights(MAX_FDS))];
     let mut ancillary = RecvAncillaryBuffer::new(&mut space);
     let mut byte = [0];
+    let _forking = FORKING.lock().unwrap();
     recvmsg(
         socket,
         &mut [IoSliceMut::new(&mut byte)],
         &mut ancillary,
-        RecvFlags::CMSG_CLOEXEC,
+        RecvFlags::empty(),
     )?;
-    Ok(ancillary
+    let fds: Vec<_> = ancillary
         .drain()
         .filter_map(|message| match message {
             RecvAncillaryMessage::ScmRights(fds) => Some(fds),
             _ => None,
         })
         .flatten()
-        .collect())
+        .collect();
+    for fd in &fds {
+        fcntl_setfd(fd, FdFlags::CLOEXEC)?;
+    }
+    Ok(fds)
 }
 
 /// Puts a script that has the daemon run it in the place of a build script that
 /// rustc has just linked.
-fn wrap_build_script(path: &str) -> Result<()> {
+fn wrap_build_script(out: &str, name: &str) -> Result<()> {
     // cargo runs what is here outside of the sandboxes, so it must not be
-    // anything else that the unit put here, such as a symlink.
+    // anything else that the unit put here, such as a symlink. A process that is
+    // left of the unit could still do that, so `out` becomes a new directory,
+    // which only cargo can write to.
+    let unit_out = format!("{out}.unit");
+    fs::rename(out, &unit_out)?;
+    fs::create_dir(out)?;
+    for file in fs::read_dir(&unit_out)? {
+        let file = file?;
+        if file.file_type()?.is_file() {
+            fs::rename(file.path(), Path::new(out).join(file.file_name()))?;
+        }
+    }
+    let _ = fs::remove_dir_all(unit_out);
+
+    let path = &format!("{out}/{name}");
     if !fs::symlink_metadata(path)?.is_file() {
         return Err(format!("{path} is not a file").into());
     }
@@ -217,7 +271,10 @@ fn wrap_build_script(path: &str) -> Result<()> {
     fs::rename(path, &real)?;
     fs::write(
         path,
-        format!("#!/usr/local/bin/unitd --build-script={real}\n"),
+        format!(
+            "#!{} --build-script={real}\n",
+            env::current_exe()?.display()
+        ),
     )?;
     fs::set_permissions(path, fs::Permissions::from_mode(0o755))?;
     Ok(())
@@ -263,79 +320,4 @@ impl Unit {
     fn out_dir(&self) -> Option<&str> {
         self.arg("--out-dir").or_else(|| self.env("OUT_DIR"))
     }
-}
-
-/// Runs the unit with gVisor, in a bubblewrap sandbox. gVisor implements Linux
-/// itself, so crate code does not reach the kernel. A crate that breaks out of
-/// it is still in the bubblewrap sandbox, where only the unit's own directory is
-/// writable, and there is no network and no socket.
-///
-/// gVisor takes about 100 milliseconds to start, and then rustc is as fast as
-/// without it. That is why plain rustcs don't have a cheaper sandbox, though
-/// only a bug in rustc would let a crate run code in those.
-///
-/// The unit runs as root there, without any capabilities, as gVisor can't map
-/// the user of an unprivileged container to anything else. It can write
-/// everywhere, but only what it writes to its own directory is kept.
-fn sandbox(unit: &Unit, jobserver: &[&OwnedFd]) -> Result<Command> {
-    static UNITS: AtomicU32 = AtomicU32::new(0);
-    const BUNDLE: &str = "/tmp/bundle";
-
-    let mut sandbox = Command::new("bwrap");
-    sandbox
-        .args(["--unshare-all", "--unshare-user", "--die-with-parent"])
-        .args(["--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc"])
-        .args(["--tmpfs", "/tmp", "--tmpfs", SOCKET_DIR]);
-    let mut mounts = vec![
-        json!({ "destination": "/proc", "type": "proc" }),
-        json!({ "destination": "/sys", "type": "sysfs", "options": ["ro"] }),
-        json!({ "destination": "/dev", "type": "dev" }),
-        json!({ "destination": "/tmp", "type": "tmpfs" }),
-    ];
-    if let Some(out) = unit.out_dir() {
-        sandbox.args(["--bind", out, out]);
-        mounts.push(json!({ "destination": out, "type": "bind", "source": out }));
-    }
-    // The environment is only in here, and not runsc's own: a build script can
-    // set any variable, such as LD_PRELOAD, for its crate's rustc.
-    let env: Vec<_> = unit
-        .env
-        .iter()
-        .map(|(name, value)| format!("{name}={value}"))
-        // As root, tar gives files the owner that they have in the archive.
-        .chain(["TAR_OPTIONS=--no-same-owner --no-same-permissions".into()])
-        .collect();
-    let bundle = format!("/tmp/unit-{}", UNITS.fetch_add(1, Ordering::Relaxed));
-    fs::create_dir(&bundle)?;
-    fs::write(
-        format!("{bundle}/config.json"),
-        serde_json::to_vec(&json!({
-            "ociVersion": "1.0.0",
-            "root": { "path": "/" },
-            "hostname": "sandbox",
-            "process": {
-                "user": { "uid": 0, "gid": 0 },
-                "args": unit.args,
-                "env": env,
-                "cwd": unit.cwd,
-                "noNewPrivileges": true,
-            },
-            "mounts": mounts,
-        }))?,
-    )?;
-
-    sandbox
-        .args(["--ro-bind", &bundle, BUNDLE, "--", "/opt/gvisor/runsc"])
-        .args(["--rootless", "--ignore-cgroups", "--network=none"])
-        .args(["--root=/tmp/runsc", "--overlay2=root:memory", "run"])
-        .args(["--bundle", BUNDLE]);
-    for fd in jobserver {
-        // Units that start at the same time inherit it too, which is fine, as
-        // they all share the one jobserver.
-        fcntl_setfd(fd, FdFlags::empty())?;
-        let fd = fd.as_raw_fd();
-        sandbox.arg(format!("--pass-fd={fd}:{fd}"));
-    }
-    sandbox.arg("unit");
-    Ok(sandbox)
 }

@@ -1,0 +1,22 @@
+
+; Added to build.sb and offline.sb for every rustc and build script, each of
+; which sandbox/unitd runs as a user of its own.
+;   OUT  the unit's own directory
+;   TMP  its HOME and TMPDIR, which are gone after it
+(deny file-write*
+  (require-not
+    (require-any
+      (subpath (param "OUT"))
+      (subpath (param "TMP"))
+      ; Where Apple's strip has its temporary files, whatever TMPDIR is.
+      (regex #"^/private/tmp/strip\.[^/]*$")
+      (subpath "/dev"))))
+; Another unit's file could be written through a link to it.
+(deny file-link)
+
+; Nothing outside of the sandbox may do anything for it, such as launchd.
+; Apple's `metal` compiler can't be found without a dozen of these services.
+(deny mach-lookup)
+(deny mach-register)
+(deny job-creation)
+(deny signal (target others))
