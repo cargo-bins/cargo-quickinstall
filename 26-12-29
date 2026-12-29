@@ -17,3 +17,4 @@ nu_plugin_audio 0.2.15
 solana-genesis 4.5.2
 crypto-cli-tools 1.4.35
 pgmq 0.33.7
+unleash-api-client 0.18.0
