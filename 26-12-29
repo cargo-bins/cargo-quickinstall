@@ -2,3 +2,4 @@ remove_dir_all 1.0.0
 solana-genesis 4.5.2
 schemafy 0.6.0
 sp1-core-executor-runner-binary 6.10.0
+industrial-io 0.6.1
