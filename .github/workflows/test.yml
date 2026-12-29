@@ -34,8 +34,8 @@ jobs:
 
       # The `builds` branch holds a copy of .github/builds-branch/build-package.yml,
       # updated by hand (see that file). Fail on main when it has drifted, so
-      # that it gets updated; on PRs only warn, because `builds` can only be
-      # updated once main has what the new wrapper calls.
+      # that it gets updated; on PRs only warn. That file says whether `builds`
+      # is updated before or after the merge.
       - name: Check the builds branch wrapper
         env:
           STRICT: ${{ github.event_name == 'push' }}
@@ -49,7 +49,7 @@ jobs:
             echo "::error::Update the builds branch, see .github/builds-branch/build-package.yml"
             exit 1
           else
-            echo "::warning::Update the builds branch once this is on main, see .github/builds-branch/build-package.yml"
+            echo "::warning::The builds branch needs an update before or after the merge, see .github/builds-branch/build-package.yml"
           fi
 
       # A pinned release checked against its checksum, not a cached binary:
