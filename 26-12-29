@@ -11,3 +11,4 @@ agave-xdp-ebpf 4.5.2
 rustfmt-nightly 1.4.21
 crypto-cli-tools 1.4.35
 pgmq 0.33.7
+sequoia-policy-config 0.8.2
