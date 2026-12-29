@@ -366,9 +366,15 @@ jobs:
               --title "$tag" --notes "build $CRATE@$VERSION" ||
               gh release view "$tag" --json tagName >/dev/null
           fi
-          # Fails if an asset with the same name was already uploaded.
+          assets="$(gh release view "$tag" --json assets --jq '.assets[].name')"
+          if grep -Fxq "$(basename "$BUILD_ARCHIVE")" <<<"$assets"; then
+            echo "::error::$BUILD_ARCHIVE was already uploaded"
+            exit 1
+          fi
+          # Upload the signature first: clients refuse a tarball without one.
+          # Without its tarball, a signature is left over from a failed upload.
+          gh release upload "$tag" "$SIG_FILENAME" --clobber
           gh release upload "$tag" "$BUILD_ARCHIVE"
-          gh release upload "$tag" "$SIG_FILENAME"
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
