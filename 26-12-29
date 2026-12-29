@@ -14,3 +14,4 @@ pgmq 0.33.7
 sequoia-policy-config 0.8.2
 subc-os 0.1.102
 tree_magic 0.2.3
+winpty-rs 1.0.8
