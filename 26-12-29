@@ -7,3 +7,4 @@ solana-tokens 4.5.2
 sp1-core-executor-runner-binary 6.10.0
 rust-bert 0.23.0
 datavzrd 2.80.2
+pgmq 0.33.7
