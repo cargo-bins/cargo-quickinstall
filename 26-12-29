@@ -2,3 +2,4 @@ rdst 0.20.14
 sea-streamer-redis 0.5.2
 nvim-rs 0.10.0
 rustrict 0.7.42
+lair_keystore 0.9.0
