@@ -190,7 +190,7 @@ pub fn install_crate_curl(
 fn curl_and_untar(url: &str) -> Result<String, InstallError> {
     let file_name = url.rsplit('/').next().unwrap();
 
-    // First, so that a package that doesn't exist takes a single request.
+    // First, so that a missing package isn't asked for twice.
     let signature = curl_string(&format!("{url}.sig"))?;
     let tarball = curl_bytes(url)?;
     verify_signature(PUBLIC_KEY, file_name, &tarball, &signature)?;

@@ -169,43 +169,40 @@ fn download_and_install_binstall(
 ) -> Result<(), Box<dyn std::error::Error + Send + Sync + 'static>> {
     let target = get_target_triple()?;
 
-    if dry_run {
-        return match do_dry_run_download_and_install_binstall_from_upstream(&target) {
-            Ok(shell_cmd) => {
-                println!("{shell_cmd}");
-                Ok(())
-            }
-            Err(err) if err.is_curl_404() => do_main_curl(
-                vec![Crate {
-                    name: "cargo-binstall".to_string(),
-                    version: None,
-                }],
-                Some(target),
-                Args {
-                    dry_run: true,
-                    ..Default::default()
-                },
-            ),
-            Err(err) => Err(err.into()),
-        };
+    // Quickinstall's package first, as its signature is checked. The key of
+    // upstream's packages changes with each release, so theirs can't be.
+    let res = do_main_curl(
+        vec![Crate {
+            name: "cargo-binstall".to_string(),
+            version: None,
+        }],
+        Some(target.clone()),
+        Args {
+            dry_run,
+            ..Default::default()
+        },
+    );
+    match res {
+        Err(err) if is_missing_package(&*err) => {}
+        res => return res,
     }
 
-    match download_and_install_binstall_from_upstream(&target) {
-        Err(err) if err.is_curl_404() => {
-            println!(
-                "Failed to install cargo-binstall from upstream, fallback to quickinstall: {err}"
-            );
+    if dry_run {
+        let shell_cmd = do_dry_run_download_and_install_binstall_from_upstream(&target)?;
+        println!("{shell_cmd}");
+    } else {
+        println!("Quickinstall has no package of cargo-binstall, fallback to upstream");
+        download_and_install_binstall_from_upstream(&target)?;
+    }
+    Ok(())
+}
 
-            do_main_curl(
-                vec![Crate {
-                    name: "cargo-binstall".to_string(),
-                    version: None,
-                }],
-                Some(target),
-                Args::default(),
-            )
-        }
-        res => res.map_err(From::from),
+fn is_missing_package(err: &(dyn std::error::Error + Send + Sync + 'static)) -> bool {
+    match err.downcast_ref::<InstallError>() {
+        Some(InstallError::NoFallback(_)) => true,
+        // From a dry run.
+        Some(err) => err.is_curl_404(),
+        None => false,
     }
 }
 
