@@ -191,6 +191,8 @@ jobs:
     environment: signing
     permissions:
       contents: read # fetch the tarball check
+      id-token: write # get the attestation's short-lived signing certificate
+      attestations: write # upload the attestation
     outputs:
       rejected: ${{ steps.check.outputs.rejected }}
     defaults:
@@ -260,6 +262,20 @@ jobs:
           minisign -S -s "$key" -x "$SIG_FILENAME" -m "$BUILD_ARCHIVE"
         env:
           MINISIGN_PRIVATE_KEY: ${{ secrets.MINISIGN_PRIVATE_KEY }}
+
+      # Says which workflow run made the tarball, signed with a key that only
+      # exists for this step. Check it with:
+      #   gh attestation verify <tarball> --repo cargo-bins/cargo-quickinstall \
+      #     --cert-identity https://github.com/cargo-bins/cargo-quickinstall/.github/workflows/build-package.yml@refs/heads/main
+      #
+      # No client needs it yet, so an outage of Sigstore must not stop the
+      # builds. The selfbuild on main still fails if this step breaks.
+      - name: Attest the tarball
+        if: steps.tarball.outputs.found == 'true'
+        continue-on-error: ${{ github.ref == 'refs/heads/builds' }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ env.BUILD_ARCHIVE }}
 
       - name: Upload signature
         if: steps.tarball.outputs.found == 'true'
