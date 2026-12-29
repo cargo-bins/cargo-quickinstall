@@ -56,3 +56,4 @@ topcoat-font 0.12.1
 dotenv-flow 0.16.2
 faktory 0.13.1
 quick-junit 0.9.0
+binstall 0.2.0
