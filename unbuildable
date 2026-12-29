@@ -64,3 +64,4 @@ human_bytes 0.4.3
 arrow-flight 60.3.0
 ra_ap_rust-analyzer 0.0.374
 unleash-api-client 0.18.0
+quick-junit 0.9.0
