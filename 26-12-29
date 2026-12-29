@@ -10,3 +10,4 @@ az-snp-vtpm 0.8.2
 quick-junit 0.9.0
 maliput 0.37.0
 binstall 0.2.0
+sequoia-policy-config 0.8.2
