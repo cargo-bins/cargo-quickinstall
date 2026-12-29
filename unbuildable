@@ -75,3 +75,4 @@ aluvm 0.12.0
 dotenv-flow 0.16.2
 rdst 0.20.14
 sea-streamer-redis 0.5.2
+nvim-rs 0.10.0
