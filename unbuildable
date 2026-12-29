@@ -56,3 +56,4 @@ sha1collisiondetection 0.4.0
 micromegas-perfetto 0.34.0
 rdst 0.20.14
 pgmq 0.33.7
+binstall 0.2.0
