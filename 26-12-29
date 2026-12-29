@@ -15,3 +15,4 @@ ripdrag 0.4.14
 agave-xdp-ebpf 4.5.2
 nu_plugin_audio 0.2.15
 solana-genesis 4.5.2
+crypto-cli-tools 1.4.35
