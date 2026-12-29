@@ -83,3 +83,4 @@ rdst 0.20.14
 micromegas-perfetto 0.34.0
 iroh-gossip 0.103.0
 agave-xdp-ebpf 4.5.2
+pgmq 0.33.7
