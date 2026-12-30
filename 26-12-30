@@ -1,2 +1,3 @@
 defguard_boringtun 0.7.3
 liteparse 2.26.0
+holochain_cli_bundle 0.7.3
