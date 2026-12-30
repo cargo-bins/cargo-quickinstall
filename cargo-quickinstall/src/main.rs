@@ -169,44 +169,39 @@ fn download_and_install_binstall(
 ) -> Result<(), Box<dyn std::error::Error + Send + Sync + 'static>> {
     let target = get_target_triple()?;
 
-    if dry_run {
-        return match do_dry_run_download_and_install_binstall_from_upstream(&target) {
-            Ok(shell_cmd) => {
-                println!("{shell_cmd}");
-                Ok(())
-            }
-            Err(err) if err.is_curl_404() => do_main_curl(
-                vec![Crate {
-                    name: "cargo-binstall".to_string(),
-                    version: None,
-                }],
-                Some(target),
-                Args {
-                    dry_run: true,
-                    ..Default::default()
-                },
-            ),
-            Err(err) => Err(err.into()),
-        };
-    }
-
-    match download_and_install_binstall_from_upstream(&target) {
-        Err(err) if err.is_curl_404() => {
-            println!(
-                "Failed to install cargo-binstall from upstream, fallback to quickinstall: {err}"
-            );
-
-            do_main_curl(
-                vec![Crate {
-                    name: "cargo-binstall".to_string(),
-                    version: None,
-                }],
-                Some(target),
-                Args::default(),
-            )
+    // Quickinstall's package first, as its signature is checked. The key of
+    // upstream's packages changes with each release, so theirs can't be.
+    let res = do_main_curl(
+        vec![Crate {
+            name: "cargo-binstall".to_string(),
+            version: None,
+        }],
+        Some(target.clone()),
+        Args {
+            dry_run,
+            ..Default::default()
+        },
+    );
+    match res {
+        Err(err) if matches!(err.downcast_ref(), Some(InstallError::NoFallback(_))) => {
+            install_binstall_from_upstream(&target, dry_run)
         }
-        res => res.map_err(From::from),
+        res => res,
     }
+}
+
+fn install_binstall_from_upstream(
+    target: &str,
+    dry_run: bool,
+) -> Result<(), Box<dyn std::error::Error + Send + Sync + 'static>> {
+    if dry_run {
+        let shell_cmd = do_dry_run_download_and_install_binstall_from_upstream(target)?;
+        println!("{shell_cmd}");
+    } else {
+        println!("Quickinstall has no package of cargo-binstall, fallback to upstream");
+        download_and_install_binstall_from_upstream(target)?;
+    }
+    Ok(())
 }
 
 enum BinstallMode {

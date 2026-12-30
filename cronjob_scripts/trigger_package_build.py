@@ -453,7 +453,11 @@ def get_current_version_if_unbuilt(
     tag = f"{crate}-{version['vers']}"
     tarball = f"{crate}-{version['vers']}-{target}.tar.gz"
 
-    if any(asset["name"] == tarball for asset in get_assets_for_tag(tag)):
+    # An upload that failed can leave an asset in another state.
+    if any(
+        asset["name"] == tarball and asset["state"] == "uploaded"
+        for asset in get_assets_for_tag(tag)
+    ):
         print(f"{tarball} already uploaded")
         return None
 

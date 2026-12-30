@@ -14,6 +14,7 @@ home = "0.5.11"
 pico-args = { version = "0.5.0", features = ["eq-separator"] }
 tempfile = "3.27.0"
 guess_host_triple = "0.1.5"
+minisign-verify = "0.3.2"
 
 [build-dependencies]
 embed-resource = "3.0.9"

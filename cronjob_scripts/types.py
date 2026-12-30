@@ -25,3 +25,4 @@ class GithubAsset(TypedDict):
     """
 
     name: str
+    state: str  # "uploaded", unless the upload failed or is still running

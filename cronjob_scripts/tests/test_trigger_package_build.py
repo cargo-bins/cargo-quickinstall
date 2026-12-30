@@ -9,6 +9,7 @@ from cronjob_scripts import trigger_package_build
 from cronjob_scripts.trigger_package_build import (
     QueueInfo,
     get_builds_in_flight,
+    get_current_version_if_unbuilt,
     get_excluded,
     get_unbuildable,
     is_valid_crate_name,
@@ -96,6 +97,25 @@ class TestFailures(unittest.TestCase):
     def test_unbuildable_file(self):
         path = self.worktree({"unbuildable": "a 1.0.0\n", "26-12-01": "a\na\n"})
         self.assertEqual(get_unbuildable(path), {("a", "1.0.0")})
+
+
+class TestGetCurrentVersionIfUnbuilt(unittest.TestCase):
+    def test_only_uploaded_tarballs_count(self):
+        version = {"name": "a", "vers": "1.0.0", "features": {}}
+        for state, expected in [("uploaded", None), ("starter", version)]:
+            assets = [{"name": "a-1.0.0-t.tar.gz", "state": state}]
+            with (
+                mock.patch.object(
+                    trigger_package_build, "get_latest_version", return_value=version
+                ),
+                mock.patch.object(
+                    trigger_package_build, "get_assets_for_tag", return_value=assets
+                ),
+            ):
+                actual = get_current_version_if_unbuilt(
+                    "https://github.com/o/r", "a", "t"
+                )
+            self.assertEqual(actual, expected, state)
 
 
 class TestTriggerForTarget(unittest.TestCase):

@@ -13,6 +13,7 @@ pub enum InstallError {
     InvalidJson { url: String, err: JsonParseError },
     JsonErr(JsonExtError),
     FailToParseRustcOutput { reason: &'static str },
+    InvalidSignature { file_name: String, reason: String },
 }
 
 impl InstallError {
@@ -87,6 +88,9 @@ impl Display for InstallError {
             InstallError::FailToParseRustcOutput { reason } => {
                 write!(f, "Failed to parse `rustc -vV` output: {reason}")
             }
+            InstallError::InvalidSignature { file_name, reason } => {
+                write!(f, "Failed to verify the signature of {file_name}: {reason}")
+            }
         }
     }
 }
@@ -132,6 +136,7 @@ pub fn install_result_to_status_str(result: &Result<InstallSuccess, InstallError
         Ok(InstallSuccess::BuiltFromSource) => "built-from-source",
         Err(InstallError::CargoInstallFailed) => "cargo-install-failed",
         Err(InstallError::NoFallback(_)) => "no-fallback",
+        Err(InstallError::InvalidSignature { .. }) => "invalid-signature",
         Err(InstallError::MissingCrateNameArgument(_))
         | Err(InstallError::CommandFailed(_))
         | Err(InstallError::IoError(_))
