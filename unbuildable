@@ -70,3 +70,4 @@ nvim-rs 0.10.0
 agave-xdp-ebpf 4.5.2
 pgmq 0.33.7
 unleash-api-client 0.18.0
+monty-proto 1.7.0
