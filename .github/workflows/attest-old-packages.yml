@@ -1,19 +1,20 @@
 # Packages built before build-package.yml made GitHub attestations have only a
-# minisign signature. This makes attestations for them, and for the few whose
-# attestation failed during an outage of Sigstore. It is started by hand, and
-# can be started again at any time: packages with an attestation are skipped.
+# minisign signature. This makes attestations for them, and skips the ones
+# that have one already. To go on, or after a failure, start a new run:
+# re-running a failed job would attest its good packages twice.
 #
 # Such an attestation doesn't say how a package was built, only that its
-# signature was valid when this ran. It names this workflow, not
-# build-package.yml, so the two can be told apart. It is still marked as SLSA
-# provenance, as clients accept nothing else.
+# signature and file name were valid when this ran. It is still marked as SLSA
+# provenance, as clients accept nothing else, but it names this workflow, not
+# build-package.yml, and `gh attestation verify --cert-identity` can tell the
+# two apart.
 name: Attest old packages
 
 on:
   workflow_dispatch:
     inputs:
       batches:
-        description: How many batches of 100 packages to attest, 256 at most
+        description: How many batches of 100 packages to attest
         type: number
         default: 1
 
@@ -29,6 +30,8 @@ defaults:
 jobs:
   list:
     name: List
+    # The attestations name the branch.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read # list the releases
@@ -36,15 +39,20 @@ jobs:
     outputs:
       batches: ${{ steps.list.outputs.batches }}
     steps:
-      # About 2 requests per 100 packages. Each lookup returns at most 100
-      # attestations, so it asks for 50 packages: some may have two. GitHub has
-      # no digest for files from before June 2025, so those are left out.
+      # Newer packages are left out: they got an attestation when they were
+      # built, and one with only a signature may be forged with a leaked key.
+      #
+      # This takes about 280 of the 1000 requests an hour that GITHUB_TOKEN
+      # has. A lookup returns at most 100 attestations, so it asks for 50
+      # packages: some may have two. GitHub has no digest for files from before
+      # June 2025, so those are left out too.
       - name: List the packages without an attestation
         id: list
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '
             .[].assets[]
             | select(.state == "uploaded" and .digest and (.name | endswith(".tar.gz")))
+            | select(.created_at < "2026-12-29T11:10")
             | "\(.digest) \(.name) \(.browser_download_url)"' > packages
 
           split -l 50 -a 3 packages lookup.
@@ -52,7 +60,8 @@ jobs:
             cut -d ' ' -f 1 "$lookup" |
               jq -nR '{subject_digests: [inputs], predicate_type: "provenance"}' |
               gh api "orgs/$GITHUB_REPOSITORY_OWNER/attestations/bulk-list?per_page=100" --input - --jq '
-                .attestations_subject_digests | to_entries[] | select(.value | length > 0) | .key'
+                .attestations_subject_digests | to_entries[] | select(.value | length > 0) | .key
+                | if type == "string" then . else error("unexpected answer") end'
           done > attested
 
           # grep fails if there is nothing left.
@@ -78,6 +87,7 @@ jobs:
     needs: list
     if: needs.list.outputs.batches != '[]'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read # fetch minisign.pub
       id-token: write # get the attestation's short-lived signing certificate
@@ -127,9 +137,10 @@ jobs:
         env:
           BATCH: ${{ matrix.batch }}
 
-      # One bad package must not keep the others from getting theirs.
+      # One bad package must not keep the others from getting theirs. Without
+      # the file, the action would sign an attestation of nothing.
       - name: Attest the packages
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && hashFiles('checked') != '' }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-checksums: checked
