@@ -62,3 +62,4 @@ anpa 0.13.0
 clap-stdin 1.0.0
 pgmq 0.33.7
 cpp_demangle 0.6.0
+ra_ap_rust-analyzer 0.0.374
