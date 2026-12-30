@@ -14,3 +14,4 @@ ra_ap_rust-analyzer 0.0.374
 agave-xdp-ebpf 4.5.2
 sp1-core-executor-runner-binary 6.10.0
 commit_verify 0.12.1
+proof-of-sql 0.131.2
