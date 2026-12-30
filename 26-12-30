@@ -13,3 +13,4 @@ systemd-manager 1.0.0
 fd 0.2.3
 cradle 0.2.2
 wl-screenrec 0.3.3
+cargo-spellcheck 0.15.7
