@@ -72,3 +72,4 @@ pgmq 0.33.7
 unleash-api-client 0.18.0
 monty-proto 1.7.0
 iroh-gossip 0.103.0
+jsonata-rs 0.16.1
