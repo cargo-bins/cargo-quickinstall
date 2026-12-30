@@ -56,6 +56,7 @@ jobs:
       # or more per 1000 packages to look up which have an attestation. The
       # two oldest have no digest to look up, so every run attests them.
       - name: List the packages without an attestation
+        timeout-minutes: 10
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '
             .[].assets[]
@@ -70,10 +71,12 @@ jobs:
               jq -nR '{subject_digests: [inputs], predicate_type: "provenance"}' > request
             page="?per_page=100"
             while [[ -n "$page" ]]; do
-              gh api "orgs/$GITHUB_REPOSITORY_OWNER/attestations/bulk-list$page" --input request > answer
+              # This version leaves the attestations themselves out.
+              gh api "orgs/$GITHUB_REPOSITORY_OWNER/attestations/bulk-list$page" --input request \
+                -H "X-GitHub-Api-Version: 2026-03-10" > answer
               jq -r '
-                .attestations_subject_digests | to_entries[] | select(.value | length > 0) | .key
-                | if type == "string" then . else error("unexpected answer") end' answer >> attested
+                .attestations_subject_digests | to_entries[]
+                | select(.value | length > 0) | .key | select(startswith("sha256:"))' answer >> attested
               page="$(jq -r '.page_info | select(.has_next) | "?per_page=100&after=\(.next | @uri)"' answer)"
             done
           done
