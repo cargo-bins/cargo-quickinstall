@@ -63,3 +63,4 @@ apollo-federation 2.19.2
 socketcan 4.0.0
 ducc-sys 0.1.2
 pgmq 0.33.7
+cpp_demangle 0.6.0
