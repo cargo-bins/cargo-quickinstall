@@ -5,7 +5,7 @@
 
 use guess_host_triple::guess_host_triple;
 use std::{
-    fs::File,
+    fs::{self, File},
     io::{Read, Seek, Write},
     path::Path,
     process,
@@ -361,6 +361,8 @@ pub fn do_dry_run_curl(
 
 fn untar(tarball: impl Into<process::Stdio>) -> Result<String, InstallError> {
     let bin_dir = get_cargo_bin_dir()?;
+    // Missing if Rust wasn't installed with rustup, and tar doesn't create it.
+    fs::create_dir_all(&bin_dir)?;
 
     let output = prepare_untar_cmd(&bin_dir)
         .stdin(tarball)

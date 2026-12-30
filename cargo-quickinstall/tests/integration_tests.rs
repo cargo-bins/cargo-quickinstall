@@ -9,8 +9,8 @@ use std::process;
 fn quickinstall_for_cargo_update() {
     let tmp_cargo_home_dir = mktemp::Temp::new_dir().unwrap();
 
+    // Not created, as it may be missing on a user's machine too.
     let tmp_cargo_bin_dir = tmp_cargo_home_dir.as_path().join("bin");
-    std::fs::create_dir(&tmp_cargo_bin_dir).unwrap();
 
     std::env::set_var("CARGO_HOME", tmp_cargo_home_dir.as_path());
 
