@@ -62,3 +62,4 @@ orc-rust 0.9.0
 deep_filter 0.2.5
 micromegas-perfetto 0.34.0
 lemmy_utils 0.19.22
+defguard_boringtun 0.7.3
