@@ -4,3 +4,4 @@ holochain_cli_bundle 0.7.3
 clap-stdin 1.0.0
 racer 2.2.2
 forc 0.73.1
+cradle 0.2.2
