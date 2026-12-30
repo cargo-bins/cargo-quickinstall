@@ -1,40 +1,46 @@
-use minisign_verify::{Error, PublicKey, Signature};
+use std::fmt::Display;
+
+use minisign_verify::{PublicKey, Signature, StreamVerifier};
 
 use crate::InstallError;
 
 /// The key in `minisign.pub`, which signs every tarball.
 pub(crate) const PUBLIC_KEY: &str = "RWTdnnab2pAka9OdwgCMYyOE66M/BlQoFWaJ/JjwcPV+f3n24IRTj97t";
 
-/// Checks that `signature` is for `tarball`, and for the name `file_name`.
+/// Checks that `signature` is for the data that `download` gives the
+/// verifier, and for the name `file_name`.
 ///
 /// Without the name, the signed tarball of another crate, version or target
 /// could be passed off as this one.
 pub(crate) fn verify_signature(
     public_key: &str,
     file_name: &str,
-    tarball: &[u8],
     signature: &str,
+    download: impl FnOnce(&mut StreamVerifier<'_>) -> Result<(), InstallError>,
 ) -> Result<(), InstallError> {
-    let is_for_file = || -> Result<bool, Error> {
-        let signature = Signature::decode(signature)?;
-        PublicKey::from_base64(public_key)?.verify(tarball, &signature, false)?;
-
-        // "timestamp:1798546114\tfile:foo-1.0.0-x86_64-apple-darwin.tar.gz\thashed"
-        Ok(signature
-            .trusted_comment()
-            .split('\t')
-            .any(|field| field.strip_prefix("file:") == Some(file_name)))
-    };
-
-    let reason = match is_for_file() {
-        Ok(true) => return Ok(()),
-        Ok(false) => "it is for a different file".to_string(),
-        Err(err) => err.to_string(),
-    };
-    Err(InstallError::InvalidSignature {
+    let invalid = |reason: &dyn Display| InstallError::InvalidSignature {
         file_name: file_name.to_string(),
-        reason,
-    })
+        reason: reason.to_string(),
+    };
+
+    let public_key = PublicKey::from_base64(public_key).map_err(|err| invalid(&err))?;
+    let signature = Signature::decode(signature).map_err(|err| invalid(&err))?;
+    let mut verifier = public_key
+        .verify_stream(&signature)
+        .map_err(|err| invalid(&err))?;
+
+    // "timestamp:1798546114\tfile:foo-1.0.0-x86_64-apple-darwin.tar.gz\thashed",
+    // which `finalize` checks too.
+    if !signature
+        .trusted_comment()
+        .split('\t')
+        .any(|field| field.strip_prefix("file:") == Some(file_name))
+    {
+        return Err(invalid(&"it is for a different file"));
+    }
+
+    download(&mut verifier)?;
+    verifier.finalize().map_err(|err| invalid(&err))
 }
 
 #[cfg(test)]
@@ -49,7 +55,11 @@ trusted comment: timestamp:1633700835\tfile:test\tprehashed
 wLMDjy9FLAuxZ3q4NlEvkgtyhrr0gtTu6KC4KBJdITbbOeAi1zBIYo0v4iTgt8jJpIidRJnp94ABQkJAgAooBQ==";
 
     fn is_valid(public_key: &str, file_name: &str, tarball: &[u8], signature: &str) -> bool {
-        match verify_signature(public_key, file_name, tarball, signature) {
+        let res = verify_signature(public_key, file_name, signature, |verifier| {
+            verifier.update(tarball);
+            Ok(())
+        });
+        match res {
             Ok(()) => true,
             Err(InstallError::InvalidSignature { .. }) => false,
             Err(err) => panic!("{}", err),

@@ -6,7 +6,7 @@
 use guess_host_triple::guess_host_triple;
 use std::{
     fs::File,
-    io::{Seek, Write},
+    io::{Read, Seek, Write},
     path::Path,
     process,
 };
@@ -192,11 +192,23 @@ fn curl_and_untar(url: &str) -> Result<String, InstallError> {
 
     // First, so that a missing package isn't asked for twice.
     let signature = curl_string(&format!("{url}.sig"))?;
-    let tarball = curl_bytes(url)?;
-    verify_signature(PUBLIC_KEY, file_name, &tarball, &signature)?;
-
     let mut file = tempfile()?;
-    file.write_all(&tarball)?;
+    verify_signature(PUBLIC_KEY, file_name, &signature, |verifier| {
+        let mut curl = curl(url)?;
+        let mut stdout = curl.stdout().take().unwrap();
+        let mut buf = vec![0; 64 * 1024];
+        loop {
+            let n = stdout.read(&mut buf)?;
+            if n == 0 {
+                break;
+            }
+            verifier.update(&buf[..n]);
+            file.write_all(&buf[..n])?;
+        }
+        curl.wait_with_output_checked_status().map(drop)
+    })?;
+
+    // Only now is it known to be the tarball that quickinstall signed.
     file.rewind()?;
     untar(file)
 }
@@ -335,7 +347,11 @@ pub fn do_dry_run_curl(
 
             Ok(format_curl_and_untar_cmd(url, &cargo_bin_dir))
         }
-        Err(err) if err.is_curl_404() && fallback => {
+        Err(err) if err.is_curl_404() => {
+            if !fallback {
+                return Err(InstallError::NoFallback(crate_details.clone()));
+            }
+
             let cargo_install_cmd = prepare_cargo_install_cmd(crate_details);
             Ok(format!("{}", cargo_install_cmd.formattable()))
         }

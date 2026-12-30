@@ -183,27 +183,25 @@ fn download_and_install_binstall(
         },
     );
     match res {
-        Err(err) if is_missing_package(&*err) => {}
-        res => return res,
+        Err(err) if matches!(err.downcast_ref(), Some(InstallError::NoFallback(_))) => {
+            install_binstall_from_upstream(&target, dry_run)
+        }
+        res => res,
     }
+}
 
+fn install_binstall_from_upstream(
+    target: &str,
+    dry_run: bool,
+) -> Result<(), Box<dyn std::error::Error + Send + Sync + 'static>> {
     if dry_run {
-        let shell_cmd = do_dry_run_download_and_install_binstall_from_upstream(&target)?;
+        let shell_cmd = do_dry_run_download_and_install_binstall_from_upstream(target)?;
         println!("{shell_cmd}");
     } else {
         println!("Quickinstall has no package of cargo-binstall, fallback to upstream");
-        download_and_install_binstall_from_upstream(&target)?;
+        download_and_install_binstall_from_upstream(target)?;
     }
     Ok(())
-}
-
-fn is_missing_package(err: &(dyn std::error::Error + Send + Sync + 'static)) -> bool {
-    match err.downcast_ref::<InstallError>() {
-        Some(InstallError::NoFallback(_)) => true,
-        // From a dry run.
-        Some(err) => err.is_curl_404(),
-        None => false,
-    }
 }
 
 enum BinstallMode {
