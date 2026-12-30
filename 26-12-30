@@ -11,3 +11,4 @@ iroh-gossip 0.103.0
 jsonata-rs 0.16.1
 ringo-phone 0.17.0
 apollo-federation 2.19.2
+liteparse 2.26.0
