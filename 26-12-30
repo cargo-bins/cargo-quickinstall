@@ -5,3 +5,4 @@ running-process 4.10.22
 bp-core 0.12.0
 forc 0.73.1
 cargo-spellcheck 0.15.7
+io-pim-discovery 0.15.0
