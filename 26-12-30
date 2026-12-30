@@ -8,3 +8,4 @@ proof-of-sql 0.131.2
 winpty-rs 1.0.8
 apollo-federation 2.19.2
 lance 15.0.0
+ostool 0.35.0
