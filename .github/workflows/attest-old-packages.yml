@@ -53,7 +53,7 @@ jobs:
       # built, and one with only a signature may be forged with a leaked key.
       #
       # It takes 1 request per 100 releases (--paginate gets all pages), and 1
-      # or more per 1000 packages to look up which have an attestation. The
+      # per 100 packages to look up which have an attestation. The
       # two oldest have no digest to look up, so every run attests them.
       - name: List the packages without an attestation
         timeout-minutes: 10
@@ -64,22 +64,19 @@ jobs:
             | select(.created_at < "2026-12-29T11:10")
             | "\(.digest) \(.name) \(.browser_download_url)"' > all
 
-          touch attested
-          split -l 1000 all lookup.
+          split -l 100 -a 3 all lookup.
           for lookup in lookup.*; do
             sed -n 's/^\(sha256:[^ ]*\) .*/\1/p' "$lookup" |
               jq -nR '{subject_digests: [inputs], predicate_type: "provenance"}' > request
-            page="?per_page=100"
-            while [[ -n "$page" ]]; do
-              # This version leaves the attestations themselves out.
-              gh api "orgs/$GITHUB_REPOSITORY_OWNER/attestations/bulk-list$page" --input request \
-                -H "X-GitHub-Api-Version: 2026-03-10" > answer
-              jq -r '
-                .attestations_subject_digests | to_entries[]
-                | select(.value | length > 0) | .key | select(startswith("sha256:"))' answer >> attested
-              page="$(jq -r '.page_info | select(.has_next) | "?per_page=100&after=\(.next | @uri)"' answer)"
-            done
-          done
+            # A 404 means that none of them has one. This version leaves the
+            # attestations themselves out.
+            gh api "orgs/$GITHUB_REPOSITORY_OWNER/attestations/bulk-list?per_page=100" --input request \
+              -H "X-GitHub-Api-Version: 2026-03-10" > answer || grep -q '"status": *"404"' answer
+            jq -r '
+              if .status == "404" then {} else .attestations_subject_digests end
+              | to_entries[] | select(.value | length > 0)
+              | .key | select(startswith("sha256:"))' answer
+          done > attested
 
           # grep fails if there is nothing left.
           grep -vFf attested all > missing || true
