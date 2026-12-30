@@ -14,3 +14,4 @@ jsonata-rs 0.16.1
 ec2_instance_metadata 0.3.0
 autumn-web 0.12.0
 process_viewer 0.5.11
+text-diff 0.4.0
