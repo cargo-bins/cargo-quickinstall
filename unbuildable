@@ -64,3 +64,4 @@ socketcan 4.0.0
 ducc-sys 0.1.2
 pgmq 0.33.7
 cpp_demangle 0.6.0
+xet-data 1.8.2
