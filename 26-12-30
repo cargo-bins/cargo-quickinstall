@@ -2,3 +2,4 @@ papyrus_storage 0.3.0
 netscanner 0.7.4
 holochain_cli_bundle 0.7.3
 clap-stdin 1.0.0
+racer 2.2.2
