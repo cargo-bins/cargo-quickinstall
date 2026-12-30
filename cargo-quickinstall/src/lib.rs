@@ -10,7 +10,7 @@ use std::{
     path::Path,
     process,
 };
-use tempfile::{tempfile, NamedTempFile};
+use tempfile::NamedTempFile;
 use tinyjson::JsonValue;
 
 pub mod install_error;
@@ -22,6 +22,9 @@ pub use command_ext::{ChildWithCommand, CommandExt, CommandFormattable};
 
 mod json_value_ext;
 pub use json_value_ext::{JsonExtError, JsonKey, JsonValueExt};
+
+mod attestation;
+use attestation::verify_attestation;
 
 mod signature;
 use signature::{verify_signature, PUBLIC_KEY};
@@ -192,7 +195,7 @@ fn curl_and_untar(url: &str) -> Result<String, InstallError> {
 
     // First, so that a missing package isn't asked for twice.
     let signature = curl_string(&format!("{url}.sig"))?;
-    let mut file = tempfile()?;
+    let mut file = NamedTempFile::new()?;
     verify_signature(PUBLIC_KEY, file_name, &signature, |verifier| {
         let mut curl = curl(url)?;
         let mut stdout = curl.stdout().take().unwrap();
@@ -208,9 +211,11 @@ fn curl_and_untar(url: &str) -> Result<String, InstallError> {
         curl.wait_with_output_checked_status().map(drop)
     })?;
 
+    verify_attestation(file_name, file.path())?;
+
     // Only now is it known to be the tarball that quickinstall signed.
     file.rewind()?;
-    untar(file)
+    untar(file.into_file())
 }
 
 pub fn get_latest_version(crate_name: &str) -> Result<String, InstallError> {

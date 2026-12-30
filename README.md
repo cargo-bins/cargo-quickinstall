@@ -51,6 +51,8 @@ minisign -V -p minisign.pub -m ripgrep-16.0.0-aarch64-apple-darwin.tar.gz -x rip
 
 The `file:` it prints must be the name of the package you asked for.
 
+If the [GitHub CLI](https://cli.github.com/) is installed and logged in, `cargo-quickinstall` also checks the package's [GitHub attestation](https://docs.github.com/en/actions/concepts/security/artifact-attestations). It goes on with the signature alone if there is none, as for packages built before 2026-12-29, or if GitHub or Sigstore can't be reached.
+
 `cargo-quickinstall` can't check `cargo-binstall` itself if quickinstall has no package of its newest version for your target (yet): it then downloads the official one.
 
 ## Supported targets

@@ -195,6 +195,14 @@ jobs:
           cargo quickinstall -V
           cargo install-update -V
 
+      - name: Test checking the GitHub attestation
+        run: |
+          set -euxo pipefail
+          output="$(cargo run -- --no-binstall cargo-quickinstall@0.3.58)"
+          grep -F "Verified the GitHub attestation of cargo-quickinstall-0.3.58" <<<"$output"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
   # Dummy job to have a stable name for the "all tests pass" requirement
   automated-tests-pass:
     name: automated tests pass

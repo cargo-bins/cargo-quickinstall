@@ -29,8 +29,8 @@ pub(crate) fn verify_signature(
         .verify_stream(&signature)
         .map_err(|err| invalid(&err))?;
 
-    // "timestamp:1798546114\tfile:foo-1.0.0-x86_64-apple-darwin.tar.gz\thashed",
-    // which `finalize` checks too.
+    // "timestamp:1798546114\tfile:foo-1.0.0-x86_64-apple-darwin.tar.gz\thashed".
+    // `finalize` checks that this comment is signed too.
     if !signature
         .trusted_comment()
         .split('\t')
