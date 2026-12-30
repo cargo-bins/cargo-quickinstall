@@ -1,3 +1,4 @@
 tree-sitter-cli 0.27.3
 monty-proto 1.7.0
 systemd-manager 1.0.0
+bevy_brp_mcp 0.24.1
