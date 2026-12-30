@@ -44,8 +44,8 @@ jobs:
       #
       # This takes about 280 of the 1000 requests an hour that GITHUB_TOKEN
       # has. A lookup returns at most 100 attestations, so it asks for 50
-      # packages: some may have two. GitHub has no digest for files from before
-      # June 2025, so those are left out too.
+      # packages: some may have two. The two oldest packages (rattler-build
+      # 0.27.0 for macOS) are left out too, as GitHub has no digest for them.
       - name: List the packages without an attestation
         id: list
         run: |
@@ -117,19 +117,20 @@ jobs:
           sudo apt-get install -y --no-install-recommends minisign
 
       # The signed comment holds the file name, so that a package can't pass
-      # for another one.
+      # for another one. One replaced since it was listed is refused.
       - name: Check the signatures
         run: |
           failed=0
-          while read -r _ name url; do
+          while read -r digest name url; do
             if curl -fsSL --retry 3 -o package "$url" &&
+              [[ "sha256:$(sha256sum < package)" == "$digest  -" ]] &&
               curl -fsSL --retry 3 -o package.sig "$url.sig" &&
               comment="$(minisign -VQ -p minisign.pub -m package -x package.sig)" &&
               [[ "$comment"$'\t' == *$'\t'"file:$name"$'\t'* ]]
             then
-              echo "$(sha256sum < package | cut -d ' ' -f 1)  $name" >> checked
+              echo "${digest#sha256:}  $name" >> checked
             else
-              echo "::error::$name can't be downloaded or has no valid signature"
+              echo "::error::$name can't be downloaded, has changed or has no valid signature"
               failed=1
             fi
           done < "batches/$BATCH"
