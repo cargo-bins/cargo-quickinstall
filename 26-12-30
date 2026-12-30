@@ -5,3 +5,4 @@ racer 2.2.2
 ra_ap_rust-analyzer 0.0.374
 agave-xdp-ebpf 4.5.2
 holochain_cli_bundle 0.7.3
+rust-bert 0.23.0
