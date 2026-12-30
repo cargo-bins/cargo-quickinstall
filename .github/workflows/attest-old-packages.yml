@@ -1,6 +1,6 @@
 # Packages built before build-package.yml made GitHub attestations have only a
-# minisign signature. This makes attestations for them. Delete it once all
-# have one: a second run would attest them again.
+# minisign signature. This makes attestations for the ones that have none yet.
+# Delete it once all have one.
 #
 # Such an attestation doesn't say how a package was built, only that its
 # signature and file name were valid when this ran. It is still marked as SLSA
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       batches:
-        description: How many batches of 250 packages to attest, 50 are all of them
+        description: How many batches of 250 packages to attest, 50 are enough for all
         type: number
         default: 1
 
@@ -34,6 +34,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read # list the releases
+      attestations: read # look up which packages have one
     outputs:
       batches: ${{ steps.check.outputs.batches }}
     steps:
@@ -50,21 +51,44 @@ jobs:
 
       # Newer packages are left out: they got an attestation when they were
       # built, and one with only a signature may be forged with a leaked key.
-      - name: List the packages
+      #
+      # It takes 1 request per 100 releases (--paginate gets all pages), and 1
+      # or more per 1000 packages to look up which have an attestation. The
+      # two oldest have no digest to look up, so every run attests them.
+      - name: List the packages without an attestation
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '
             .[].assets[]
             | select(.state == "uploaded" and (.name | endswith(".tar.gz")))
             | select(.created_at < "2026-12-29T11:10")
             | "\(.digest) \(.name) \(.browser_download_url)"' > all
-          head -n "$((BATCHES * 250))" all > packages
+
+          touch attested
+          split -l 1000 all lookup.
+          for lookup in lookup.*; do
+            sed -n 's/^\(sha256:[^ ]*\) .*/\1/p' "$lookup" |
+              jq -nR '{subject_digests: [inputs], predicate_type: "provenance"}' > request
+            page="?per_page=100"
+            while [[ -n "$page" ]]; do
+              gh api "orgs/$GITHUB_REPOSITORY_OWNER/attestations/bulk-list$page" --input request > answer
+              jq -r '
+                .attestations_subject_digests | to_entries[] | select(.value | length > 0) | .key
+                | if type == "string" then . else error("unexpected answer") end' answer >> attested
+              page="$(jq -r '.page_info | select(.has_next) | "?per_page=100&after=\(.next | @uri)"' answer)"
+            done
+          done
+
+          # grep fails if there is nothing left.
+          grep -vFf attested all > missing || true
+          echo "$(wc -l < missing) of $(wc -l < all) packages have no attestation"
+          head -n "$((BATCHES * 250))" missing > packages
         env:
           BATCHES: ${{ inputs.batches }}
           GH_TOKEN: ${{ github.token }}
 
       # The signed comment holds the file name, so that a package can't pass
       # for another one. One replaced since it was listed is refused, but the
-      # two oldest have no digest. If any package is bad, none is attested.
+      # two oldest have no digest for that. If any package is bad, none is attested.
       - name: Check the signatures
         id: check
         run: |
