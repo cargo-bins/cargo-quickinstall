@@ -2,3 +2,4 @@ papyrus_storage 0.3.0
 socketcan 4.0.0
 ncgopher 0.8.0
 mdfried 0.22.8
+ducc-sys 0.1.2

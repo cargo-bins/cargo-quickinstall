@@ -61,3 +61,4 @@ industrial-io 0.6.1
 decmpfs 0.1.5
 apollo-federation 2.19.2
 socketcan 4.0.0
+ducc-sys 0.1.2
