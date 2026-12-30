@@ -12,3 +12,4 @@ sp1-core-executor-runner-binary 6.10.0
 uefisettings 0.1.6
 wol-rs 1.1.0
 process_viewer 0.5.11
+holochain 0.7.3
