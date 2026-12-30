@@ -16,3 +16,4 @@ sp1-core-executor-runner-binary 6.10.0
 commit_verify 0.12.1
 proof-of-sql 0.131.2
 winpty-rs 1.0.8
+re_query 0.47.0

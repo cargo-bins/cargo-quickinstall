@@ -65,3 +65,4 @@ cpp_demangle 0.6.0
 ra_ap_rust-analyzer 0.0.374
 agave-xdp-ebpf 4.5.2
 commit_verify 0.12.1
+re_query 0.47.0
