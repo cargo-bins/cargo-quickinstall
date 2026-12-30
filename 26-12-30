@@ -11,3 +11,4 @@ soroban-cli 30.1.0
 jsonata-rs 0.16.1
 lance 15.0.0
 ostool 0.35.0
+aluvm 0.12.0
