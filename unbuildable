@@ -60,3 +60,4 @@ binstall 0.2.0
 dotenv-flow 0.16.2
 h3o 0.12.0
 wasm_split_cli_support 0.2.5
+bp-core 0.12.0
