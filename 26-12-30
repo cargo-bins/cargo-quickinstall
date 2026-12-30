@@ -24,3 +24,4 @@ commit_verify 0.12.1
 winpty-rs 1.0.8
 jsonata-rs 0.16.1
 faktory 0.13.1
+iroh-gossip 0.103.0
