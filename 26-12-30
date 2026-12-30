@@ -16,3 +16,4 @@ aluvm 0.12.0
 ratex-svg 0.1.16
 orc-rust 0.9.0
 deno 2.9.10
+diesel_cli 2.2.6
