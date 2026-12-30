@@ -84,3 +84,4 @@ agave-xdp-ebpf 4.5.2
 io-pim-discovery 0.15.0
 roblox_install 1.2.0
 apollo-federation 2.19.2
+jsonata-rs 0.16.1
