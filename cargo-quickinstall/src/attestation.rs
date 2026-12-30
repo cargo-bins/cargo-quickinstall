@@ -1,4 +1,5 @@
 use std::{
+    io::ErrorKind,
     path::Path,
     process::{Command, Stdio},
 };
@@ -8,6 +9,13 @@ use crate::InstallError;
 /// Requires that a workflow of quickinstall's repository attested `tarball`,
 /// if the GitHub CLI is there to check that.
 pub(crate) fn verify_attestation(file_name: &str, tarball: &Path) -> Result<(), InstallError> {
+    let refuse = |reason| {
+        Err(InstallError::InvalidSignature {
+            file_name: file_name.to_string(),
+            reason,
+        })
+    };
+
     let gh = Command::new("gh")
         .args(["attestation", "verify"])
         .arg(tarball)
@@ -19,7 +27,8 @@ pub(crate) fn verify_attestation(file_name: &str, tarball: &Path) -> Result<(), 
         .spawn();
     let gh = match gh {
         Ok(gh) => gh,
-        Err(_) => return Ok(()),
+        Err(err) if err.kind() == ErrorKind::NotFound => return Ok(()),
+        Err(err) => return refuse(format!("can't run gh to check its attestation: {err}")),
     };
     // It takes a few seconds, and gh has no timeout.
     println!("Checking the GitHub attestation of {file_name}");
@@ -37,9 +46,9 @@ pub(crate) fn verify_attestation(file_name: &str, tarball: &Path) -> Result<(), 
         println!("Skipped it, as gh is too old");
         Ok(())
     } else {
-        Err(InstallError::InvalidSignature {
-            file_name: file_name.to_string(),
-            reason: format!("gh can't verify its GitHub attestation: {}", stderr.trim()),
-        })
+        refuse(format!(
+            "gh can't verify its GitHub attestation: {}",
+            stderr.trim()
+        ))
     }
 }
