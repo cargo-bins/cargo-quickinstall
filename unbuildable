@@ -67,3 +67,4 @@ quick-junit 0.9.0
 defguard_boringtun 0.7.3
 anpa 0.13.0
 cradle 0.2.2
+datafusion 56.1.0
