@@ -1,5 +1,4 @@
 use std::{
-    env,
     io::ErrorKind,
     path::Path,
     process::{Command, Stdio},
@@ -28,9 +27,9 @@ pub(crate) fn verify_attestation(file_name: &str, tarball: &Path) -> Result<(), 
         .spawn();
     let gh = match gh {
         Ok(gh) => gh,
-        Err(err) if err.kind() == ErrorKind::NotFound || (cfg!(unix) && !gh_in_path()) => {
-            return Ok(())
-        }
+        Err(err) if err.kind() == ErrorKind::NotFound => return Ok(()),
+        #[cfg(unix)]
+        Err(_) if !gh_in_path() => return Ok(()),
         Err(err) => return refuse(format!("can't run gh to check its attestation: {err}")),
     };
     // It takes a few seconds, and gh has no timeout.
@@ -56,9 +55,16 @@ pub(crate) fn verify_attestation(file_name: &str, tarball: &Path) -> Result<(), 
     }
 }
 
-/// A PATH entry that can't be read makes a missing gh fail with another error
-/// than `NotFound` on Linux.
+/// Whether PATH has an executable gh. Without one, running it can fail with
+/// another error than `NotFound`, e.g. if a PATH entry can't be read.
+#[cfg(unix)]
 fn gh_in_path() -> bool {
-    env::var_os("PATH")
-        .is_some_and(|path| env::split_paths(&path).any(|dir| dir.join("gh").is_file()))
+    use std::os::unix::fs::PermissionsExt;
+
+    let is_executable = |dir: std::path::PathBuf| {
+        dir.join("gh")
+            .metadata()
+            .is_ok_and(|gh| gh.is_file() && gh.permissions().mode() & 0o111 != 0)
+    };
+    std::env::var_os("PATH").is_some_and(|path| std::env::split_paths(&path).any(is_executable))
 }
