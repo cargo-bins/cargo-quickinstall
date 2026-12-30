@@ -6,3 +6,4 @@ bp-core 0.12.0
 forc 0.73.1
 cargo-spellcheck 0.15.7
 io-pim-discovery 0.15.0
+z3tracer 0.11.2
