@@ -71,8 +71,8 @@ jobs:
           check() {
             digest="$1" name="$2" url="$3"
             package="$(mktemp)"
-            if curl -fsSL --retry 5 -o "$package" "$url" &&
-              curl -fsSL --retry 5 -o "$package.sig" "$url.sig" &&
+            if curl -fsSL --fail-early --retry 5 --retry-all-errors --speed-time 30 \
+              -o "$package" "$url" -o "$package.sig" "$url.sig" &&
               sha256="$(sha256sum < "$package" | cut -d ' ' -f 1)" &&
               [[ "$digest" == null || "$digest" == "sha256:$sha256" ]] &&
               comment="$(minisign -VQ -p minisign.pub -m "$package" -x "$package.sig")" &&
