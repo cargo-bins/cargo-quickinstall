@@ -8,3 +8,4 @@ holochain_cli_bundle 0.7.3
 rust-bert 0.23.0
 io-pim-discovery 0.15.0
 roblox_install 1.2.0
+apollo-federation 2.19.2
