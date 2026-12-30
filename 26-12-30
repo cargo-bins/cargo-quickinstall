@@ -11,3 +11,4 @@ roblox_install 1.2.0
 apollo-federation 2.19.2
 z3tracer 0.11.2
 jsonata-rs 0.16.1
+ec2_instance_metadata 0.3.0
