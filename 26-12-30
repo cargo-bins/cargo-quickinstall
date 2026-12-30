@@ -2,3 +2,4 @@ defguard_boringtun 0.7.3
 liteparse 2.26.0
 holochain_cli_bundle 0.7.3
 lean-tui 1.2.0
+cpp_demangle 0.6.0

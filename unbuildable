@@ -66,3 +66,4 @@ ra_ap_rust-analyzer 0.0.374
 unleash-api-client 0.18.0
 quick-junit 0.9.0
 defguard_boringtun 0.7.3
+cpp_demangle 0.6.0
