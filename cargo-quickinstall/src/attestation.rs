@@ -1,4 +1,5 @@
 use std::{
+    env,
     io::ErrorKind,
     path::Path,
     process::{Command, Stdio},
@@ -27,7 +28,9 @@ pub(crate) fn verify_attestation(file_name: &str, tarball: &Path) -> Result<(), 
         .spawn();
     let gh = match gh {
         Ok(gh) => gh,
-        Err(err) if err.kind() == ErrorKind::NotFound => return Ok(()),
+        Err(err) if err.kind() == ErrorKind::NotFound || (cfg!(unix) && !gh_in_path()) => {
+            return Ok(())
+        }
         Err(err) => return refuse(format!("can't run gh to check its attestation: {err}")),
     };
     // It takes a few seconds, and gh has no timeout.
@@ -51,4 +54,11 @@ pub(crate) fn verify_attestation(file_name: &str, tarball: &Path) -> Result<(), 
             stderr.trim()
         ))
     }
+}
+
+/// A PATH entry that can't be read makes a missing gh fail with another error
+/// than `NotFound` on Linux.
+fn gh_in_path() -> bool {
+    env::var_os("PATH")
+        .is_some_and(|path| env::split_paths(&path).any(|dir| dir.join("gh").is_file()))
 }
