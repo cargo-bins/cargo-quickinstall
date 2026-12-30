@@ -17,3 +17,4 @@ cargo-spellcheck 0.15.7
 industrial-io 0.6.1
 sha1collisiondetection 0.4.0
 rust-bert 0.23.0
+quick-junit 0.10.0
