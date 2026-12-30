@@ -21,3 +21,4 @@ quick-junit 0.10.0
 ringo-phone 0.17.0
 io-pim-discovery 0.15.0
 commit_verify 0.12.1
+winpty-rs 1.0.8
