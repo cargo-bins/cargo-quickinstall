@@ -76,3 +76,4 @@ jsonata-rs 0.16.1
 apollo-federation 2.19.2
 aluvm 0.12.0
 ratex-svg 0.1.16
+orc-rust 0.9.0
