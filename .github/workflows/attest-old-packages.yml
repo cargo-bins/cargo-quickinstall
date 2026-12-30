@@ -1,0 +1,155 @@
+# Packages built before build-package.yml made GitHub attestations have only a
+# minisign signature. This makes attestations for the ones that have none yet.
+# Delete it once all have one.
+#
+# Such an attestation doesn't say how a package was built, only that its
+# signature and file name were valid when this ran. It is still marked as SLSA
+# provenance, as clients accept nothing else, but it names this workflow, not
+# build-package.yml, and `gh attestation verify --cert-identity` can tell the
+# two apart.
+name: Attest old packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      batches:
+        description: How many batches of 250 packages to attest, 50 are enough for all
+        type: number
+        default: 1
+
+permissions: {}
+
+concurrency: attest-old-packages
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    name: Check
+    # The attestations name the branch.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read # list the releases
+      attestations: read # look up which packages have one
+    outputs:
+      batches: ${{ steps.check.outputs.batches }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: minisign.pub
+          sparse-checkout-cone-mode: false
+
+      - name: Install minisign
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends minisign
+
+      # Newer packages are left out: they got an attestation when they were
+      # built, and one with only a signature may be forged with a leaked key.
+      #
+      # It takes 1 request per 100 releases (--paginate gets all pages), and 1
+      # or more per 1000 packages to look up which have an attestation. The
+      # two oldest have no digest to look up, so every run attests them.
+      - name: List the packages without an attestation
+        timeout-minutes: 10
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '
+            .[].assets[]
+            | select(.state == "uploaded" and (.name | endswith(".tar.gz")))
+            | select(.created_at < "2026-12-29T11:10")
+            | "\(.digest) \(.name) \(.browser_download_url)"' > all
+
+          touch attested
+          split -l 1000 all lookup.
+          for lookup in lookup.*; do
+            sed -n 's/^\(sha256:[^ ]*\) .*/\1/p' "$lookup" |
+              jq -nR '{subject_digests: [inputs], predicate_type: "provenance"}' > request
+            page="?per_page=100"
+            while [[ -n "$page" ]]; do
+              # This version leaves the attestations themselves out.
+              gh api "orgs/$GITHUB_REPOSITORY_OWNER/attestations/bulk-list$page" --input request \
+                -H "X-GitHub-Api-Version: 2026-03-10" > answer
+              jq -r '
+                .attestations_subject_digests | to_entries[]
+                | select(.value | length > 0) | .key | select(startswith("sha256:"))' answer >> attested
+              page="$(jq -r '.page_info | select(.has_next) | "?per_page=100&after=\(.next | @uri)"' answer)"
+            done
+          done
+
+          # grep fails if there is nothing left.
+          grep -vFf attested all > missing || true
+          echo "$(wc -l < missing) of $(wc -l < all) packages have no attestation"
+          head -n "$((BATCHES * 250))" missing > packages
+        env:
+          BATCHES: ${{ inputs.batches }}
+          GH_TOKEN: ${{ github.token }}
+
+      # The signed comment holds the file name, so that a package can't pass
+      # for another one. One replaced since it was listed is refused, but the
+      # two oldest have no digest for that. If any package is bad, none is attested.
+      - name: Check the signatures
+        id: check
+        run: |
+          check() {
+            digest="$1" name="$2" url="$3"
+            package="$(mktemp)"
+            if curl -fsSL --fail-early --retry 5 --retry-all-errors --speed-time 30 \
+              -o "$package" "$url" -o "$package.sig" "$url.sig" &&
+              sha256="$(sha256sum < "$package" | cut -d ' ' -f 1)" &&
+              [[ "$digest" == null || "$digest" == "sha256:$sha256" ]] &&
+              comment="$(minisign -VQ -p minisign.pub -m "$package" -x "$package.sig")" &&
+              [[ "$comment"$'\t' == *$'\t'"file:$name"$'\t'* ]]
+            then
+              echo "$sha256  $name"
+              rm "$package" "$package.sig"
+            else
+              echo "::error::$name can't be downloaded, has changed or has no valid signature" >&2
+              exit 1
+            fi
+          }
+          export -f check
+          xargs -P 24 -n 3 bash -c 'check "$@"' _ < packages > checked
+
+          mkdir batches
+          split -l 250 checked batches/
+          echo "batches=$(find batches -type f -printf '%f\n' | sort | jq -cnR '[inputs]')" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the batches
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: batches
+          path: batches
+          if-no-files-found: error
+
+  # Every client downloads the whole batch's attestation, so a batch is far
+  # below the action's limit of 1024.
+  attest:
+    name: Attest
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write # get the attestation's short-lived signing certificate
+      attestations: write # upload the attestation
+    strategy:
+      fail-fast: false
+      # The runners are shared with the builds.
+      max-parallel: 10
+      matrix:
+        batch: ${{ fromJSON(needs.check.outputs.batches) }}
+    steps:
+      - name: Download the batches
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: batches
+          path: batches
+
+      - name: Attest the packages
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: batches/${{ matrix.batch }}

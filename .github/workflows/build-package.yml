@@ -267,12 +267,8 @@ jobs:
       # exists for this step. Check it with:
       #   gh attestation verify <tarball> --repo cargo-bins/cargo-quickinstall \
       #     --cert-identity https://github.com/cargo-bins/cargo-quickinstall/.github/workflows/build-package.yml@refs/heads/main
-      #
-      # No client needs it yet, so an outage of Sigstore must not stop the
-      # builds. The selfbuild on main still fails if this step breaks.
       - name: Attest the tarball
         if: steps.tarball.outputs.found == 'true'
-        continue-on-error: ${{ github.ref == 'refs/heads/builds' }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: ${{ env.BUILD_ARCHIVE }}
