@@ -6,3 +6,4 @@ az-tdx-vtpm 0.8.2
 wl-screenrec 0.3.3
 cradle 0.2.2
 datafusion 56.1.0
+lemmy_utils 0.19.22

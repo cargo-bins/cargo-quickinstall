@@ -68,3 +68,4 @@ defguard_boringtun 0.7.3
 anpa 0.13.0
 cradle 0.2.2
 datafusion 56.1.0
+lemmy_utils 0.19.22
