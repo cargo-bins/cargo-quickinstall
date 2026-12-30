@@ -8,3 +8,4 @@ cpp_demangle 0.6.0
 autumn-web 0.12.0
 xet-data 1.8.2
 soroban-cli 30.1.0
+jsonata-rs 0.16.1
