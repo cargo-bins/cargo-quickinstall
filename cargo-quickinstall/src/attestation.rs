@@ -1,71 +1,45 @@
-use std::{fs, path::Path, process::Stdio};
-use tempfile::tempdir;
+use std::{
+    path::Path,
+    process::{Command, Stdio},
+};
 
-use crate::{CommandExt, InstallError};
+use crate::InstallError;
 
-/// Checks that a workflow of quickinstall's repository attested `tarball`,
-/// if the GitHub CLI is there and gets an attestation.
-///
-/// Packages built before 2026-12-29 have none, so it is not required.
+/// Requires that a workflow of quickinstall's repository attested `tarball`,
+/// if the GitHub CLI is there to check that.
 pub(crate) fn verify_attestation(file_name: &str, tarball: &Path) -> Result<(), InstallError> {
-    let dir = tempdir()?;
-    let gh_attestation = |subcommand| {
-        let mut cmd = std::process::Command::new("gh");
-        cmd.args(["attestation", subcommand, "--hostname", "github.com"])
-            .current_dir(dir.path())
-            .stdin(Stdio::null());
-        cmd
-    };
-    let repo = ["--repo", "cargo-bins/cargo-quickinstall"];
-
-    // `verify` alone fails in the same way for an invalid attestation as if
-    // there is none, or gh isn't logged in or can't reach a server. So what it
-    // needs from the network is downloaded first, and may be missing.
-    let download = gh_attestation("download")
+    let gh = Command::new("gh")
+        .args(["attestation", "verify"])
         .arg(tarball)
-        .args(repo)
+        .args(["--repo", "cargo-bins/cargo-quickinstall"])
+        .args(["--hostname", "github.com"])
+        .stdin(Stdio::null())
         .stdout(Stdio::null())
-        .stderr(Stdio::null())
+        .stderr(Stdio::piped())
         .spawn();
-    match download {
-        Ok(mut download) => {
-            println!("Looking for a GitHub attestation of {file_name}");
-            download.wait()?;
-        }
+    let gh = match gh {
+        Ok(gh) => gh,
         Err(_) => return Ok(()),
-    }
-    // Some versions of gh leave other files here too.
-    let bundle = fs::read_dir(dir.path())?
-        .flatten()
-        .map(|entry| entry.path())
-        .find(|path| path.extension() == Some("jsonl".as_ref()));
-    let bundle = match bundle {
-        Some(bundle) => bundle,
-        None => return Ok(()),
     };
+    // It takes a few seconds, and gh has no timeout.
+    println!("Checking the GitHub attestation of {file_name}");
+    let output = gh.wait_with_output()?;
+    let stderr = String::from_utf8_lossy(&output.stderr);
 
-    let trusted_root = match gh_attestation("trusted-root").output_checked_status() {
-        Ok(output) => output.stdout,
-        Err(err) => {
-            println!("Can't check the GitHub attestation: {err}");
-            return Ok(());
-        }
-    };
-    let trusted_root_path = dir.path().join("trusted_root");
-    fs::write(&trusted_root_path, trusted_root)?;
-
-    gh_attestation("verify")
-        .arg(tarball)
-        .args(repo)
-        .arg("--bundle")
-        .arg(bundle)
-        .arg("--custom-trusted-root")
-        .arg(trusted_root_path)
-        .output_checked_status()
-        .map_err(|err| InstallError::InvalidSignature {
+    if output.status.success() {
+        println!("Verified the GitHub attestation of {file_name}");
+        Ok(())
+    // gh's exit code if it isn't logged in.
+    } else if output.status.code() == Some(4) {
+        println!("Skipped it, as gh isn't logged in");
+        Ok(())
+    } else if stderr.starts_with("unknown command") || stderr.starts_with("unknown flag") {
+        println!("Skipped it, as gh is too old");
+        Ok(())
+    } else {
+        Err(InstallError::InvalidSignature {
             file_name: file_name.to_string(),
-            reason: format!("its GitHub attestation is invalid\n{err}"),
-        })?;
-    println!("Verified the GitHub attestation of {file_name}");
-    Ok(())
+            reason: format!("gh can't verify its GitHub attestation: {}", stderr.trim()),
+        })
+    }
 }
