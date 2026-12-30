@@ -10,3 +10,4 @@ sha1collisiondetection 0.4.0
 ra_ap_rust-analyzer 0.0.374
 sp1-core-executor-runner-binary 6.10.0
 uefisettings 0.1.6
+wol-rs 1.1.0
