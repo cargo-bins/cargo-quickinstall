@@ -74,3 +74,4 @@ faktory 0.13.1
 sux 0.15.7
 dotenv-flow 0.16.2
 fast-mvt 0.8.1
+tracing-durations-export 0.3.5
