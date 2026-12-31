@@ -97,3 +97,4 @@ wol-rs 1.1.0
 zip-extensions 0.14.1
 sux 0.15.7
 rust_iso3166 0.2.0
+borsh 1.9.0
