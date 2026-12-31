@@ -72,3 +72,4 @@ xet-data 1.8.2
 apollo-federation 2.19.2
 faktory 0.13.1
 sux 0.15.7
+dotenv-flow 0.16.2
