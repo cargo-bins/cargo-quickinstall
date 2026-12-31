@@ -94,3 +94,4 @@ dotenv-flow 0.16.2
 nvim-rs 0.10.0
 install 0.0.0
 ferrous-opencc 0.4.0
+target-triple 2.0.0

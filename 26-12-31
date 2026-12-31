@@ -12,3 +12,4 @@ dbus-codegen 0.12.0
 autumn-web 0.12.0
 alsa-sys 0.6.1
 ferrous-opencc 0.4.0
+target-triple 2.0.0
