@@ -16,3 +16,4 @@ target-triple 2.0.0
 schemafy 0.6.0
 elf2uf2-rs 2.2.0
 lazybar 0.9.0
+tracexec 1.0.0
