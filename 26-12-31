@@ -1,3 +1,4 @@
 sux 0.15.7
 dotenv-flow 0.16.2
 socketcan 4.0.0
+fast-mvt 0.8.1
