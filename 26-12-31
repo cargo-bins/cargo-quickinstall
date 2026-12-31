@@ -9,3 +9,4 @@ laminar 0.5.0
 ratatui-image 12.0.0
 remove_dir_all 1.0.0
 sea-streamer-file 0.5.2
+nvim-rs 0.10.0
