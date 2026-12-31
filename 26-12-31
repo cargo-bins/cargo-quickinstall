@@ -9,3 +9,4 @@ papyrus_storage 0.3.0
 project_init 3.1.23
 solana-keygen 4.5.2
 mise 2026.12.23
+crc-fast 1.10.0
