@@ -14,3 +14,4 @@ alsa-sys 0.6.1
 ferrous-opencc 0.4.0
 target-triple 2.0.0
 schemafy 0.6.0
+elf2uf2-rs 2.2.0
