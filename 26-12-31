@@ -2,3 +2,4 @@ zip-extensions 0.14.1
 gix-filter 0.37.0
 sux 0.15.7
 rust_iso3166 0.2.0
+opencv-binding-generator 0.108.0
