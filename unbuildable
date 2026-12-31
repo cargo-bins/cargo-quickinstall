@@ -95,3 +95,4 @@ nvim-rs 0.10.0
 install 0.0.0
 ferrous-opencc 0.4.0
 target-triple 2.0.0
+schemafy 0.6.0
