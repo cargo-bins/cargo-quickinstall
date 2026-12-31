@@ -8,3 +8,4 @@ image_hasher 4.0.2
 neteq 1.0.4
 solana-stake-accounts 4.5.2
 papyrus_storage 0.3.0
+remove_dir_all 1.0.0
