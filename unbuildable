@@ -68,3 +68,4 @@ commit_verify 0.12.1
 re_query 0.47.0
 rust_iso3166 0.2.0
 fast-mvt 0.8.1
+borsh 1.9.0
