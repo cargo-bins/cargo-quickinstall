@@ -8,3 +8,4 @@ rustrict 0.7.42
 crc-fast 1.10.0
 ducc-sys 0.1.2
 ra_ap_rust-analyzer 0.0.374
+alsa-sys 0.6.1
