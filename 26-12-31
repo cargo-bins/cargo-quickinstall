@@ -6,3 +6,4 @@ perfcnt 0.8.0
 project_init 3.1.23
 zellij 0.46.2
 crc-fast 1.10.0
+ducc-sys 0.1.2
