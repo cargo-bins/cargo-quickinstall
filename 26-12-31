@@ -7,3 +7,4 @@ solana-stake-accounts 4.5.2
 perfcnt 0.8.0
 dotenv-flow 0.16.2
 papyrus_storage 0.3.0
+project_init 3.1.23
