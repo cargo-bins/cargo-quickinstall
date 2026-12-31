@@ -76,3 +76,4 @@ sux 0.15.7
 dotenv-flow 0.16.2
 rust_iso3166 0.2.0
 aluvm 0.12.0
+borsh 1.9.0
