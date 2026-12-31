@@ -2,3 +2,4 @@ gix-filter 0.37.0
 socketcan 4.0.0
 deploy 0.1.3
 nextest-filtering 0.23.1
+lemmy_utils 0.19.22

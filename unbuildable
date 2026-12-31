@@ -65,3 +65,4 @@ io-pim-discovery 0.15.0
 faktory 0.13.1
 socketcan 4.0.0
 nextest-filtering 0.23.1
+lemmy_utils 0.19.22
