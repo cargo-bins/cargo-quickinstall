@@ -14,3 +14,4 @@ tor-geoip 0.49.0
 rusteron-media-driver 0.3.8
 crc-fast 1.10.0
 autumn-web 0.12.0
+fuel-gql-client 0.15.3
