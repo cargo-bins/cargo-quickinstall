@@ -79,3 +79,4 @@ aluvm 0.12.0
 borsh 1.9.0
 deep_filter 0.2.5
 image_hasher 4.0.2
+remove_dir_all 1.0.0
