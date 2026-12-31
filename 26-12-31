@@ -7,3 +7,4 @@ nextest-filtering 0.23.1
 av-scenechange 0.25.1
 alsa-sys 0.6.1
 gix-filter 0.37.0
+solana-ledger-tool 1.18.26
