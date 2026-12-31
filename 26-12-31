@@ -5,3 +5,4 @@ pwasm-utils 0.19.0
 dotenv-flow 0.16.2
 sea-streamer-file 0.5.2
 nvim-rs 0.10.0
+gix-filter 0.37.0
