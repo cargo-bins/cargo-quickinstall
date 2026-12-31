@@ -82,3 +82,4 @@ dotenv-flow 0.16.2
 fast-mvt 0.8.1
 borsh 1.9.0
 mise 2026.12.22
+lemmy_utils 0.19.22
