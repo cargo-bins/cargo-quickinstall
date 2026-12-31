@@ -66,3 +66,4 @@ faktory 0.13.1
 socketcan 4.0.0
 nextest-filtering 0.23.1
 lemmy_utils 0.19.22
+crc-fast 1.10.0

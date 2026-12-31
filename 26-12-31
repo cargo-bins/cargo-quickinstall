@@ -5,3 +5,4 @@ nextest-filtering 0.23.1
 lemmy_utils 0.19.22
 solana-stake-accounts 4.5.2
 rustrict 0.7.42
+crc-fast 1.10.0
