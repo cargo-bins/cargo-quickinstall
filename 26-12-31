@@ -3,3 +3,4 @@ dotenv-flow 0.16.2
 socketcan 4.0.0
 rust_iso3166 0.2.0
 process_viewer 0.5.11
+aluvm 0.12.0
