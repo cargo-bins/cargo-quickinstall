@@ -16,3 +16,4 @@ uniffi 0.33.0
 fuel-gql-client 0.15.3
 ratspace 0.6.0
 industrial-io 0.6.1
+readcon-core 0.28.0
