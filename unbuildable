@@ -74,3 +74,4 @@ nextest-filtering 0.23.1
 image_hasher 4.0.2
 remove_dir_all 1.0.0
 uniffi 0.33.0
+fuel-gql-client 0.15.3
