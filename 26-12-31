@@ -8,3 +8,4 @@ av-scenechange 0.25.1
 alsa-sys 0.6.1
 gix-filter 0.37.0
 solana-ledger-tool 1.18.26
+crc-fast 1.10.0
