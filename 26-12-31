@@ -6,3 +6,4 @@ process_viewer 0.5.11
 aluvm 0.12.0
 borsh 1.9.0
 deep_filter 0.2.5
+ratatui-image 12.0.0
