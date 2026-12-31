@@ -13,3 +13,4 @@ crc-fast 1.10.0
 faktory 0.13.1
 ra_ap_rust-analyzer 0.0.374
 dbus-codegen 0.12.0
+alsa-sys 0.6.1
