@@ -12,3 +12,4 @@ remove_dir_all 1.0.0
 wiremix 0.11.0
 gix-filter 0.37.0
 weld-codegen 0.7.0
+uniffi 0.33.0
