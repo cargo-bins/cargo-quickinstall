@@ -89,3 +89,4 @@ jsonata-rs 0.16.1
 faktory 0.13.1
 iroh-gossip 0.103.0
 lemmy_utils 0.19.22
+pwasm-utils 0.19.0
