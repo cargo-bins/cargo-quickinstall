@@ -4,3 +4,4 @@ wol-rs 1.1.0
 commonware-conformance-macros 2026.12.0
 miniserve 0.23.0
 conundrum_cli 0.1.15
+solana-ledger-tool 1.18.26
