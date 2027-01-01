@@ -92,3 +92,4 @@ ducc-sys 0.1.2
 uniffi 0.33.0
 schemafy 0.6.0
 arrow-flight 60.3.0
+commit_verify 0.12.1
