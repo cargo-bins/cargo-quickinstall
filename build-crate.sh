@@ -384,9 +384,9 @@ for file in $BINARIES; do
         echo "something wrong with $file. Should be recognised as executable."
         exit 1
     fi
-    # Some build scripts look for Homebrew's libraries without pkg-config.
+    # Some build scripts find other libraries without pkg-config.
     if [[ "$TARGET_ARCH" == *"-apple-"* ]] &&
-        otool -L "$file" | grep -E '^[[:space:]]+/(opt|usr/local)/'; then
+        otool -L "$file" | tail -n +2 | grep -vE '^[[:space:]]+(/usr/lib/|/System/|@rpath/libswift)'; then
         echo "$file needs a library that does not come with macOS."
         exit 1
     fi
