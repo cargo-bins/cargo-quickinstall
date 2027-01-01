@@ -6,3 +6,4 @@ deno 2.9.10
 datafusion 56.1.0
 roblox_install 1.2.0
 keepass 0.19.0
+dotenv-flow 0.16.2
