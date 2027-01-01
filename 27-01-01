@@ -6,3 +6,4 @@ libcst 1.9.0
 sha1collisiondetection 0.4.0
 pwasm-utils 0.19.0
 image_hasher 4.0.2
+deno 2.9.10
