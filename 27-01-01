@@ -5,3 +5,4 @@ commonware-conformance-macros 2026.12.0
 datafusion 56.1.0
 nviwatch 0.2.4
 deno 2.9.10
+holochain_cli 0.7.3
