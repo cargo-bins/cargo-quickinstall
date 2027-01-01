@@ -10,3 +10,4 @@ diesel_cli 2.4.1
 emoji-clock-cli 0.0.0
 deno 2.9.10
 rustrict 0.7.42
+keepass 0.19.0
