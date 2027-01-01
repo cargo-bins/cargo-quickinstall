@@ -3,3 +3,4 @@ diesel_cli 2.4.1
 hf-xet 1.8.2
 commonware-conformance-macros 2026.12.0
 datafusion 56.1.0
+nviwatch 0.2.4
