@@ -102,3 +102,4 @@ zip-extensions 0.14.1
 roblox_install 1.2.0
 r 0.0.9
 serde 1.0.230
+parquet 60.3.0
