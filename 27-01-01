@@ -7,3 +7,4 @@ conundrum_cli 0.1.15
 cargo-binstall 0.20.1
 datafusion 56.1.0
 xa11y 0.17.2
+xet-data 1.8.2
