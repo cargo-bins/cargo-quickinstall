@@ -4,3 +4,4 @@ miniserve 0.23.0
 hf-xet 1.8.2
 sccache 0.3.3
 conundrum_cli 0.1.15
+cargo-binstall 0.20.1
