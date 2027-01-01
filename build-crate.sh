@@ -97,6 +97,14 @@ if [[ "$TARGET_ARCH" == *"-linux-"* ]]; then
     install_zig_cc_and_config_to_use_it
 elif [[ "$TARGET_ARCH" == *"-windows-"* ]]; then
     use_cargo_xwin
+elif [[ "$TARGET_ARCH" == *"-apple-"* ]]; then
+    # Only let pkg-config find the libraries that come with macOS, which
+    # Homebrew describes in this directory. A program linked to one of
+    # Homebrew's own has its path, such as /opt/homebrew/opt/xz/lib, built in,
+    # and does not start on a Mac without it. Most crates build the library and
+    # link it statically when pkg-config doesn't find it.
+    PKG_CONFIG_LIBDIR="$(pkg-config --variable=pc_path pkg-config | tr : '\n' | grep /os/mac/pkgconfig)"
+    export PKG_CONFIG_LIBDIR
 fi
 
 # Where fetch_crate records the version of openssl-sys in the crate's
@@ -374,6 +382,12 @@ cd "$CARGO_BIN_DIR"
 for file in $BINARIES; do
     if file -- "$file" | grep ': data$'; then
         echo "something wrong with $file. Should be recognised as executable."
+        exit 1
+    fi
+    # Some build scripts look for Homebrew's libraries without pkg-config.
+    if [[ "$TARGET_ARCH" == *"-apple-"* ]] &&
+        otool -L "$file" | grep -E '^[[:space:]]+/(opt|usr/local)/'; then
+        echo "$file needs a library that does not come with macOS."
         exit 1
     fi
 done
