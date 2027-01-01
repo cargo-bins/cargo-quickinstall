@@ -2,3 +2,4 @@ dbus-codegen 0.12.0
 hf-xet 1.8.2
 irust 1.77.3
 jsonata-rs 0.16.1
+deno 2.9.10
