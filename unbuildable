@@ -85,3 +85,4 @@ faktory 0.13.1
 jsonata-rs 0.16.1
 sha1collisiondetection 0.4.0
 clap-stdin 1.0.0
+ratex-svg 0.1.16
