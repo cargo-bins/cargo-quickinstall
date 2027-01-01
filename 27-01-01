@@ -3,3 +3,4 @@ dbus-codegen 0.12.0
 diesel_cli 2.4.1
 jsonata-rs 0.16.1
 zip-extensions 0.14.1
+keepass 0.19.0
