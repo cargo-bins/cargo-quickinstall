@@ -9,3 +9,4 @@ datafusion 56.1.0
 xa11y 0.17.2
 xet-data 1.8.2
 hannoy 0.3.0
+cargo-binstall 0.11.1
