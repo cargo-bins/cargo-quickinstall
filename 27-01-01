@@ -12,3 +12,4 @@ hannoy 0.3.0
 cargo-binstall 0.11.1
 keepass 0.19.0
 parquet 60.3.0
+cargo-audit 0.18.3
