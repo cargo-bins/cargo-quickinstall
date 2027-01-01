@@ -74,3 +74,4 @@ pwasm-utils 0.19.0
 mise 2026.12.23
 ferrous-opencc 0.4.0
 binstall 0.2.0
+commit_verify 0.12.1
