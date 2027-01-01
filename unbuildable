@@ -81,3 +81,4 @@ ferrous-opencc 0.4.0
 schemafy 0.6.0
 hf-xet 1.8.2
 commonware-conformance-macros 2026.12.0
+datafusion 56.1.0
