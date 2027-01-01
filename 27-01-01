@@ -2,3 +2,4 @@ arrow-flight 60.3.0
 commit_verify 0.12.1
 wol-rs 1.1.0
 alloc-no-stdlib 3.0.0
+libcst 1.9.0
