@@ -17,3 +17,4 @@ clap-stdin 1.0.0
 project_init 3.1.23
 minicbor 2.3.1
 voidmerge 0.0.28
+cargo-audit 0.18.3
