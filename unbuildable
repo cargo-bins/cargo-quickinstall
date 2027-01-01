@@ -84,3 +84,4 @@ ducc-sys 0.1.2
 faktory 0.13.1
 jsonata-rs 0.16.1
 sha1collisiondetection 0.4.0
+clap-stdin 1.0.0
