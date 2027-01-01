@@ -3,3 +3,4 @@ hf-xet 1.8.2
 irust 1.77.3
 jsonata-rs 0.16.1
 deno 2.9.10
+datafusion 56.1.0
