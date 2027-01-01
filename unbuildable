@@ -75,3 +75,4 @@ jsonata-rs 0.16.1
 zip-extensions 0.14.1
 keepass 0.19.0
 image_hasher 4.0.2
+tree-sitter-md 0.5.4

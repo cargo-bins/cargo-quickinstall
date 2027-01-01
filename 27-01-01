@@ -6,3 +6,4 @@ zip-extensions 0.14.1
 keepass 0.19.0
 image_hasher 4.0.2
 pdf_oxide 0.3.83
+tree-sitter-md 0.5.4
