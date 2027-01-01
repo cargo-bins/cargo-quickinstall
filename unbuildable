@@ -90,3 +90,4 @@ ra_ap_rust-analyzer 0.0.374
 industrial-io 0.6.1
 readcon-core 0.28.0
 hf-xet 1.8.2
+datafusion 56.1.0
