@@ -8,3 +8,4 @@ gix-testtools 0.23.0
 apollo-federation 2.19.2
 datafusion 56.1.0
 git-disjoint 0.16.7
+nkeys 0.6.0
