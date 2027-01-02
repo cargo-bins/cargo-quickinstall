@@ -4,3 +4,4 @@ blazediff 8.1.3
 rtx-cli 2024.0.0
 opencv-binding-generator 0.108.0
 lance 15.0.0
+gix-testtools 0.23.0
