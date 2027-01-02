@@ -3,3 +3,4 @@ sux 0.15.7
 gix-testtools 0.23.0
 apollo-federation 2.19.2
 micromegas-perfetto 0.34.0
+datafusion 56.1.0
