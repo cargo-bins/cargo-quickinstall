@@ -28,6 +28,12 @@ ARG RUST_TOOLCHAIN=stable
 ARG GVISOR_VERSION=20261221.0
 ARG GVISOR_SHA512_x86_64=65c0f20ad32e048f78b9cd93f9802a2fb6d6ba22cc1e2cd9036efd5b091c2605775bcb8d666ec7157335969bd829e7e4b8509f51ab0cb53ef2265becf8f92f2c
 ARG GVISOR_SHA512_aarch64=f8c2cb8dfd305162577ea301d88d0b3d8f393eb19ea9e6f849b4bf6a43fd9c101e2ea6e47f5cbb857c9f6550c905fe5c11d815cd14ce7ce88a59327e2e8ea9a6
+# osxcross has no releases, so this is a commit.
+ARG OSXCROSS_COMMIT=76d9dc15fec98fb87ec3dab9701251a8a37f3bd7
+ARG OSXCROSS_SHA256=d13da0bb3f32f30c4540f1129b9fb57a3fa26f972d827c1de92d04a5e2588c57
+ARG MACOS_SDK_VERSION=26.5
+ARG MACOS_SDK_RELEASE=bd79919
+ARG MACOS_SDK_SHA256=205951ac305a7f01bcc91f00850a4cc251f0cf540683558ef3b0fb40a8d41292
 # The build tools, Rust with every target that is built on Linux,
 # cargo-zigbuild and cargo-xwin, and a static OpenSSL 3 and 4 for every Linux
 # target, in /opt/openssl/{3,4}/<target>, that build-crate.sh points
@@ -46,6 +52,9 @@ ARG GVISOR_SHA512_aarch64=f8c2cb8dfd305162577ea301d88d0b3d8f393eb19ea9e6f849b4bf
 # to compile resources. LLVM's own take the same arguments. cargo-xwin is not
 # installed from PyPI, as the musl build there takes minutes, not one, to unpack
 # the Windows SDK.
+#
+# For macOS, osxcross, with the SDK that its author makes from open source only.
+# Apple's license forbids passing its own SDK on, and using it on Linux.
 #
 # sandbox/unitd runs every rustc and build script in a sandbox of its own, with
 # bubblewrap and gVisor. It has to be linked statically, see its lib.rs, so it
@@ -77,7 +86,19 @@ RUN --mount=type=bind,source=supported-targets,target=/tmp/supported-targets \
     && chmod +x /tmp/rustup-init \
     && /tmp/rustup-init -y --profile minimal --default-toolchain "$RUST_TOOLCHAIN" --no-modify-path \
     && rm /tmp/rustup-init \
-    && rustup target add $(tr -s ' ' '\n' < /tmp/supported-targets | grep -v -- '-apple-') \
+    && rustup target add $(cat /tmp/supported-targets) \
+    && url="https://github.com/tpoechtrager/osxcross/archive/$OSXCROSS_COMMIT.tar.gz" \
+    && curl --proto '=https' --tlsv1.2 -sSfL -o /tmp/osxcross.tar.gz "$url" \
+    && echo "$OSXCROSS_SHA256  /tmp/osxcross.tar.gz" | sha256sum -c - \
+    && mkdir /tmp/osxcross \
+    && tar -xzf /tmp/osxcross.tar.gz -C /tmp/osxcross --strip-components=1 \
+    && sdk="/tmp/osxcross/tarballs/MacOSX$MACOS_SDK_VERSION-open-sdk-$MACOS_SDK_RELEASE.tar.xz" \
+    && url="https://github.com/tpoechtrager/osxcross-open-sdk/releases/download/$MACOS_SDK_RELEASE/${sdk##*/}" \
+    && curl --proto '=https' --tlsv1.2 -sSfL -o "$sdk" "$url" \
+    && echo "$MACOS_SDK_SHA256  $sdk" | sha256sum -c - \
+    && UNATTENDED=1 BUILD_FLAVOR=llvm ENABLE_REPLACEMENT_LIPO=0 ENABLE_ARCHS="arm64 x86_64" \
+        TARGET_DIR=/opt/osxcross /tmp/osxcross/build.sh \
+    && rm -r /tmp/osxcross /tmp/osxcross.tar.gz \
     && python3 -m venv /opt/zigbuild \
     && /opt/zigbuild/bin/pip install --no-cache-dir -r /tmp/zigbuild-requirements.txt \
     && cargo install --locked cargo-xwin \

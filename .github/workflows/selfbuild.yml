@@ -77,7 +77,10 @@ jobs:
             crate: ripgrep
             features: pcre2
           - target_arch: x86_64-apple-darwin
-            os: macos-latest
+            os: ubuntu-latest
+          - target_arch: aarch64-apple-darwin
+            os: ubuntu-latest
+          # The fallback for what does not build on Linux.
           - target_arch: aarch64-apple-darwin
             os: macos-latest
           - target_arch: x86_64-unknown-linux-gnu

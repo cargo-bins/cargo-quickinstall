@@ -126,7 +126,7 @@ jobs:
     defaults:
       run:
         shell: bash
-    steps:
+    steps: &build-steps
       - name: Checkout main repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -149,7 +149,7 @@ jobs:
         # the 6 hour job limit, holding a runner the whole time, and a hung
         # build holds the next batch back, see next-build below. A step that
         # times out fails, unlike a job that does, so the failure job below
-        # records it.
+        # records it. For macOS that can take twice as long, see build-on-macos.
         timeout-minutes: 90
         env:
           ALWAYS_BUILD: ${{ inputs.always_build }}
@@ -171,9 +171,27 @@ jobs:
       - name: Upload run-local binary artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: built-${{ inputs.build_os }}
+          name: built-${{ env.TARGET_ARCH }}
           path: ${{ env.BUILD_DIR }}
           if-no-files-found: error
+
+  # Packages for macOS are built on Linux, as Macs are scarce. The few crates that
+  # fail there, such as those that need the headers of Cocoa, are built here.
+  build-on-macos:
+    name: Build on macOS
+    needs: build-popular-package
+    if: >-
+      ${{
+        failure()
+        && inputs.build_os == 'ubuntu-latest'
+        && endsWith(inputs.target_arch, '-apple-darwin')
+      }}
+    runs-on: macos-latest
+    permissions: {}
+    defaults:
+      run:
+        shell: bash
+    steps: *build-steps
 
   # The signing key is only exposed to this job. The only code from the
   # repository it runs is the tarball check, from main or the commit of the
@@ -185,8 +203,16 @@ jobs:
   # environment's secret in preference to the one passed by the caller.
   sign-popular-package:
     name: Sign
-    needs: build-popular-package
-    if: ${{ !inputs.skip_signing }}
+    needs:
+      - build-popular-package
+      - build-on-macos
+    if: >-
+      ${{
+        !cancelled()
+        && !inputs.skip_signing
+        && (needs.build-popular-package.result == 'success'
+            || needs.build-on-macos.result == 'success')
+      }}
     runs-on: ubuntu-latest
     environment: signing
     permissions:
@@ -205,7 +231,7 @@ jobs:
       - name: Download binary artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: built-${{ inputs.build_os }}
+          name: built-${{ env.TARGET_ARCH }}
           path: ${{ env.BUILD_DIR }}
 
       # The upload job cancels the run when there is no tarball.
@@ -285,12 +311,14 @@ jobs:
     name: Upload
     needs:
       - build-popular-package
+      - build-on-macos
       - sign-popular-package
     # Also run when signing is skipped.
     if: >-
       ${{
         !cancelled()
-        && needs.build-popular-package.result == 'success'
+        && (needs.build-popular-package.result == 'success'
+            || needs.build-on-macos.result == 'success')
         && (needs.sign-popular-package.result == 'success'
             || (inputs.skip_signing && needs.sign-popular-package.result == 'skipped'))
       }}
@@ -315,7 +343,7 @@ jobs:
       - name: Download binary artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: built-${{ inputs.build_os }}
+          name: built-${{ env.TARGET_ARCH }}
           path: ${{ env.BUILD_DIR }}
 
       # build-version.sh skips the build, leaving only dummy-file in the
@@ -378,16 +406,19 @@ jobs:
 
   # Records a failed build, or a tarball the Sign job rejected, but not a Sign
   # job that failed for any other reason. Only on `builds`: a build that tests
-  # a branch can fail because of the branch.
+  # a branch can fail because of the branch. And not a build that failed on
+  # Linux and then got no runner for macOS.
   build-popular-package-failure:
     needs:
       - build-popular-package
+      - build-on-macos
       - sign-popular-package
     if: >-
       ${{
         failure()
         && github.ref == 'refs/heads/builds'
-        && (needs.build-popular-package.result == 'failure'
+        && ((needs.build-popular-package.result == 'failure'
+             && contains(fromJSON('["failure", "skipped"]'), needs.build-on-macos.result))
             || needs.sign-popular-package.outputs.rejected == 'true')
       }}
     runs-on: ubuntu-latest
@@ -419,10 +450,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          # macOS has the last word: an error on Linux can come from building
+          # for another OS.
+          JOB: ${{ needs.build-on-macos.result == 'failure' && 'Build on macOS' || 'build-popular-package-' }}
         run: |
           set -euo pipefail
           job="$(gh api --paginate "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
-            -q '.jobs[] | select(.conclusion == "failure" and (.name | contains("build-popular-package-")) and (.name | endswith("build-popular-package-failure") | not)) | .id' | head -n1)"
+            -q '.jobs[] | select(.conclusion == "failure" and (.name | contains(env.JOB)) and (.name | endswith("build-popular-package-failure") | not)) | .id' | head -n1)"
           # Not `gh api`: it refuses to print the log, which has escape
           # sequences in it.
           log="$RUNNER_TEMP/build.log"
@@ -449,6 +483,7 @@ jobs:
     name: Start the cronjob
     needs:
       - build-popular-package
+      - build-on-macos
       - sign-popular-package
       - upload-popular-package
       - build-popular-package-failure

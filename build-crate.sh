@@ -4,8 +4,9 @@
 #
 # This runs the crate's build scripts and proc macros, so treat everything it
 # touches as untrusted. When SANDBOX is set, build-version.sh runs it in a
-# container on Linux, for Linux and Windows targets, and as a separate user
-# under sandbox-exec on macOS. It needs no privileges of its own.
+# container on Linux, for every target, and as a separate user under
+# sandbox-exec on macOS, for what does not build on Linux. It needs no
+# privileges of its own.
 #
 # PHASE splits it in two, so that the sandboxes can run the part that runs
 # crate code without network:
@@ -84,6 +85,31 @@ use_cargo_xwin() {
     export PKG_CONFIG="$PWD/pkg-config-cross.sh"
 }
 
+use_osxcross() {
+    # Clang, lld and stand-ins for Apple's tools, with a macOS SDK that is made
+    # from open source only, see sandbox/Dockerfile. Apple's own SDK may only be
+    # used on a Mac. This one has nothing for some of Apple's closed source
+    # frameworks, such as Cocoa. Crates that need those fail here, and
+    # build-package.yml builds them on a Mac.
+    local conf host cargo_target target="${TARGET_ARCH//-/_}"
+    conf="$(/opt/osxcross/bin/osxcross-conf)"
+    eval "$conf"
+    host="${TARGET_ARCH%%-*}-apple-$OSXCROSS_TARGET"
+    cargo_target="$(tr 'a-z-' 'A-Z_' <<<"$TARGET_ARCH")"
+    export PATH="$OSXCROSS_TARGET_DIR/bin:$PATH" SDKROOT="$OSXCROSS_SDK"
+    export "CC_$target=$host-clang" "CXX_$target=$host-clang++"
+    export "AR_$target=$host-ar" "RANLIB_$target=$host-ranlib"
+    export "CARGO_TARGET_${cargo_target}_LINKER=$host-clang"
+    # The oldest macOS that Rust supports, also for C code.
+    MACOSX_DEPLOYMENT_TARGET="$(rustc --print deployment-target --target "$TARGET_ARCH" | cut -d= -f2)"
+    export MACOSX_DEPLOYMENT_TARGET
+    # For its CMake toolchain file. Macs call the processor arm64.
+    export OSXCROSS_HOST="${host/aarch64/arm64}"
+    export OSXCROSS_C_COMPILER=clang OSXCROSS_CXX_COMPILER=clang++
+    export "CMAKE_TOOLCHAIN_FILE_$target=$OSXCROSS_TARGET_DIR/toolchain.cmake"
+    export PKG_CONFIG="$PWD/pkg-config-cross.sh"
+}
+
 phase="${PHASE:-all}"
 case "$phase" in
 fetch | build | all) ;;
@@ -95,6 +121,8 @@ esac
 
 if [[ "$TARGET_ARCH" == *"-linux-"* ]]; then
     install_zig_cc_and_config_to_use_it
+elif [[ "$TARGET_ARCH" == *"-apple-"* && "$(uname)" = Linux ]]; then
+    use_osxcross
 elif [[ "$TARGET_ARCH" == *"-windows-"* ]]; then
     use_cargo_xwin
 elif [[ "$TARGET_ARCH" == *"-apple-"* ]]; then

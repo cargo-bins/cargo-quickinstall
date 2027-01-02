@@ -5,8 +5,8 @@ import subprocess
 
 
 TARGET_ARCH_TO_BUILD_OS = {
-    "x86_64-apple-darwin": "macos-latest",
-    "aarch64-apple-darwin": "macos-latest",
+    "x86_64-apple-darwin": "ubuntu-latest",
+    "aarch64-apple-darwin": "ubuntu-latest",
     "x86_64-unknown-linux-gnu": "ubuntu-latest",
     "x86_64-unknown-linux-musl": "ubuntu-latest",
     "x86_64-pc-windows-msvc": "ubuntu-latest",
