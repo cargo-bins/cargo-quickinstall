@@ -8,3 +8,4 @@ datafusion 56.1.0
 tracing-durations-export 0.3.5
 fuel-gql-client 0.15.3
 dylint_driver 6.8.0
+dicom-pixeldata 0.10.1
