@@ -6,3 +6,4 @@ opencv-binding-generator 0.108.0
 keepass 0.20.1
 apollo-federation 2.19.2
 maliput 0.37.0
+decmpfs 0.1.5
