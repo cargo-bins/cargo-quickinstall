@@ -6,3 +6,4 @@ rust_iso3166 0.2.0
 opencv-binding-generator 0.108.0
 proof-of-sql 0.131.2
 process_viewer 0.5.11
+libcst 1.9.0
