@@ -2,3 +2,4 @@ anpa 0.13.0
 unic-langid-impl 0.9.6
 solana-genesis 4.5.2
 project_init 3.1.23
+parquet 60.3.0
