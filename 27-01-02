@@ -2,3 +2,4 @@ unic-langid-impl 0.9.6
 mitts 0.6.17
 blazediff 8.1.3
 rtx-cli 2024.0.0
+opencv-binding-generator 0.108.0
