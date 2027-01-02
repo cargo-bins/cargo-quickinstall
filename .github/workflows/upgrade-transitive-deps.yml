@@ -39,6 +39,9 @@ jobs:
         run: cargo update --aggressive
         working-directory: sandbox/unitd
 
+      - name: Upgrade what the sandbox image pins by hash
+        run: .github/scripts/upgrade-sandbox-pins.sh
+
       - name: Detect changes
         id: changes
         run:

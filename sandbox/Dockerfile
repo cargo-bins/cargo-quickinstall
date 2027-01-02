@@ -24,7 +24,7 @@ ENV PATH=/opt/zigbuild/bin:/opt/cargo/bin:$PATH
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 # The first field of sandbox/image-tag.sh's output.
 ARG RUST_TOOLCHAIN=stable
-# Nothing updates these. The sums are in gvisor.tar.bz2.sha512 beside each file.
+# .github/scripts/upgrade-sandbox-pins.sh updates the ARGs below.
 ARG GVISOR_VERSION=20261221.0
 ARG GVISOR_SHA512_x86_64=65c0f20ad32e048f78b9cd93f9802a2fb6d6ba22cc1e2cd9036efd5b091c2605775bcb8d666ec7157335969bd829e7e4b8509f51ab0cb53ef2265becf8f92f2c
 ARG GVISOR_SHA512_aarch64=f8c2cb8dfd305162577ea301d88d0b3d8f393eb19ea9e6f849b4bf6a43fd9c101e2ea6e47f5cbb857c9f6550c905fe5c11d815cd14ce7ce88a59327e2e8ea9a6
