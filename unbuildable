@@ -83,3 +83,4 @@ deep_filter 0.2.5
 tree-sitter-md 0.5.4
 clap-stdin 1.0.0
 minicbor 2.3.1
+unic-langid-impl 0.9.6
