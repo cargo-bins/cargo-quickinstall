@@ -9,3 +9,4 @@ maliput 0.37.0
 decmpfs 0.1.5
 yofi 0.3.0
 cargo-binstall 0.11.1
+cargo-markdown 1.0.3
