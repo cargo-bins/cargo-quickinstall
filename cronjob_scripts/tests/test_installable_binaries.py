@@ -69,16 +69,20 @@ class TestGetBinaries(unittest.TestCase):
         self.assertEqual(self.get(files), [("b", []), ("c", ["cli"])])
 
     def test_library(self):
-        files = {"Cargo.toml": '[package]\nname = "a"', "src/lib.rs": ""}
-        self.assertEqual(self.get(files), [])
+        manifest = 'package = { name = "a", autobins = false }'
+        self.assertEqual(self.get({"Cargo.toml": manifest}), [])
 
     def test_binaries_not_in_the_manifest(self):
-        for path in ["src/main.rs", "src/bin/b.rs", "src/bin/b/main.rs"]:
-            files = {"Cargo.toml": '[package]\nname = "a"', path: ""}
-            self.assertIsNone(self.get(files), path)
+        files = {"Cargo.toml": '[package]\nname = "a"', "src/main.rs": ""}
+        self.assertIsNone(self.get(files))
 
     def test_broken_manifest(self):
-        for files in [{}, {"Cargo.toml": "["}, {"Cargo.toml": ""}]:
+        for files in [
+            {},
+            {"Cargo.toml": "["},
+            {"Cargo.toml": ""},
+            {"Cargo.toml": "package = 1"},
+        ]:
             self.assertIsNone(self.get(files), files)
 
 

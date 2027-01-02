@@ -79,6 +79,7 @@ def main():
           built for it, and this run did not already trigger this version for this target, trigger
           a build
             * skip it if a build of this version is in flight, see get_builds_in_flight()
+            * skip it if the build would install no binary, see has_installable_binary()
             * if we already triggered MAX_TRIGGERS builds since the start of the run (by default
               MAX_TRIGGERS_PER_TARGET times the number of targets), exit
     * if we hit a github rate limit when doing this, this is fine and we just bomb out having made some progress?

@@ -43,18 +43,16 @@ def get_binaries(crate: str, version: str) -> list[tuple[str, list[str]]] | None
     try:
         with tarfile.open(fileobj=io.BytesIO(response.content), mode="r:gz") as tar:
             manifest = tomllib.load(tar.extractfile(f"{root}/Cargo.toml"))
-            # Cargo finds more binaries by their path. Since 1.80 it lists them in the
-            # manifest when it publishes a crate, and sets `autobins = false`.
-            if manifest["package"].get("autobins", True) and any(
-                path.startswith((f"{root}/src/main.rs", f"{root}/src/bin/"))
-                for path in tar.getnames()
-            ):
-                return None
+        # Without `autobins = false`, cargo finds more binaries by their path. Since 1.80 it
+        # lists them in the manifest when it publishes a crate, and sets this.
+        if manifest["package"].get("autobins") is not False:
+            return None
         return [
             (binary["name"], binary.get("required-features", []))
             for binary in manifest.get("bin", [])
         ]
-    except (KeyError, ValueError, tarfile.TarError) as e:
+    # Anyone can publish a crate, and an odd one must not end the run.
+    except Exception as e:  # noqa: BLE001
         print(f"Failed to read the manifest of {root}: {e!r}")
         return None
 
