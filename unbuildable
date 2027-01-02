@@ -103,3 +103,4 @@ rust_iso3166 0.2.0
 micromegas-perfetto 0.34.0
 datafusion 56.1.0
 tracing-durations-export 0.3.5
+dylint_driver 6.8.0
