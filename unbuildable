@@ -82,3 +82,4 @@ decmpfs 0.1.5
 unic-langid-impl 0.9.6
 mitts 0.6.17
 apollo-federation 2.19.2
+datafusion 56.1.0
