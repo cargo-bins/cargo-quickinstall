@@ -3,3 +3,4 @@ unic-langid-impl 0.9.6
 solana-genesis 4.5.2
 project_init 3.1.23
 parquet 60.3.0
+rust_iso3166 0.2.0
