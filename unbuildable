@@ -92,3 +92,4 @@ rust_iso3166 0.2.0
 industrial-io 0.6.1
 tree_magic 0.2.3
 ra_ap_rust-analyzer 0.0.374
+pwasm-utils 0.19.0
