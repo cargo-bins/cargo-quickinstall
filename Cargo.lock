@@ -10,7 +10,7 @@ checksum = "c2d47281998f4d2ec3a63acf067df95af90e24463102b0e318f2bc3a979722cf"
 
 [[package]]
 name = "cargo-quickinstall"
-version = "0.3.58"
+version = "0.4.0"
 dependencies = [
  "embed-resource",
  "guess_host_triple",
