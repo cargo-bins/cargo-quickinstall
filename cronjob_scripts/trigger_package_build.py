@@ -20,6 +20,7 @@ from cronjob_scripts.architectures import get_build_os, get_target_architectures
 from cronjob_scripts.checkout_worktree import checkout_worktree_for_target
 from cronjob_scripts.crates_io_popular_crates import get_crates_io_popular_crates
 from cronjob_scripts.get_latest_version import CrateVersionDict, get_latest_version
+from cronjob_scripts.installable_binaries import has_installable_binary
 from cronjob_scripts.stats import get_requested_crates
 from cronjob_scripts.types import CrateAndMaybeVersion, CrateAndVersion, GithubAsset
 
@@ -300,6 +301,14 @@ def trigger_for_target(
         features = "vendored-openssl"
     else:
         features = ",".join(filter(is_vendored_feature, version["features"]))
+
+    enabled_features = features.split(",")
+    if no_default_features == "false":
+        enabled_features.append("default")
+    if not has_installable_binary(version, enabled_features):
+        print(f"{crate} {version['vers']} has no binary to install")
+        return
+
     build_os = get_build_os(queue.target)
     branch = get_branch()
     workflow_run_input = {

@@ -126,6 +126,7 @@ class TestTriggerForTarget(unittest.TestCase):
             ),
             "get_repo_url": mock.Mock(return_value="https://github.com/o/r"),
             "get_branch": mock.Mock(return_value="main"),
+            "has_installable_binary": mock.Mock(return_value=True),
             "subprocess": mock.Mock(),
         }
         for name, value in patches.items():
@@ -133,6 +134,7 @@ class TestTriggerForTarget(unittest.TestCase):
             patcher.start()
             self.addCleanup(patcher.stop)
         self.run_mock = patches["subprocess"].run
+        self.has_installable_binary = patches["has_installable_binary"]
 
     def queue(self, type, target="x86_64-unknown-linux-gnu"):
         return QueueInfo(
@@ -165,6 +167,13 @@ class TestTriggerForTarget(unittest.TestCase):
     def test_skips_builds_in_flight(self):
         triggered = set()
         trigger_for_target(self.queue("failed"), 0, triggered, {("ripgrep", "15.1.0")})
+        self.run_mock.assert_not_called()
+        self.assertEqual(triggered, set())
+
+    def test_skips_crates_without_installable_binary(self):
+        self.has_installable_binary.return_value = False
+        triggered = set()
+        trigger_for_target(self.queue("failed"), 0, triggered, set())
         self.run_mock.assert_not_called()
         self.assertEqual(triggered, set())
 
