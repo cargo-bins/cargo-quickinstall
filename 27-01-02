@@ -1,3 +1,4 @@
 rtx-cli 2024.0.0
 mitts 0.6.17
 rust_iso3166 0.2.0
+micromegas-perfetto 0.34.0
