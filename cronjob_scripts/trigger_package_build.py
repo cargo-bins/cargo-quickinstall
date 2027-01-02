@@ -20,6 +20,7 @@ from cronjob_scripts.architectures import get_build_os, get_target_architectures
 from cronjob_scripts.checkout_worktree import checkout_worktree_for_target
 from cronjob_scripts.crates_io_popular_crates import get_crates_io_popular_crates
 from cronjob_scripts.get_latest_version import CrateVersionDict, get_latest_version
+from cronjob_scripts.installable_binaries import has_installable_binary
 from cronjob_scripts.stats import get_requested_crates
 from cronjob_scripts.types import CrateAndMaybeVersion, CrateAndVersion, GithubAsset
 
@@ -78,6 +79,7 @@ def main():
           built for it, and this run did not already trigger this version for this target, trigger
           a build
             * skip it if a build of this version is in flight, see get_builds_in_flight()
+            * skip it if the build would install no binary, see has_installable_binary()
             * if we already triggered MAX_TRIGGERS builds since the start of the run (by default
               MAX_TRIGGERS_PER_TARGET times the number of targets), exit
     * if we hit a github rate limit when doing this, this is fine and we just bomb out having made some progress?
@@ -300,6 +302,14 @@ def trigger_for_target(
         features = "vendored-openssl"
     else:
         features = ",".join(filter(is_vendored_feature, version["features"]))
+
+    enabled_features = features.split(",")
+    if no_default_features == "false":
+        enabled_features.append("default")
+    if not has_installable_binary(version, enabled_features):
+        print(f"{crate} {version['vers']} has no binary to install")
+        return
+
     build_os = get_build_os(queue.target)
     branch = get_branch()
     workflow_run_input = {

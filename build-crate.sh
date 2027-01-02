@@ -391,6 +391,7 @@ BINARIES=$(collect_binaries)
 # and then `cargo install` succeeds without installing anything. Turn on what
 # the binary named after the crate needs and build again. Other binaries are
 # left off: those are usually examples or development tools.
+# cronjob_scripts/installable_binaries.py has the same rule.
 if [ -z "$BINARIES" ]; then
     required_features="$(bin_required_features)"
     if [ -n "$required_features" ]; then

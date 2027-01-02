@@ -26,8 +26,8 @@ class CrateVersionDict(TypedDict):
 
 # The index answers 503 now and then, and a run that skips a crate for it
 # leaves it unbuilt until the next run picks it again.
-_session = requests.Session()
-_session.mount(
+session = requests.Session()
+session.mount(
     "https://",
     HTTPAdapter(
         max_retries=Retry(
@@ -68,7 +68,7 @@ def get_latest_version(
     """
     url = get_index_url(crate)
 
-    response = _session.get(url, timeout=10)
+    response = session.get(url, timeout=10)
     if response.status_code == 404:
         print(f"No crate named {crate}")
         return None
