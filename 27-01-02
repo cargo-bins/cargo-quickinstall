@@ -8,3 +8,4 @@ proof-of-sql 0.131.2
 process_viewer 0.5.11
 libcst 1.9.0
 decmpfs 0.1.5
+safe_network 0.58.13
