@@ -52,6 +52,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0](https://github.com/cargo-bins/cargo-quickinstall/compare/v0.3.58...v0.4.0) - 2027-01-02
+
+### Other
+
+- Require the GitHub attestation in the client if gh is installed ([#804](https://github.com/cargo-bins/cargo-quickinstall/pull/804))
+- Check the signatures in the client, and upload them first ([#803](https://github.com/cargo-bins/cargo-quickinstall/pull/803))
+
 ## [0.3.58](https://github.com/cargo-bins/cargo-quickinstall/compare/v0.3.57...v0.3.58) - 2026-12-29
 
 ### Other
